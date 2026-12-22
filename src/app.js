@@ -9,6 +9,7 @@ const isoDay = s => { const [y, m, d] = s.split('-').map(Number); return utcDay(
 
 // topics in the order they are taught
 const TOP = { exp: 'Exponentials and logs', rf: 'Real functions', int: 'Integration', geo: 'Geometry in 3D', seq: 'Sequences', cp: 'Conditional probability', bin: 'Binomial distributions', biv: 'Bivariate statistics', exam: 'Exam technique' };
+const ABOUT = { exp: 'Growth, decay, powers', rf: 'Limits, slopes and curves', int: 'Areas under curves', geo: 'Vectors, lines and planes', seq: 'Patterns and their sums', cp: 'Chances, given a clue', bin: 'Counting successes', biv: 'Linking two sets of data', exam: 'Turn work into marks' };
 const ORDER = Object.keys(TOP);
 LESSONS.sort((a, b) => ORDER.indexOf(a.t) - ORDER.indexOf(b.t));   // sort is stable, so lessons keep their order inside a topic
 const CARD = Object.fromEntries(CARDS.map(c => [c.id, c]));
@@ -32,6 +33,7 @@ navigator.storage?.persist?.().catch(() => {});
 // ---------- progress ----------
 const IV = [1, 3, 7, 14, 30];   // days until a card returns: missed, then after each right answer in a row
 const isDone = l => !!S.lessons[l.id], nextLesson = () => LESSONS.find(l => !isDone(l)), topicDone = t => lessonsOf(t).every(isDone);
+const examOpen = t => true;   // open from the start, like the other subject apps. To unlock them topic by topic again: examOpen = topicDone
 const met = () => CARDS.filter(c => S.cards[c.id]), isDue = c => S.cards[c.id]?.[1] <= today();
 const metGens = t => { const ids = new Set(LESSONS.filter(l => isDone(l) && (!t || l.t === t)).flatMap(l => l.d)); return GEN.filter(g => ids.has(g.id)); };
 const lost = () => EXAM.filter(q => S.qs[q.id]?.[2]), lostDue = () => lost().filter(q => S.qs[q.id][2] <= today());
@@ -74,7 +76,7 @@ const PAGE = {
     return `<h1>Learn</h1><section id="hero"><p>${n ? `${TOP[n.t]}, lesson ${lessonsOf(n.t).indexOf(n) + 1}` : 'Every lesson is done'}</p><h2>${n ? n.n : 'Course finished'}</h2>${curve(done / LESSONS.length)}
     <div class="go2"><span>${n ? `About ${s1(mins(n), 'minute')}${going ? ' left' : ''}` : 'Now practise exam questions'}</span>${n ? `<button type="button" data-act="lesson:${n.id}">${going ? 'Carry on' : 'Start'}</button>` : '<a href="#exam">Open Exam</a>'}</div></section>
     ${full ? '<p class="fb n" role="alert">This browser is not saving your progress. Its storage is full or blocked.</p>' : ''}
-    <h2>Topics</h2><ul class="list">${ORDER.map(t => { const ls = lessonsOf(t), d = ls.filter(isDone).length; return `<li><a class="row" href="#t-${t}">${ring(d, ls.length)}<span class="tx"><b>${TOP[t]}</b><small>${d} of ${ls.length}</small></span>${GO}</a></li>`; }).join('')}</ul>
+    <h2>Topics</h2><ul class="list">${ORDER.map(t => { const ls = lessonsOf(t), d = ls.filter(isDone).length; return `<li><a class="row" href="#t-${t}">${ring(d, ls.length)}<span class="tx"><b>${TOP[t]}</b><small>${ABOUT[t]}</small><small>${d} of ${ls.length}</small></span>${GO}</a></li>`; }).join('')}</ul>
     <h2>Exam date</h2><div class="field"><label for="day">${left > 0 ? `${s1(left, 'day')} to go` : left === 0 ? 'Today' : 'Set it to see your pace'}</label><input type="date" id="day" value="${ex ? new Date(ex * DAY).toISOString().slice(0, 10) : ''}"></div>
     ${pace ? `<p class="sub">${s1(pace, 'lesson')} a day finishes the course and leaves the last week for exam questions.</p>` : ''}
     ${installed ? '' : `<h2>Put it on your Home Screen</h2><div class="card"><p>It then opens like an app and works without internet. Do this before you start, because the Home Screen app keeps its own progress.</p><p><b>iPhone:</b> open this page in Safari, tap Share, then Add to Home Screen.</p><p><b>Android:</b> open it in Chrome, tap the menu, then Add to Home screen.</p></div>`}`;
@@ -82,18 +84,18 @@ const PAGE = {
   topic(t) {
     const n = nextLesson(), q = qsOf(t);
     return `<a class="back" href="#learn">${svg('M15 5l-7 7 7 7')}Learn</a><h1>${TOP[t]}</h1><ol class="list">${lessonsOf(t).map((l, i) => row('lesson:' + l.id, l.n, isDone(l) ? 'Done. Tap to repeat' : S.at[l.id] ? 'Started' : l === n ? 'Next lesson' : '', isDone(l) ? TICK : l === n ? GO : LOCK, `<span class="num${l === n ? ' now' : ''}" aria-hidden="true">${i + 1}</span>`)).join('')}</ol>
-    ${q.length ? `<h2>Then</h2><ul class="list">${row('qs:' + t, s1(q.length, 'exam question'), topicDone(t) ? 'Unlocked' : 'Unlocks when the lessons are done', topicDone(t) ? GO : LOCK)}</ul>` : ''}`;
+    ${q.length ? `<h2>Then</h2><ul class="list">${row('qs:' + t, s1(q.length, 'exam question'), examOpen(t) ? 'Open now' : 'Unlocks when the lessons are done', examOpen(t) ? GO : LOCK)}</ul>` : ''}`;
   },
   practise() {
     const due = CARDS.filter(isDue).length, qd = lostDue().length, miss = met().filter(c => !S.cards[c.id][0]).length, ql = lost().length, some = met().length || LESSONS.some(isDone);
     if (!some && !ql) return `<h1>Practise</h1><p>Finish your first lesson. Its facts and question types then come back here, just before you would forget them.</p><button class="btn main wide" type="button" data-act="lesson:${nextLesson().id}">Start lesson 1</button>`;
     return `<h1>Practise</h1><ul class="list">${row('due', 'Due today', due || qd ? [due && s1(due, 'card'), qd && s1(qd, 'exam question'), metGens().length && 'a few questions'].filter(Boolean).join(', ') : 'Nothing is due. Try a topic instead')}${row('missed', 'Missed', miss || ql ? [miss && s1(miss, 'card'), ql && s1(ql, 'exam question')].filter(Boolean).join(', ') : 'Nothing to put right')}</ul>
-    <h2>By topic</h2><ul class="list">${ORDER.filter(t => met().some(c => c.t === t) || metGens(t).length).map(t => { const g = metGens(t).map(g => S.drills[g.id]).filter(Boolean), a = g.reduce((x, s) => x + s[0], 0), r = g.reduce((x, s) => x + s[1], 0); return row('topic:' + t, TOP[t], a ? `${Math.round(100 * r / a)}% right first time` : 'Facts and methods'); }).join('')}</ul>
+    ${some ? `<h2>By topic</h2><ul class="list">${ORDER.filter(t => met().some(c => c.t === t) || metGens(t).length).map(t => { const g = metGens(t).map(g => S.drills[g.id]).filter(Boolean), a = g.reduce((x, s) => x + s[0], 0), r = g.reduce((x, s) => x + s[1], 0); return row('topic:' + t, TOP[t], a ? `${Math.round(100 * r / a)}% right first time` : 'Facts and methods'); }).join('')}</ul>` : ''}
     <p class="sub">What you miss comes back at once and again tomorrow. What you know comes back after 3, 7, 14, then 30 days.</p>`;
   },
   exam() {
-    return `<h1>Exam</h1><p>Work each question out on paper. Then open the marks one at a time and give yourself the ones you earned.</p><ul class="list">${row('paper', 'Mixed paper', '4 questions from the topics you have finished', ORDER.some(t => topicDone(t) && qsOf(t).length) ? GO : LOCK)}</ul>
-    ${ORDER.filter(t => qsOf(t).length).map(t => `<h2>${TOP[t]}</h2><ul class="list">${qsOf(t).map(q => { const s = S.qs[q.id]; return row('q:' + q.id, q.n, `${s1(q.m, 'mark')}, ${q.calc ? 'calculator' : 'no calculator'}`, s ? `<span class="st${s[0] === s[1] ? ' y' : ''}">${s[0] === s[1] ? '✓ ' : ''}${s[0]} of ${s[1]}</span>` : topicDone(t) ? GO : LOCK); }).join('')}</ul>`).join('')}`;
+    return `<h1>Exam</h1><p>Work each question out on paper. Then open the marks one at a time and give yourself the ones you earned.</p><ul class="list">${row('paper', 'Mixed paper', '4 questions from different topics', ORDER.some(t => examOpen(t) && qsOf(t).length) ? GO : LOCK)}</ul>
+    ${ORDER.filter(t => qsOf(t).length).map(t => `<h2>${TOP[t]}</h2><ul class="list">${qsOf(t).map(q => { const s = S.qs[q.id]; return row('q:' + q.id, q.n, `${s1(q.m, 'mark')}, ${q.calc ? 'calculator' : 'no calculator'}`, s ? `<span class="st${s[0] === s[1] ? ' y' : ''}">${s[0] === s[1] ? '✓ ' : ''}${s[0]} of ${s[1]}</span>` : examOpen(t) ? GO : LOCK); }).join('')}</ul>`).join('')}`;
   },
   lookup() {
     return `<h1>Look up</h1><input id="find" type="search" placeholder="Search formulas and methods" aria-label="Search formulas and methods" autocomplete="off" enterkeyhint="search"><p id="none" class="sub" role="status"></p>${ORDER.map(t => `<section><h2>${TOP[t]}</h2><dl class="card">${CARDS.filter(c => c.t === t).map(c => `<div data-s="${esc(plain(TOP[t] + ' ' + c.f + ' ' + c.b))}"><dt>${c.f}</dt><dd>${c.b}</dd></div>`).join('')}</dl></section>`).join('')}`;
@@ -151,14 +153,14 @@ const ACT = {
   missed: () => [...asCards(shuffle(met().filter(c => !S.cards[c.id][0]))), ...asQs(lost())],
   topic(t) { const m = shuffle(met().filter(c => c.t === t)); return [...asCards([...m.filter(isDue), ...m.filter(c => !isDue(c))].slice(0, 8)), ...pickDrills(metGens(t), 5)]; },
   qs: t => asQs(qsOf(t)), q: id => asQs(EXAM.filter(q => q.id === id)),
-  paper() { const open = EXAM.filter(q => topicDone(q.t)); return asQs(shuffle(ORDER).flatMap(t => shuffle(open.filter(q => q.t === t)).slice(0, 1)).concat(shuffle(open)).filter((q, i, a) => a.indexOf(q) === i).slice(0, 4)); },
+  paper() { const open = EXAM.filter(q => examOpen(q.t)); return asQs(shuffle(ORDER).flatMap(t => shuffle(open.filter(q => q.t === t)).slice(0, 1)).concat(shuffle(open)).filter((q, i, a) => a.indexOf(q) === i).slice(0, 4)); },
 };
 function blocked(a, id) { // what has to be finished first, or null when it is open
   const n = nextLesson(); if (!n) return null;
   if (a === 'lesson') return isDone(LS(id)) || S.at[id] || id === n.id ? null : 'The course builds up to this lesson';
-  if (a === 'paper') return EXAM.some(q => topicDone(q.t)) ? null : 'This unlocks when you finish your first topic';
+  if (a === 'paper') return EXAM.some(q => examOpen(q.t)) ? null : 'This unlocks when you finish your first topic';
   const t = a === 'qs' ? id : a === 'q' && !S.qs[id] ? EXAM.find(q => q.id === id).t : null;
-  return t && !topicDone(t) ? `This unlocks when you finish ${TOP[t]}` : null;
+  return t && !examOpen(t) ? `This unlocks when you finish ${TOP[t]}` : null;
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
@@ -349,7 +351,7 @@ function drawEnd() {
   const n = l && nextLesson(), opened = l && !was && topicDone(l.t) && qsOf(l.t).length;
   const btn = (act, x, main) => `<button class="btn${main ? ' main' : ''}" type="button" ${act}>${x}</button>`;
   $('#meter i').style.width = '100%'; $('#meter').setAttribute('aria-valuenow', 100);
-  show(`<h1>${l ? 'Lesson done' : 'All done'}</h1><p>${opened ? `<b>${TOP[l.t]} is finished, and its ${opened} exam questions are unlocked.</b>` : l ? 'What you missed comes back tomorrow, and the rest in 3 days.' : t.of && t.got < t.of ? 'Questions where you lost marks come back tomorrow.' : 'Each fact comes back on the day it is due.'}</p>
+  show(`<h1>${l ? 'Lesson done' : 'All done'}</h1><p>${opened ? `<b>${TOP[l.t]} is finished. Now try its ${s1(opened, 'exam question')}.</b>` : l ? 'What you missed comes back tomorrow, and the rest in 3 days.' : t.of && t.got < t.of ? 'Questions where you lost marks come back tomorrow.' : 'Each fact comes back on the day it is due.'}</p>
   <div class="score">${t.all ? `<div><b>${t.right} of ${t.all}</b>right first time</div>` : ''}${t.of ? `<div><b>${t.got} of ${t.of}</b>marks</div>` : ''}</div>${n ? `<p>Next: <b>${n.n}</b></p>` : ''}`,
   `<div class="${n && opened ? 'two' : 'one'}">${opened ? btn(`data-act="qs:${l.t}"`, 'Exam questions', !n) : ''}${n ? btn(`data-act="lesson:${n.id}"`, 'Next lesson', true) : ''}</div>${n || opened ? '' : btn('id="ok"', 'Done', true)}`);
   $('#ok')?.addEventListener('click', closePlayer);

@@ -82,8 +82,8 @@ let bad = 0; const fail = (...a) => { bad++; console.log('FAIL', ...a); if (bad 
       const after = (s, r) => { if (s) T.S.cards[c.id] = s; else delete T.S.cards[c.id]; return T.cardAfter(c, r) + ''; };
       ok(after(0, 1) === [1, t + 3] + '', 'new card'); ok(after([1, t], 1) === [2, t + 7] + '', '7 days'); ok(after([2, t], 1) === [3, t + 14] + '', '14 days'); ok(after([3, t], 1) === [4, t + 30] + '', '30 days'); ok(after([4, t - 9], 1) === [4, t + 30] + '', 'stays at 30'); ok(after([3, t], 0) === [0, t + 1] + '', 'missed'); ok(after([0, t + 1], 1) === [0, t + 1] + '', 'a missed card must stay for tomorrow'); ok(after([3, t + 5], 1) === [3, t + 5] + '', 'early card moved');
       delete T.S.cards[c.id];
-      ok(!T.blocked('lesson', T.nextLesson().id) && T.blocked('lesson', 'exam2') && T.blocked('qs', 'geo') && T.blocked('paper') && T.blocked('q', 'geo-1'), 'locks');
-      T.LESSONS.filter(l => l.t === 'exp' || l.t === 'rf').forEach(l => { T.S.lessons[l.id] = [1]; }); const pap = T.ACT.paper().map(x => x.q); ok(pap.length === 4 && new Set(pap).size === 4 && pap.every(q => q.t === 'exp' || q.t === 'rf'), 'mixed paper'); ok(!T.blocked('paper'), 'paper still locked');
+      ok(!T.blocked('lesson', T.nextLesson().id) && T.blocked('lesson', 'exam2'), 'lesson locks'); ok(!T.blocked('qs', 'geo') && !T.blocked('paper') && T.EXAM.every(q => !T.blocked('q', q.id)), 'exam questions open from the start');
+      const pap = T.ACT.paper().map(x => x.q); ok(pap.length === 4 && new Set(pap.map(q => q.t)).size === 4, 'mixed paper');
       return out; })) fail(x);
     // damaged storage is ignored, good entries survive
     await p.evaluate(() => localStorage.setItem('maths-course', JSON.stringify({ lessons: { exp1: [1], x: '<b>' }, cards: { exp1: [1], exp2: [2, 9] }, at: { exp2: [999, 2] } }))); await p.reload();

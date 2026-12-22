@@ -1,4 +1,4 @@
-# Maths from the basics
+# Maths from zero
 
 A maths course for a phone: 54 short lessons in 9 topics, practice on a maths keypad, 32 exam questions marked step by step, and searchable formulas. It works without internet and keeps progress on the device.
 
