@@ -1,0 +1,186 @@
+# Facts, methods and traps. A card is saved in progress as topic + position (exp0, exp1, …): never reorder or delete, only add at the end of a topic.
+# "## key" starts a topic. Card line: KIND :: front :: back   (KIND F = formula/fact, M = method, T = trap)
+# Inline maths: \fr{a}{b} \sq{x} \cv{a}{b}{c} \bv{AB} \int{lo}{hi} \lim{x→a} \binom{n}{k}, ^{sup}, _{sub}.
+
+## seq
+F :: Arithmetic sequence: the n-th term :: u_{n} = u_{1} + (n − 1)d   (or u_{n} = u_{0} + nd when the first term is u_{0})
+F :: Arithmetic series: the sum of the first n terms :: S_{n} = \fr{n}{2}(u_{1} + u_{n}) = \fr{n}{2}(2u_{1} + (n − 1)d)
+F :: Geometric sequence: the n-th term :: u_{n} = u_{1}r^{n − 1}
+F :: Geometric series: the sum of the first n terms :: S_{n} = \fr{u_{1}(1 − r^{n})}{1 − r}, for r ≠ 1
+F :: Sum to infinity of a geometric series, and when it exists :: S_{∞} = \fr{u_{1}}{1 − r}, only when |r| < 1 (that is, −1 < r < 1)
+F :: 1 + 2 + 3 + … + n :: \fr{n(n + 1)}{2}
+F :: The limit of r^{n} as n → +∞ :: 0 if |r| < 1;  1 if r = 1;  +∞ if r > 1;  no limit if r ≤ −1
+M :: How do you prove that (u_{n}) is arithmetic? :: Show that u_{n+1} − u_{n} is a constant that does not depend on n. That constant is d.
+M :: How do you prove that (v_{n}) is geometric? :: Show that \fr{v_{n+1}}{v_{n}} is a constant, or write v_{n+1} = r · v_{n} with r a constant. Conclude: "so (v_{n}) is geometric with ratio r".
+M :: a, b, c are consecutive terms of an arithmetic sequence. Which equation? :: b − a = c − b, that is 2b = a + c
+M :: a, b, c are consecutive terms of a geometric sequence. Which equation? :: \fr{b}{a} = \fr{c}{b}, that is b^{2} = ac
+M :: u_{n+1} = au_{n} + b with a ≠ 1. How do you find the limit ℓ? :: Solve ℓ = aℓ + b, so ℓ = \fr{b}{1 − a}. Then v_{n} = u_{n} − ℓ is geometric with ratio a.
+M :: u_{n+1} = \fr{3}{4}u_{n} + 5 and v_{n} = u_{n} − 20. Prove that (v_{n}) is geometric. :: v_{n+1} = u_{n+1} − 20 = \fr{3}{4}u_{n} − 15 = \fr{3}{4}(u_{n} − 20) = \fr{3}{4}v_{n}. The ratio \fr{3}{4} is constant, so (v_{n}) is geometric.
+M :: You have v_{n} = v_{1}r^{n − 1} and v_{n} = u_{n} − ℓ. How do you get u_{n} and its limit? :: u_{n} = v_{n} + ℓ = v_{1}r^{n − 1} + ℓ. If |r| < 1 then r^{n − 1} → 0, so u_{n} → ℓ.
+M :: Find the smallest n with u_{1}r^{n − 1} < 0.01 (0 < r < 1) :: Take ln of both sides. Dividing by ln r < 0 flips the inequality. Round n up to the next whole number, and check with a GDC table.
+M :: How do you show a sequence is increasing? :: Show u_{n+1} − u_{n} > 0 for every n (or \fr{u_{n+1}}{u_{n}} > 1 when all terms are positive).
+M :: A quantity grows by p% each year. Which sequence? :: Geometric with r = 1 + \fr{p}{100} (decrease: r = 1 − \fr{p}{100}). After n years: u_{0}r^{n}.
+M :: A ball is dropped from height h and bounces back to a fraction r of its height each time. Total distance travelled? :: h + 2 · \fr{rh}{1 − r}: down once, then every rebound goes up and down. From 3 m with r = 0.6: 3 + 2 × \fr{1.8}{0.4} = 12 m.
+T :: How many terms are there from u_{5} to u_{20}? :: 20 − 5 + 1 = 16 terms, not 15.
+T :: Using S_{∞} without a reason :: Write "|r| < 1, so S_{∞} exists" before using the formula. That sentence carries a mark.
+
+## exp
+F :: The three ln laws :: ln(ab) = ln a + ln b;  ln\fr{a}{b} = ln a − ln b;  ln(a^{k}) = k ln a   (a, b > 0)
+F :: ln 1, ln e, e^{ln x}, ln(e^{x}) :: ln 1 = 0;  ln e = 1;  e^{ln x} = x for x > 0;  ln(e^{x}) = x for every x
+F :: The domain of ln(u(x)) :: Every x with u(x) > 0 (strictly positive).
+F :: Change of base :: log_{a} x = \fr{ln x}{ln a}
+F :: The derivatives of e^{u} and ln u :: (e^{u})′ = u′e^{u};  (ln u)′ = \fr{u′}{u}
+F :: The derivative of a^{x} :: (a^{x})′ = a^{x} ln a
+F :: As x → +∞: \fr{e^{x}}{x^{n}}, x^{n}e^{−x} and \fr{ln x}{x} :: \fr{e^{x}}{x^{n}} → +∞;  x^{n}e^{−x} → 0;  \fr{ln x}{x} → 0.  The exponential beats any power, which beats ln.
+F :: x ln x as x → 0^{+}, and xe^{x} as x → −∞ :: Both tend to 0.
+F :: ln x as x → 0^{+}, and e^{x} as x → −∞ :: ln x → −∞;  e^{x} → 0 (from above), so y = 0 is an asymptote.
+M :: Solve 2e^{2x} − 5e^{x} − 3 = 0 :: Let X = e^{x} > 0: 2X^{2} − 5X − 3 = 0, so (2X + 1)(X − 3) = 0. X = 3 or X = −\fr{1}{2} (rejected, since e^{x} > 0). So x = ln 3.
+M :: Solve (ln x)^{2} − ln x − 6 = 0 :: Let X = ln x: X^{2} − X − 6 = 0, so X = 3 or X = −2. So x = e^{3} or x = e^{−2}.
+M :: Solve e^{x} = 7 − 10e^{−x} :: Multiply by e^{x}: e^{2x} − 7e^{x} + 10 = 0, so e^{x} = 2 or e^{x} = 5. So x = ln 2 or x = ln 5.
+M :: Solve log_{2} x + log_{2}(x − 2) = 3 :: Domain x > 2. log_{2}(x(x − 2)) = 3, so x^{2} − 2x = 8, so x = 4 or x = −2. Reject −2 (not in the domain): x = 4.
+M :: Solve 3^{x} = 7 exactly :: Take ln: x ln 3 = ln 7, so x = \fr{ln 7}{ln 3}.
+M :: Solve 0.8^{n} < 0.1 :: n ln 0.8 < ln 0.1. Since ln 0.8 < 0, dividing flips the sign: n > \fr{ln 0.1}{ln 0.8} ≈ 10.3, so n ≥ 11.
+M :: The tangent to y = f(x) at x = a :: y = f′(a)(x − a) + f(a). Find f(a) and f′(a) first, then expand to y = mx + p.
+F :: Model y = Ae^{kt}: doubling time and half-life :: Doubling time \fr{ln 2}{k} (k > 0). Half-life \fr{ln 2}{|k|} (k < 0).
+M :: How do you linearise y = ae^{bx}? :: ln y = ln a + bx. Plot ln y against x: gradient b, intercept ln a, so a = e^{intercept}.
+M :: How do you linearise y = ax^{b}? :: ln y = ln a + b ln x. Plot ln y against ln x: gradient b, intercept ln a.
+T :: Is ln(a + b) = ln a + ln b? :: No. Only ln(ab) = ln a + ln b. There is no rule for the ln of a sum.
+T :: You found two solutions of a log equation :: Check each one in the domain (every ln argument > 0) and reject in writing: "x = −2 rejected since x > 2".
+T :: e^{x} = −2 :: No solution, since e^{x} > 0 for all x. Write this reason down.
+
+## rf
+F :: Horizontal asymptote :: If \lim{x→±∞} f(x) = L (a number), then y = L is a horizontal asymptote.
+F :: Vertical asymptote :: If \lim{x→a} f(x) = ±∞, then x = a is a vertical asymptote. Look where a denominator is 0 or where a ln argument tends to 0^{+}.
+F :: Oblique asymptote y = mx + p :: \lim{x→±∞} [f(x) − (mx + p)] = 0. For a rational function, divide the polynomials: the quotient is the asymptote.
+M :: The limit at ±∞ of a rational function :: Keep only the leading terms: \fr{ax^{n} + …}{bx^{n} + …} → \fr{a}{b}. If the bottom has the higher degree, the limit is 0.
+F :: The four indeterminate forms :: \fr{0}{0}, \fr{∞}{∞}, 0 × ∞ and ∞ − ∞. Forms such as \fr{1}{0^{+}} = +∞ are not indeterminate.
+M :: L'Hôpital's rule :: If \fr{f(x)}{g(x)} gives \fr{0}{0} or \fr{∞}{∞}, then lim \fr{f(x)}{g(x)} = lim \fr{f′(x)}{g′(x)}. Name the indeterminate form first.
+F :: Product rule and quotient rule :: (uv)′ = u′v + uv′;  (\fr{u}{v})′ = \fr{u′v − uv′}{v^{2}}
+F :: Chain rule :: (f(g(x)))′ = g′(x) · f′(g(x)). Example: ((3x + 1)^{5})′ = 15(3x + 1)^{4}
+M :: The steps of a full function study :: Domain → limits at the boundaries (asymptotes) → f′ and its sign → table of variations with exact extrema → f″ for convexity and inflection → intercepts → sketch.
+M :: f′(x) = (1 − x)e^{−x}. What is the sign of f′? :: e^{−x} > 0 for all x, so f′ has the sign of 1 − x: positive for x < 1, negative for x > 1. Maximum at x = 1.
+F :: What f″ tells you :: f″ > 0: convex (∪, the curve lies above its tangents). f″ < 0: concave (∩). Inflection point: where f″ changes sign.
+M :: Show that f(x) = k has exactly one solution on [a; b] :: f is continuous and strictly monotonic on [a; b], and k lies between f(a) and f(b). By the intermediate value theorem there is exactly one solution.
+M :: Family f_{a}: find a so the curve passes through (x_{0}, y_{0}) :: Substitute: f_{a}(x_{0}) = y_{0}, then solve for a.
+M :: Show that every curve of the family f_{a} passes through one fixed point :: Find the x for which f_{a}(x) does not depend on a (set the part multiplied by a to 0). That point lies on every curve.
+M :: Find the curve on which the extrema of f_{a} lie :: Find x_{a} from f_{a}′(x) = 0 and y_{a} = f_{a}(x_{a}). Eliminate a to get y as a function of x.
+F :: Composite function f ∘ g :: (f ∘ g)(x) = f(g(x)): apply g first, then f. Domain: x in the domain of g with g(x) in the domain of f.
+M :: How do you find the inverse function f^{−1}? :: Write y = f(x), swap x and y, solve for y. The domain of f^{−1} is the range of f. The graph is the reflection in y = x.
+F :: The modulus |x|, and the graph of y = |f(x)| :: |x| = x if x ≥ 0, and −x if x < 0. For y = |f(x)|, reflect the parts below the x-axis upwards.
+M :: A piecewise function is continuous at x = a when… :: left limit = right limit = f(a).
+M :: A piecewise function is differentiable at x = a when… :: it is continuous at a AND the left and right derivatives at a are equal (no corner).
+M :: Odd or even? :: Even: f(−x) = f(x), symmetric in the y-axis. Odd: f(−x) = −f(x), symmetric about the origin.
+M :: "Match each function with its graph" :: Use quick facts: domain, value at 0, asymptotes, sign, increasing or decreasing. Justify each match with one fact.
+T :: "f′(x) > 0, so f is increasing" with no reason :: Say why: "since e^{−x} > 0 and 1 − x > 0 for x < 1". The reason earns the R mark.
+T :: A table of variations with decimals or no end values :: Put the exact extreme values (such as f(1) = \fr{1}{e}) and the limits at both ends in the table.
+
+## int
+F :: A primitive of x^{n} :: \fr{x^{n+1}}{n + 1} + c for n ≠ −1;  for n = −1 it is ln|x| + c
+F :: A primitive of (ax + b)^{n} :: \fr{(ax + b)^{n+1}}{a(n + 1)} + c, for n ≠ −1
+F :: A primitive of e^{ax+b} and of \fr{1}{ax + b} :: \fr{1}{a}e^{ax+b} + c;  \fr{1}{a} ln|ax + b| + c
+F :: A primitive of \fr{u′}{u} and of u′e^{u} :: ln|u| + c;  e^{u} + c
+F :: A primitive of cos x and of sin x :: sin x + c;  −cos x + c
+F :: The fundamental theorem :: \int{a}{b} f(x) dx = [F(x)]_{a}^{b} = F(b) − F(a), where F′ = f
+F :: Three properties of integrals :: \int{a}{b} f + \int{b}{c} f = \int{a}{c} f;  \int{a}{b} kf = k\int{a}{b} f;  \int{b}{a} f = −\int{a}{b} f
+F :: The mean value of f on [a; b] :: \fr{1}{b − a}\int{a}{b} f(x) dx
+M :: "Prove that F is a primitive of f" :: Differentiate F and show F′(x) = f(x). Do not integrate f.
+M :: The area between a curve and the x-axis when f changes sign :: Find the roots, split the integral, and add the absolute values. Where f < 0 the area is −\int f.
+M :: The area between two curves :: Find where they meet, then area = \int{a}{b} (top − bottom) dx. If they cross inside [a; b], split.
+M :: \int \fr{2x}{x^{2} + 1} dx :: It is \fr{u′}{u} with u = x^{2} + 1: ln(x^{2} + 1) + c.
+M :: \int xe^{x^{2}} dx :: Write it as \fr{1}{2} · 2xe^{x^{2}} = \fr{1}{2}u′e^{u}: \fr{1}{2}e^{x^{2}} + c.
+M :: Partial fractions: \fr{5x + 1}{(x − 1)(x + 2)} :: Write \fr{A}{x − 1} + \fr{B}{x + 2}. Put x = 1: 6 = 3A, so A = 2. Put x = −2: −9 = −3B, so B = 3. The primitive is 2 ln|x − 1| + 3 ln|x + 2| + c.
+M :: Integration by parts :: \int uv′ dx = uv − \int u′v dx. Take u = the polynomial (it gets simpler), v′ = the part that is easy to integrate (such as e^{x}).
+M :: \int{1}{+∞} \fr{1}{x^{2}} dx :: \int{1}{t} x^{−2} dx = 1 − \fr{1}{t} → 1 as t → +∞. The integral converges to 1.
+T :: A negative "area" :: An integral can be negative, an area cannot. If f < 0, the area is −\int f.
+T :: \int e^{3x} dx = e^{3x} + c? :: No: \fr{1}{3}e^{3x} + c. Check by differentiating your answer.
+T :: Forgetting + c :: Indefinite integrals need + c. Definite integrals do not.
+
+## geo
+F :: The vector \bv{AB} :: \bv{AB} = B − A (coordinates of B minus coordinates of A)
+F :: The length of a vector :: |\cv{a}{b}{c}| = \sq{a^{2} + b^{2} + c^{2}}
+F :: The midpoint of [AB] :: (\fr{x_{A} + x_{B}}{2}, \fr{y_{A} + y_{B}}{2}, \fr{z_{A} + z_{B}}{2})
+F :: The dot product, both forms :: \bv{u} · \bv{v} = x_{1}x_{2} + y_{1}y_{2} + z_{1}z_{2} = |\bv{u}||\bv{v}| cos θ
+F :: Perpendicular vectors :: \bv{u} ⊥ \bv{v} ⇔ \bv{u} · \bv{v} = 0
+F :: The angle between two vectors :: cos θ = \fr{\bv{u} · \bv{v}}{|\bv{u}||\bv{v}|}
+F :: The cross product \cv{a_{1}}{a_{2}}{a_{3}} × \cv{b_{1}}{b_{2}}{b_{3}} :: \cv{a_{2}b_{3} − a_{3}b_{2}}{a_{3}b_{1} − a_{1}b_{3}}{a_{1}b_{2} − a_{2}b_{1}}, a vector perpendicular to both.
+F :: The area of a parallelogram ABCD and of a triangle ABC :: Parallelogram: |\bv{AB} × \bv{AD}|.  Triangle: \fr{1}{2}|\bv{AB} × \bv{AC}|.
+F :: The volume of a parallelepiped and of a tetrahedron :: Parallelepiped: |\bv{a} · (\bv{b} × \bv{c})|.  Tetrahedron: \fr{1}{6}|\bv{a} · (\bv{b} × \bv{c})|.
+M :: How do you prove that A, B, C, D are coplanar? :: Show the triple product \bv{AB} · (\bv{AC} × \bv{AD}) = 0.
+M :: How do you prove that A, B, C are collinear? :: Show \bv{AB} = k\bv{AC} for some number k (or \bv{AB} × \bv{AC} = \bv{0}).
+F :: Vector equation of a line :: \bv{r} = \bv{a} + λ\bv{d}: a point A and a direction vector \bv{d}. Parametric: x = x_{A} + λd_{1}, y = y_{A} + λd_{2}, z = z_{A} + λd_{3}.
+F :: Cartesian (symmetric) form of a line :: \fr{x − x_{A}}{d_{1}} = \fr{y − y_{A}}{d_{2}} = \fr{z − z_{A}}{d_{3}}
+M :: Two lines: parallel, intersecting or skew? :: Are the directions multiples of each other? Yes: parallel (coincident if they share a point). No: solve for λ and μ. A solution means they intersect; no solution means skew.
+M :: The angle between two lines :: Use the direction vectors: cos θ = \fr{|\bv{d_{1}} · \bv{d_{2}}|}{|\bv{d_{1}}||\bv{d_{2}}|} (the acute angle).
+M :: The distance from a point P to the line through A with direction \bv{d} :: \fr{|\bv{AP} × \bv{d}|}{|\bv{d}|}
+M :: The distance between two skew lines :: \bv{n} = \bv{d_{1}} × \bv{d_{2}}, then distance = \fr{|\bv{A_{1}A_{2}} · \bv{n}|}{|\bv{n}|}
+F :: Cartesian equation of a plane :: ax + by + cz = d, with normal vector \bv{n} = \cv{a}{b}{c}. Find d by substituting a point of the plane.
+M :: The plane through A, B and C :: \bv{n} = \bv{AB} × \bv{AC}, then ax + by + cz = d with d = \bv{n} · \bv{a}.
+M :: The plane \bv{r} = \bv{a} + λ\bv{u} + μ\bv{v} in Cartesian form :: \bv{n} = \bv{u} × \bv{v}, then d = \bv{n} · \bv{a}.
+M :: Where does a line meet a plane? :: Put the line's general point (x_{A} + λd_{1}, …) into the plane equation, solve for λ, then put λ back into the line.
+M :: A line parallel to a plane, or lying in it :: \bv{d} · \bv{n} = 0 means parallel. If one point of the line also satisfies the plane equation, the line lies in the plane.
+M :: A line perpendicular to a plane :: Its direction is a multiple of the normal: \bv{d} = k\bv{n}.
+M :: The angle between a line and a plane :: sin θ = \fr{|\bv{d} · \bv{n}|}{|\bv{d}||\bv{n}|}. It is sin, because the angle with the normal is the complement.
+M :: The angle between two planes; parallel or perpendicular planes :: cos θ = \fr{|\bv{n_{1}} · \bv{n_{2}}|}{|\bv{n_{1}}||\bv{n_{2}}|}. Parallel: normals are multiples. Perpendicular: \bv{n_{1}} · \bv{n_{2}} = 0.
+F :: The distance from (x_{0}, y_{0}, z_{0}) to the plane ax + by + cz = d :: \fr{|ax_{0} + by_{0} + cz_{0} − d|}{\sq{a^{2} + b^{2} + c^{2}}}
+T :: Using the point A as a direction vector :: A point is not a direction. The direction of line AB is \bv{AB} = B − A.
+T :: Calling two lines "skew" too early :: First check whether the directions are parallel, then try to solve the system.
+
+## biv
+F :: Pearson's r: its range and what it tells you :: −1 ≤ r ≤ 1. The sign gives the direction. |r| close to 1 means strong linear correlation; r close to 0 means no linear correlation.
+F :: The strength words for |r| (your course's table) :: 1 perfect;  0.95 to 1 very strong;  0.87 to 0.95 strong;  0.7 to 0.87 moderate;  0.5 to 0.7 weak;  below 0.5 very weak
+M :: Describe a scatter diagram :: Four things: direction, linearity, strength, outliers. Example: "a strong, positive, linear correlation with no outliers".
+F :: The coefficient of determination r^{2} :: The proportion of the variation in y that is explained by the variation in x. Example: r = −0.9 gives r^{2} = 0.81, so 81%.
+M :: The r^{2} sentence to learn :: "r^{2} ≈ 0.72, so 72% of the variation in [y] can be explained by the variation in [x]. The other 28% is due to other factors."
+M :: r^{2} = 0.5776 and the correlation is negative. What is r? :: r = −\sq{0.5776} = −0.76. Take the sign from the direction.
+F :: The point every regression line goes through :: The mean point (x̄, ȳ). So b = ȳ − ax̄.
+M :: Interpret the gradient a of y = ax + b in context :: "For each extra [1 unit of x], [y] increases by about a [units of y]." Use the names and units from the question.
+F :: Interpolation and extrapolation :: Interpolation: predicting inside the range of the data, reliable if the correlation is strong. Extrapolation: outside the range, unreliable.
+F :: Correlation and causation :: A strong correlation does not prove that x causes y. A hidden third variable may drive both.
+M :: Non-linear data: which model? :: Exponential y = ae^{bx}: ln y is linear in x. Power y = ax^{b}: ln y is linear in ln x. Choose the transformation with |r| closest to 1.
+M :: z = ln y and z = 0.3x + 1.2. Write y in terms of x. :: y = e^{0.3x + 1.2} = e^{1.2} · e^{0.3x} ≈ 3.32e^{0.3x}
+M :: An outlier: what do you do? :: Identify it by its coordinates, give a reason (error or unusual case), and recalculate r and the line without it if that is justified.
+T :: Rounding the regression coefficients before predicting :: Keep the full stored values in the GDC. Round only the final answer.
+T :: "r = 0.95, so x causes y" :: Loses the mark. Say: "strong correlation, but this does not prove that x causes y".
+
+## cp
+F :: Conditional probability :: P(A|B) = \fr{P(A ∩ B)}{P(B)}
+F :: The multiplication rule :: P(A ∩ B) = P(A) × P(B|A)
+F :: Independent events :: A and B are independent ⇔ P(A ∩ B) = P(A) × P(B) ⇔ P(A|B) = P(A)
+F :: The law of total probability :: P(B) = P(A)P(B|A) + P(A′)P(B|A′)
+F :: Bayes' theorem :: P(A|B) = \fr{P(A)P(B|A)}{P(A)P(B|A) + P(A′)P(B|A′)}
+F :: The addition rule :: P(A ∪ B) = P(A) + P(B) − P(A ∩ B)
+F :: Complements :: P(A′) = 1 − P(A);  P(A′|B) = 1 − P(A|B)
+M :: The question says "given that…" :: It is conditional: the "given" event goes underneath, in the denominator.
+M :: Tree diagrams :: Multiply along the branches, then add the ends you want. The branches leaving one point add up to 1.
+M :: Two-way table: P(A|B) :: Divide the count for "A and B" by the total for B (that row or column), not by the grand total.
+M :: Two draws without replacement from 5 red and 3 blue :: The second probability changes: P(red, red) = \fr{5}{8} × \fr{4}{7} = \fr{5}{14}
+M :: P(at least one) :: 1 − P(none)
+T :: Mutually exclusive or independent? :: Mutually exclusive: P(A ∩ B) = 0. Independent: P(A ∩ B) = P(A)P(B). Two events with non-zero probabilities cannot be both.
+T :: P(A|B) and P(B|A) :: They are different. P(positive | ill) is not P(ill | positive). Use Bayes to turn one into the other.
+
+## bin
+F :: When is X ~ B(n, p) a good model? :: A fixed number n of trials; each one a success or a failure; the same probability p each time; the trials are independent.
+F :: P(X = k) for X ~ B(n, p) :: \binom{n}{k}p^{k}(1 − p)^{n − k}
+F :: \binom{n}{k} :: \fr{n!}{k!(n − k)!}
+F :: Mean, variance and standard deviation of B(n, p) :: E(X) = np;  Var(X) = np(1 − p);  σ = \sq{np(1 − p)}
+F :: A discrete random variable: E(X) and Var(X) :: E(X) = Σ x_{i}p_{i};  Var(X) = Σ x_{i}^{2}p_{i} − (E(X))^{2}. The p_{i} add up to 1.
+F :: The cumulative distribution function F(x) :: F(x) = P(X ≤ x), so P(X = k) = F(k) − F(k − 1).
+M :: P(X ≥ 3) on the GDC :: 1 − P(X ≤ 2) = 1 − binomcdf(n, p, 2)
+M :: P(3 ≤ X ≤ 7) on the GDC :: P(X ≤ 7) − P(X ≤ 2)
+M :: P(X > 4) and P(X < 4) :: P(X > 4) = 1 − P(X ≤ 4);  P(X < 4) = P(X ≤ 3)
+M :: The smallest n with P(at least one success) ≥ 0.99 :: 1 − (1 − p)^{n} ≥ 0.99, so (1 − p)^{n} ≤ 0.01, so n ≥ \fr{ln 0.01}{ln(1 − p)} (the sign flips because ln(1 − p) < 0). Round up.
+M :: How do you state a binomial model? :: "X = the number of [successes] in n trials. X ~ B(n, p), because the n trials are independent with the same probability p."
+M :: The expected gain in a game :: E(G) = Σ gain × probability, with the cost to play taken off each gain. A fair game has E(G) = 0.
+T :: P(X ≥ 3) = 1 − P(X ≤ 3)? :: No. P(X ≥ 3) = 1 − P(X ≤ 2).
+T :: Rounding p before using it :: Enter the exact p (such as \fr{1}{6}) in the GDC. Round only the final answer, to 3 s.f.
+
+## exam
+M :: The Part A answer is ln 3 or \fr{5}{12}. Do you give a decimal? :: No. Part A wants exact values; a decimal loses the accuracy mark.
+M :: How do you finish a "show that" question? :: Reach exactly the given expression, then write a conclusion ("as required"). Never start from the answer.
+M :: The question says "Hence…" :: Use the result you have just found. Another method may score 0.
+M :: You cannot do part (a) of a long question :: Use the given answer (from a "show that", or the value in the question) and carry on with (b) and (c). Later parts often stand alone.
+M :: Answering in context :: Use the names and units of the question: "after 7.4 minutes", not "x = 7.4".
+M :: Accuracy in Part B :: 3 significant figures unless told otherwise. Keep full values stored in the GDC until the end.
+M :: What do you write when the GDC does the work? :: The formula or command with its inputs, such as binomcdf(20, 0.3, 4) = 0.238. A bare number can lose the method mark.
+M :: Stuck on a question for too long :: Leave a gap, move on, and come back at the end. Marks later in the paper are worth the same.
+M :: The last 10 minutes :: Re-read each question: did you answer what was asked? Exact or 3 s.f.? Units? Rejected solutions? Substitute a solution back to check it.

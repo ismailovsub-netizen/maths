@@ -1,0 +1,179 @@
+# One common mistake for every lesson ("!"), and quick questions for the lessons that have no drill ("?").
+# "# lesson id", then "! text", then "? question || right answer || wrong || wrong || the reason". The app shuffles the answers.
+# exp1
+! Writing x = \fr{5}{e} for e^{x} = 5. The e is not multiplying x, it is raised to the power x. Only ln brings x down: x = ln 5.
+# exp2
+! Writing ln(a + b) = ln a + ln b. There is no rule for the ln of a sum. Only a **product** inside splits into a sum outside.
+# exp3
+! Throwing away the wrong solution. A negative X is impossible for X = e^{x}, but fine for X = ln x: ln x = −2 gives x = e^{−2}.
+# exp4
+! Giving both answers of the quadratic without checking them. Every log in the **original** equation must have something positive inside.
+# exp5
+! Forgetting to flip the inequality. When you divide by ln 0.8, you divide by a negative number, so < becomes >.
+# exp6
+! Writing (e^{3x})′ = e^{3x}. The inside has its own derivative, so the answer is 3e^{3x}.
+? What is the derivative of e^{5x}? || 5e^{5x} || e^{5x} || 5xe^{5x − 1} || The derivative of e^{u} is u′e^{u}. Here u = 5x, so u′ = 5. The power rule is for x^{n}, not for e^{x}.
+? What is the derivative of ln(x^{2} + 4)? || \fr{2x}{x^{2} + 4} || \fr{1}{x^{2} + 4} || \fr{x^{2} + 4}{2x} || (ln u)′ = \fr{u′}{u}: the derivative of the inside goes on top, and the inside goes underneath.
+? f(2) = 3 and f′(2) = 4. What is the tangent at x = 2? || y = 4x − 5 || y = 4x + 3 || y = 3x + 4 || y = f′(2)(x − 2) + f(2) = 4(x − 2) + 3 = 4x − 5. The slope is f′(2), not f(2).
+# exp7
+! Writing "\fr{∞}{∞} = 1". Two infinities do not cancel. Ask which one grows faster, and name the rule you use.
+? What is the limit of \fr{x^{5}}{e^{x}} as x → +∞? || 0 || +∞ || 1 || The exponential beats every power, and it is underneath, so the fraction goes to 0.
+? What is the limit of \fr{x}{ln x} as x → +∞? || +∞ || 0 || 1 || Every power of x beats ln x. The winner is on top, so the limit is +∞.
+? What is the limit of x^{2}e^{−x} as x → +∞? || 0 || +∞ || −∞ || x^{2}e^{−x} = \fr{x^{2}}{e^{x}}. The exponential wins underneath, so the limit is 0.
+# exp8
+! Rounding k too early. k = 0.0231 and k = 0.02 give very different answers after 50 years. Keep the exact value, such as \fr{ln 2}{30}.
+? A quantity doubles every 10 years. What is k in y = Ae^{kt}? || \fr{ln 2}{10} || \fr{2}{10} || 10 ln 2 || After 10 years e^{10k} = 2, so 10k = ln 2 and k = \fr{ln 2}{10}.
+? In y = 80e^{−0.3t}, what is the starting value? || 80 || 0.3 || 80e^{−0.3} || At t = 0, e^{0} = 1, so y = 80.
+? A plot of ln y against x is a straight line. Which model fits? || y = ae^{bx} || y = ax^{b} || y = ax + b || ln y = ln a + bx is linear in x, so y = ae^{bx}. For y = ax^{b} you would plot ln y against ln x.
+# rf1
+! Writing an asymptote as a number. "2" is not a line. Write the equation: y = 2 for a horizontal one, x = 2 for a vertical one.
+# rf2
+! Using L'Hôpital's rule on a limit that is not \fr{0}{0} or \fr{∞}{∞}. For \fr{x + 1}{x} at x = 1 you just put x = 1 in and get 2.
+# rf3
+! Writing (uv)′ = u′v′. For x · x that would give 1, but the derivative of x^{2} is 2x. Each part takes its turn: u′v + uv′.
+# rf4
+! Stopping at f′(x) = 0. That finds a flat spot. You still have to show that f′ changes sign there.
+# rf5
+! Saying "f″(x) = 0, so it is an inflection point". For x^{4}, f″(0) = 0 but the curve never switches its bend. Show that f″ **changes sign**.
+? f″(x) = 6x − 12. Where is the inflection point? || At x = 2, because f″ changes sign there || At x = 2, because f′(2) = 0 || There is none || f″ is negative before 2 and positive after 2, so the bend switches at x = 2. f′ is not needed.
+? On an interval f′ > 0 and f″ < 0. What does the curve do? || It goes up, but less and less steeply || It goes up, more and more steeply || It goes down || f′ > 0 means up. f″ < 0 means the slope is getting smaller, so the climb flattens.
+? f is continuous and increasing on [0; 3], f(0) = −1 and f(3) = 5. How many solutions has f(x) = 2 there? || Exactly one || At least one, maybe more || Three || 2 lies between −1 and 5, so the curve hits it. Because f only goes up, it can't come back to it.
+# rf6
+! Putting in a number for a because it is easier. A result for a = 1 says nothing about the other curves. Keep the letter.
+? f_{a}(x) = ax^{2} + 1 passes through (2, 13). What is a? || 3 || 6 || 13 || f_{a}(2) = 4a + 1 = 13, so 4a = 12 and a = 3.
+? Which point lies on every curve f_{a}(x) = x^{2} + a(x − 3)? || (3, 9) || (0, 0) || (3, 0) || a disappears when x − 3 = 0. At x = 3, f_{a}(3) = 9 for every a.
+? f_{a}(x) = x^{2} − 2ax. Where is its minimum? || At x = a || At x = 2a || At x = 0 || f_{a}′(x) = 2x − 2a = 0 gives x = a. The derivative goes from negative to positive there.
+# rf7
+! Doing f(g(x)) in the wrong order. The function **closest to x** works first, so start with g.
+? f(x) = x + 1 and g(x) = x^{2}. What is f(g(3))? || 10 || 16 || 12 || g works first: g(3) = 9. Then f(9) = 10. (16 is g(f(3)).)
+? What is the inverse of f(x) = 2x − 6? || \fr{x + 6}{2} || \fr{x}{2} + 6 || \fr{1}{2x − 6} || f doubles, then subtracts 6. To undo it, add 6 first, then halve. \fr{1}{f(x)} is something else.
+? Solve |x − 4| < 3. || 1 < x < 7 || x < 7 || −7 < x < 7 || x must be less than 3 away from 4, so it lies between 4 − 3 and 4 + 3.
+# rf8
+! Checking only that the slopes match. A curve with a gap can have equal slopes on both sides. Check that it is **continuous** first.
+? f(x) = x^{2} for x ≤ 1 and f(x) = 2x + b for x > 1. Which b makes f continuous? || −1 || 1 || 0 || Left value: 1. Right limit: 2 + b. They match when b = −1.
+? With that b, is f also differentiable at x = 1? || Yes, both slopes are 2 || No, there is a corner || No, there is a gap || (x^{2})′ = 2x gives 2 on the left, and the line has slope 2 on the right. No corner.
+? A graph is symmetric in the y-axis. Which function can it be? || f(x) = x^{2} + 3 || f(x) = x^{3} || f(x) = e^{x} || f(−x) = (−x)^{2} + 3 = f(x), so f is even. x^{3} is odd, and e^{x} is neither.
+# int1
+! Forgetting **+ c**. Without limits there are infinitely many primitives, and c stands for all of them.
+? What is a primitive of 6x^{2}? || 2x^{3} || 12x || 3x^{3} || Add 1 to the power and divide by it: \fr{6x^{3}}{3} = 2x^{3}. Check: (2x^{3})′ = 6x^{2}. 12x is the derivative.
+? What is a primitive of \fr{1}{x^{2}}? || −\fr{1}{x} || ln(x^{2}) || \fr{1}{3x^{3}} || Write it as x^{−2}. Adding 1 gives x^{−1}, and dividing by −1 gives −\fr{1}{x}. ln is only for \fr{1}{x}.
+? You must prove that F is a primitive of f. What do you do? || Differentiate F and get f || Integrate f and get F || Check that F(0) = f(0) || "F is a primitive of f" means F′ = f. Differentiating is easier and is a full proof.
+# int2
+! Losing a minus sign: 4 − (−3) is 7, not 1. Put F(a) in brackets before you subtract it.
+# int3
+! Multiplying by a instead of dividing. Differentiating e^{3x} gives a factor 3, so integrating has to give \fr{1}{3}.
+# int4
+! Using this pattern when the derivative is not there. In \int e^{x^{2}} dx there is no x in front, so there is nothing to match.
+? What is a primitive of \fr{3x^{2}}{x^{3} + 5}? || ln|x^{3} + 5| || \fr{x^{3}}{x^{3} + 5} || 3 ln|x^{3} + 5| || The top is exactly the derivative of the bottom, so it is \fr{u′}{u}, and that gives ln|u|.
+? What is a primitive of 4xe^{x^{2}}? || 2e^{x^{2}} || 4e^{x^{2}} || 2x^{2}e^{x^{2}} || u = x^{2} has u′ = 2x. So 4xe^{x^{2}} = 2 · u′e^{u}, and a primitive is 2e^{x^{2}}.
+? What is a primitive of \fr{x}{x^{2} + 9}? || \fr{1}{2} ln(x^{2} + 9) || ln(x^{2} + 9) || 2 ln(x^{2} + 9) || The top should be 2x. Write it as \fr{1}{2} · \fr{2x}{x^{2} + 9}, which gives \fr{1}{2} ln(x^{2} + 9).
+# int5
+! Giving a negative area. If your answer is negative, you did bottom minus top, or the region is under the x-axis.
+# int6
+! Dropping the sign in \fr{B}{x + 2}. To make x + 2 zero you need x = **−2**, not 2.
+# int7
+! Choosing u the wrong way round. If the new integral looks harder than the old one, swap u and v′.
+? For \int xe^{2x} dx by parts, what should u be? || u = x || u = e^{2x} || u = xe^{2x} || x becomes 1 when you differentiate it, so the new integral is easy. With u = e^{2x} it would get harder.
+? What is a primitive of xe^{x}? || (x − 1)e^{x} || \fr{x^{2}}{2}e^{x} || (x + 1)e^{x} || By parts: xe^{x} − \int e^{x} dx = xe^{x} − e^{x}. You can't integrate the two factors separately.
+? \int{0}{t} e^{−x} dx = 1 − e^{−t}. What is the integral up to +∞? || 1 || 0 || It has no value || As t → +∞, e^{−t} → 0, so the integral settles at 1.
+# geo1
+! Working out A − B for \bv{AB}. That is the walk from B back to A. Always end minus start.
+? A(2, 1, 5) and B(4, 0, 1). What is \bv{AB}? || \cv{2}{−1}{−4} || \cv{−2}{1}{4} || \cv{6}{1}{6} || B − A = (4 − 2, 0 − 1, 1 − 5). The second answer is \bv{BA}.
+? What is the length of \cv{2}{−2}{1}? || 3 || 1 || 5 || \sq{4 + 4 + 1} = \sq{9} = 3. Squares are never negative.
+? What is the midpoint of A(1, 3, 0) and B(5, −1, 4)? || (3, 1, 2) || (2, −2, 2) || (6, 2, 4) || Add the coordinates and halve: \fr{1 + 5}{2} = 3, \fr{3 − 1}{2} = 1, \fr{0 + 4}{2} = 2.
+# geo2
+! Writing the dot product as a vector. You add the three products, so the answer is one number.
+# geo3
+! Getting the middle component with the wrong sign. It is a_{3}b_{1} − a_{1}b_{3}, not the other way round. Check with a dot product.
+# geo4
+! Forgetting the \fr{1}{6}, or leaving the volume negative. Take the absolute value of the triple product, then divide by 6.
+# geo5
+! Using the point as the direction. In \bv{r} = \bv{a} + λ\bv{d}, the direction is the vector **multiplied by λ**.
+? A line goes through A(1, 2, 3) and B(3, 2, 7). Which direction vector can you use? || \cv{1}{0}{2} || \cv{1}{2}{3} || \cv{4}{4}{10} || \bv{AB} = \cv{2}{0}{4}, and any multiple works, so \cv{1}{0}{2} does too. \cv{1}{2}{3} is only the point A.
+? Which point lies on \cv{x}{y}{z} = \cv{1}{0}{2} + λ\cv{2}{1}{−1}? || (5, 2, 0) || (3, 1, 3) || (2, 1, −1) || λ = 2 gives (1 + 4, 0 + 2, 2 − 2) = (5, 2, 0). One value of λ must fit all three coordinates.
+? What is a direction of the line \fr{x − 1}{3} = \fr{y + 2}{4} = z? || \cv{3}{4}{1} || \cv{1}{−2}{0} || \cv{3}{4}{0} || The numbers underneath are the direction. z is \fr{z}{1}, so the last one is 1.
+# geo6
+! Solving two equations and stopping there. The **third** equation decides whether the lines meet.
+? Two lines have directions \cv{2}{−4}{6} and \cv{−1}{2}{−3}. What are they? || Parallel, or the same line || Skew || Perpendicular || The first is −2 times the second. Now test one point to see if it is the same line.
+? The directions are not multiples, and the three equations have no common solution. What are the lines? || Skew || Parallel || The same line || Not parallel and no meeting point is exactly what skew means.
+? Both lines use the letter λ. What do you do before you set them equal? || Rename one of them μ || Set λ = 0 || Nothing || The lines can pass through the meeting point at different values, so they need different letters.
+# geo7
+! Forgetting to find d. The normal gives the tilt. A point of the plane gives the last number.
+# geo8
+! Giving λ as the answer. λ only tells you where on the line. Put it back in to get the **point**.
+# geo9
+! Using cos for a line and a plane. The formula has the normal in it, so the angle with the plane needs **sin**.
+? The normals of two planes have dot product 0. What are the planes? || Perpendicular || Parallel || The same plane || Planes meet at the same angle as their normals. Dot product 0 means 90°.
+? What is the distance from (0, 0, 0) to the plane 2x − 2y + z = 6? || 2 || 6 || \fr{2}{3} || \fr{|0 − 6|}{\sq{4 + 4 + 1}} = \fr{6}{3} = 2.
+? \fr{|\bv{d} · \bv{n}|}{|\bv{d}||\bv{n}|} = 0.5 for a line and a plane. What is the angle between them? || 30° || 60° || 45° || For a line and a plane it is sin θ = 0.5, so θ = 30°. 60° is the angle with the normal.
+# seq1
+! Multiplying d by n instead of n − 1. From the 1st term to the 10th there are only 9 steps.
+# seq2
+! Counting the terms wrongly. From 5 to 20 there are 20 − 5 **+ 1** = 16 terms.
+# seq3
+! Proving "geometric" with the first three terms. That shows it for three terms only. Use v_{n+1} and v_{n}.
+? 5, 15, 45, … is geometric. What is the 6th term? || 1215 || 3645 || 55 || u_{6} = 5 × 3^{5} = 1215. Five steps, not six.
+? A price falls 20% a year. What is the ratio? || 0.8 || 0.2 || 1.2 || 80% of the price is left each year, so you multiply by 0.8.
+? 4, x, 25 are consecutive geometric terms and x > 0. What is x? || 10 || 14.5 || 100 || x^{2} = 4 × 25 = 100, so x = 10. 14.5 would make them arithmetic.
+# seq4
+! Using S_{∞} when |r| ≥ 1. For 1 + 2 + 4 + … the formula gives −1, which is nonsense. Check |r| < 1 first, in writing.
+# seq5
+! Writing v_{n+1} = u_{n+1} and forgetting the − ℓ. Both v_{n} and v_{n+1} have the resting point taken off.
+# seq6
+! Rounding to the nearest whole number. If n > 7.2, the first n that works is **8**.
+? Which sequence is increasing? || u_{n} = 5 − \fr{1}{n + 1} || u_{n} = \fr{1}{n + 1} || u_{n} = (−2)^{n} || As n grows, \fr{1}{n + 1} shrinks, so less is taken off 5. (−2)^{n} jumps up and down.
+? Which is the first n with 0.5^{n} < 0.01? || 7 || 6 || 5 || n > \fr{ln 0.01}{ln 0.5} ≈ 6.64, so n = 7. Check: 0.5^{6} ≈ 0.016 is still too big.
+? u_{n+1} − u_{n} = −3n − 1 for n ≥ 0. What does the sequence do? || It decreases || It increases || It is constant || −3n − 1 is negative for every n ≥ 0, so each term is smaller than the one before.
+# cp1
+! Adding P(A) + P(B) for "A or B" and forgetting to take off the overlap.
+? P(A) = 0.6, P(B) = 0.3, P(A ∩ B) = 0.1. What is P(A ∪ B)? || 0.8 || 0.9 || 0.18 || 0.6 + 0.3 − 0.1 = 0.8. The overlap was counted twice.
+? You throw a die three times. What is P(at least one six)? || 1 − (\fr{5}{6})^{3} || 3 × \fr{1}{6} || (\fr{1}{6})^{3} || The opposite is no six at all: (\fr{5}{6})^{3}. Adding \fr{1}{6} three times counts some results twice.
+? P(A|B) = 0.7. What is P(A′|B)? || 0.3 || 0.7 || You can't tell || Inside the world of B, A either happens or not, so the two add up to 1.
+# cp2
+! Dividing by the total instead of the "given" group. The words after "given that" tell you what goes underneath.
+? P(A ∩ B) = 0.12 and P(B) = 0.4. What is P(A|B)? || 0.3 || 0.048 || 0.52 || P(A|B) = \fr{0.12}{0.4} = 0.3. The given event goes underneath.
+? 50 people: 20 wear glasses, and 8 of those 20 are left-handed. Given that a person wears glasses, what is P(left-handed)? || \fr{8}{20} || \fr{8}{50} || \fr{20}{50} || Shrink the world to the 20 with glasses. 8 of them are left-handed.
+? P(A) = 0.5 and P(B|A) = 0.2. What is P(A ∩ B)? || 0.1 || 0.7 || 0.4 || Along the branch you multiply: 0.5 × 0.2 = 0.1.
+# cp3
+! Keeping the same fractions for the second draw. Without replacement, both the top and the bottom can change.
+# cp4
+! Assuming events are independent because they "feel" unrelated. In an exam you must test it: compare P(A ∩ B) with P(A) × P(B).
+? P(A) = 0.5, P(B) = 0.4, P(A ∩ B) = 0.25. Are A and B independent? || No, because 0.5 × 0.4 = 0.2 || Yes, because both can happen || Yes, because 0.25 > 0.2 || Independent needs P(A ∩ B) to be exactly 0.2. It is 0.25.
+? A and B are mutually exclusive, with P(A) = 0.3 and P(B) = 0.5. What is P(A ∩ B)? || 0 || 0.15 || 0.8 || They can't both happen, so the overlap is empty. 0.15 would be for independent events.
+? A and B are independent and P(A) = 0.3. What is P(A|B)? || 0.3 || 0 || You need P(B) || Knowing B changes nothing, so P(A|B) = P(A).
+# cp5
+! Mixing up P(rings | worn) and P(worn | rings). The first is about the alarm. The second is what you want to know when it rings.
+# bin1
+! Forgetting to take off the price of the game. If you pay €3 and win €10, your gain is **€7**.
+# bin2
+! Leaving out \binom{n}{k}. Without it you only count one order, such as success first and then failures.
+# bin3
+! Giving the variance when the question asks for the standard deviation. Take the square root.
+# bin4
+! Writing P(X ≥ 3) = 1 − P(X ≤ 3). That throws away 3 itself. The opposite of "at least 3" is "at most **2**".
+? Which one is P(X ≥ 5)? || 1 − P(X ≤ 4) || 1 − P(X ≤ 5) || P(X ≤ 5) || The values below 5 stop at 4, so take P(X ≤ 4) away from 1.
+? Which one is P(X < 7)? || P(X ≤ 6) || P(X ≤ 7) || 1 − P(X ≤ 7) || "Less than 7" stops at 6.
+? Which one is P(4 ≤ X ≤ 9)? || P(X ≤ 9) − P(X ≤ 3) || P(X ≤ 9) − P(X ≤ 4) || P(X ≤ 9) − P(X ≤ 5) || You want to keep 4, so only remove 0 to 3.
+# bin5
+! Rounding n down. If n ≥ 28.4, then 28 tries are not quite enough. You need **29**.
+# biv1
+! Writing "x causes y". Write "there is a strong positive correlation between x and y", using their names.
+? The dots slope down and lie close to a line. Which r fits? || −0.94 || 0.94 || −0.12 || Down means negative. Close to a line means near −1.
+? r = 0.02. What can you say? || There is no linear correlation || x and y are not related at all || The correlation is strong || r only looks for straight lines. The dots could still follow a curve.
+? Towns with more shops also have more traffic accidents. What is the best comment? || Both rise with the size of the town || Shops cause accidents || The data must be wrong || A third variable, the number of people, drives both.
+# biv2
+! Saying "r = 0.9 means 90%". It is **r^{2}** that gives the percentage: 81%.
+# biv3
+! Trusting a prediction far outside the data. The line fits the range you measured, not everything beyond it.
+# biv4
+! Stopping at ln y. If ln y = 3.2, then y = e^{3.2} ≈ 24.5, not 3.2.
+# exam1
+! Writing only the answer from the calculator. Write the formula or command too, so there is a method to give marks for.
+? Part A asks for \int{1}{2} \fr{1}{x} dx. Which answer gets full marks? || ln 2 || 0.693 || 0.69 || Part A has no calculator, so the exact value is expected.
+? The question says "Hence find…". What do you do? || Use the result you just found || Start again with your favourite method || Use the calculator || "Hence" means from this. Another method may get no marks.
+? How do you begin a "show that" question? || Start from what you know and work towards the result || Start from the result and work back || Write "it is true" || If you start from the result, you use what you had to prove.
+# exam2
+! Spending 15 minutes on a 2-mark question. Leave a gap, move on, and come back.
+? You could not show in (a) that k = 3. What do you do in (b), which uses k? || Use k = 3 anyway || Leave (b) out || Use your own wrong value of k || The result is given, so you may use it. All the marks for (b) are still there.
+? Part B asks for a time and you get 7.4183 minutes. What do you write? || 7.42 minutes || 7 || 7.4183 || Give 3 significant figures unless you are told otherwise, and add the unit.
+? You have 5 minutes left. What helps most? || Check signs, units and rejected solutions || Start a new 10-mark question || Copy your work out neatly || Small slips are quick to find and each one is worth a mark.

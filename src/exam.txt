@@ -1,0 +1,392 @@
+# Exam questions written for this app. None come from school papers or books. checkmaths.py checks every answer.
+# "Q id | topic | calc or none | title", question lines, then "- step [M1]" lines and "! tip". Ids are saved in progress: never change one.
+
+Q seq-1 | seq | none | Two terms of a sequence
+In an arithmetic sequence, u_{4} = 17 and u_{11} = 45.
+(a) Find the common difference and the first term. **(3)**
+(b) Find the sum of the first 20 terms. **(2)**
+- (a) From u_{4} to u_{11} there are 7 steps, so 7d = 45 − 17 = 28. [M1]
+- **d = 4** [A1]
+- u_{1} = u_{4} − 3d = 17 − 12, so **u_{1} = 5**. [A1]
+- (b) S_{20} = \fr{20}{2}(2 × 5 + 19 × 4) [M1]
+- = 10 × 86 = **860** [A1]
+! Count the steps between the terms, not the terms.
+
+Q seq-2 | seq | none | Three terms in a row
+x, 6 and x + 9 are consecutive terms of a geometric sequence, and x > 0. Find x and the common ratio. **(5)**
+- The ratio is constant: \fr{6}{x} = \fr{x + 9}{6}. [M1]
+- 36 = x(x + 9), so x^{2} + 9x − 36 = 0. [A1]
+- (x + 12)(x − 3) = 0, so x = −12 or x = 3. [M1]
+- x > 0, so **x = 3**. [A1]
+- The terms are 3, 6, 12, so **r = 2**. [A1]
+! Write down why you reject −12. Then check with the real terms.
+
+Q seq-3 | seq | none | A sequence with a resting point
+u_{0} = 3 and u_{n+1} = \fr{2}{3}u_{n} + 4 for every n ≥ 0. Let v_{n} = u_{n} − 12.
+(a) Show that (v_{n}) is geometric and give its ratio. **(3)**
+(b) Find u_{n} in terms of n. **(2)**
+(c) Find the limit of (u_{n}), with a reason. **(2)**
+- (a) v_{n+1} = u_{n+1} − 12 = \fr{2}{3}u_{n} − 8 [M1]
+- = \fr{2}{3}(u_{n} − 12) = \fr{2}{3}v_{n} [A1]
+- The number \fr{2}{3} does not depend on n, so (v_{n}) is geometric with ratio **\fr{2}{3}**. [R1]
+- (b) v_{0} = 3 − 12 = −9, so v_{n} = −9(\fr{2}{3})^{n}. [M1]
+- **u_{n} = 12 − 9(\fr{2}{3})^{n}** [A1]
+- (c) |\fr{2}{3}| < 1, so (\fr{2}{3})^{n} → 0. [R1]
+- So **u_{n} → 12**. [A1]
+! Factor out \fr{2}{3} from the whole expression: 8 ÷ \fr{2}{3} = 12.
+
+Q seq-4 | seq | calc | Money that grows
+Lena puts €2000 in an account that grows by 3.5% each year.
+(a) How much is in it after 6 years? **(2)**
+(b) After how many full years is there more than €3000 for the first time? **(4)**
+- (a) 2000 × 1.035^{6} [M1]
+- = **€2458.51** [A1]
+- (b) 2000 × 1.035^{n} > 3000, so 1.035^{n} > 1.5. [M1]
+- n ln 1.035 > ln 1.5 [M1]
+- n > \fr{ln 1.5}{ln 1.035} ≈ 11.8. (ln 1.035 > 0, so the sign stays.) [A1]
+- So it takes **12 years**. [A1]
+! Money is rounded to the cent. A number of full years is rounded up.
+
+Q exp-1 | exp | none | A hidden quadratic
+Solve e^{2x} − 6e^{x} + 8 = 0. Give exact answers. **(4)**
+- Let X = e^{x}, with X > 0: X^{2} − 6X + 8 = 0. [M1]
+- (X − 2)(X − 4) = 0, so X = 2 or X = 4. [A1]
+- Both are positive, so both are possible: e^{x} = 2 or e^{x} = 4. [M1]
+- **x = ln 2 or x = ln 4** [A1]
+! ln 4 can also be written 2 ln 2. Both are exact.
+
+Q exp-2 | exp | none | Two logs
+Solve ln(x + 3) + ln(x − 1) = ln 12. **(5)**
+- Domain: x + 3 > 0 and x − 1 > 0, so x > 1. [B1]
+- ln((x + 3)(x − 1)) = ln 12 [M1]
+- x^{2} + 2x − 3 = 12, so x^{2} + 2x − 15 = 0. [A1]
+- (x + 5)(x − 3) = 0, so x = −5 or x = 3. [A1]
+- −5 is not in the domain, so **x = 3**. [R1]
+! Write the domain first. Then the last mark is easy.
+
+Q exp-3 | exp | calc | Cooling coffee
+A cup of coffee cools. Its temperature after t minutes is T = 20 + 65e^{−0.08t}, in °C.
+(a) Find the temperature at the start. **(1)**
+(b) Find the temperature after 10 minutes. **(2)**
+(c) After how long is the coffee at 35 °C? **(4)**
+(d) What happens to T after a very long time? Explain what it means. **(2)**
+- (a) T(0) = 20 + 65 = **85 °C** [A1]
+- (b) T(10) = 20 + 65e^{−0.8} [M1]
+- ≈ **49.2 °C** [A1]
+- (c) 20 + 65e^{−0.08t} = 35 [M1]
+- e^{−0.08t} = \fr{15}{65} [A1]
+- −0.08t = ln\fr{15}{65} [M1]
+- t ≈ **18.3 minutes** [A1]
+- (d) e^{−0.08t} → 0, so T → 20. [M1]
+- The coffee cools down to **20 °C, the temperature of the room**. [R1]
+! In (c), get the exponential alone before you take ln.
+
+Q exp-4 | exp | none | A tangent
+f(x) = x ln x for x > 0. Find the equation of the tangent to the graph at x = e. **(5)**
+- Product rule: f′(x) = 1 × ln x + x × \fr{1}{x} [M1]
+- f′(x) = ln x + 1 [A1]
+- f′(e) = 1 + 1 = 2 and f(e) = e × 1 = e. [A1]
+- y = 2(x − e) + e [M1]
+- **y = 2x − e** [A1]
+! ln e = 1. Leave e in the answer: it is exact.
+
+Q rf-1 | rf | none | Domain and asymptotes
+f(x) = \fr{3x − 1}{x + 2}.
+(a) Give the domain of f. **(1)**
+(b) Find the equations of its asymptotes, with the limits that prove them. **(5)**
+- (a) x + 2 ≠ 0, so the domain is **ℝ without −2**. [A1]
+- (b) As x → ±∞, f(x) behaves like \fr{3x}{x}, so f(x) → 3. [M1]
+- Horizontal asymptote: **y = 3**. [A1]
+- As x → −2, the top tends to −7 and the bottom to 0. [M1]
+- So f(x) → −∞ on the right of −2 and +∞ on the left. [A1]
+- Vertical asymptote: **x = −2**. [A1]
+! Asymptotes are lines, so write equations.
+
+Q rf-2 | rf | none | A full function study
+f(x) = (x + 2)e^{−x} for x ∈ ℝ.
+(a) Find the limits of f at −∞ and +∞. **(2)**
+(b) Show that f′(x) = −(x + 1)e^{−x}. **(2)**
+(c) Find the maximum of f and prove that it is one. **(3)**
+(d) Find the point of inflection. **(4)**
+- (a) As x → −∞: x + 2 → −∞ and e^{−x} → +∞, so **f(x) → −∞**. [A1]
+- As x → +∞: f(x) = \fr{x + 2}{e^{x}}, and the exponential wins, so **f(x) → 0**. [A1]
+- (b) f′(x) = 1 × e^{−x} + (x + 2) × (−e^{−x}) [M1]
+- = e^{−x}(1 − x − 2) = −(x + 1)e^{−x}, as required. [A1]
+- (c) e^{−x} > 0, so f′(x) = 0 only at x = −1. [M1]
+- f′ > 0 for x < −1 and f′ < 0 for x > −1, so there is a maximum at −1. [R1]
+- f(−1) = 1 × e, so the maximum is **(−1, e)**. [A1]
+- (d) f″(x) = −e^{−x} + (x + 1)e^{−x} [M1]
+- = xe^{−x} [A1]
+- f″ is negative for x < 0 and positive for x > 0, so it changes sign at 0. [R1]
+- f(0) = 2, so the point of inflection is **(0, 2)**. [A1]
+! Always say that e^{−x} > 0. The sign then depends only on the other factor.
+
+Q rf-3 | rf | none | A family of functions
+For a > 0, f_{a}(x) = x^{2} − a ln x, with x > 0.
+(a) Show that all the curves pass through the point (1, 1). **(2)**
+(b) Find a so that f_{a} has a minimum at x = 2. Justify that it is a minimum. **(5)**
+- (a) f_{a}(1) = 1 − a ln 1 = 1 − a × 0 [M1]
+- = 1 for **every** a, so (1, 1) lies on all the curves. [R1]
+- (b) f_{a}′(x) = 2x − \fr{a}{x} [M1] [A1]
+- f_{a}′(2) = 0 gives 4 − \fr{a}{2} = 0, so **a = 8**. [M1] [A1]
+- f_{8}′(x) = \fr{2(x^{2} − 4)}{x} is negative for 0 < x < 2 and positive for x > 2, so it is a minimum. [R1]
+! f′(2) = 0 gives you a. The sign change gives you the last mark.
+
+Q rf-4 | rf | none | An inverse function
+f(x) = \fr{2x + 1}{x − 3} for x ≠ 3.
+(a) Find f^{−1}(x). **(4)**
+(b) Give the domain of f^{−1}. What does it tell you about the range of f? **(2)**
+- (a) Swap x and y: x = \fr{2y + 1}{y − 3}. [M1]
+- x(y − 3) = 2y + 1, so xy − 3x = 2y + 1. [M1]
+- xy − 2y = 3x + 1, so y(x − 2) = 3x + 1. [A1]
+- **f^{−1}(x) = \fr{3x + 1}{x − 2}** [A1]
+- (b) The domain is **x ≠ 2**. [A1]
+- The range of f is the domain of f^{−1}, so f never takes the value 2. [R1]
+! Bring every y to one side, then take y out as a factor.
+
+Q int-1 | int | none | A primitive and an integral
+f(x) = 3x^{2} − 4x + 1.
+(a) Find \int{0}{2} f(x) dx. **(3)**
+(b) Find the primitive F of f with F(1) = 4. **(2)**
+- (a) A primitive is x^{3} − 2x^{2} + x. [M1]
+- (8 − 8 + 2) − 0 [M1]
+- = **2** [A1]
+- (b) F(1) = 1 − 2 + 1 + c = 4 [M1]
+- c = 4, so **F(x) = x^{3} − 2x^{2} + x + 4**. [A1]
+! In (b) the condition is there to find c.
+
+Q int-2 | int | none | Area between two curves
+Find the exact area enclosed by y = x^{2} and y = x + 2. **(6)**
+- They meet where x^{2} = x + 2, so x^{2} − x − 2 = 0. [M1]
+- (x − 2)(x + 1) = 0, so x = −1 or x = 2. [A1]
+- At x = 0 the line is higher (2 > 0), so the area is \int{−1}{2} (x + 2 − x^{2}) dx. [M1]
+- A primitive is \fr{x^{2}}{2} + 2x − \fr{x^{3}}{3}. [A1]
+- (2 + 4 − \fr{8}{3}) − (\fr{1}{2} − 2 + \fr{1}{3}) = \fr{10}{3} + \fr{7}{6} [M1]
+- = **\fr{9}{2} square units** [A1]
+! Brackets round the second part save the signs.
+
+Q int-3 | int | none | Prove, then use it
+F(x) = (x − 1)e^{x}.
+(a) Prove that F is a primitive of f(x) = xe^{x}. **(2)**
+(b) Hence find \int{0}{1} xe^{x} dx. **(3)**
+- (a) F′(x) = 1 × e^{x} + (x − 1)e^{x} [M1]
+- = xe^{x} = f(x), so F is a primitive of f. [A1]
+- (b) \int{0}{1} xe^{x} dx = F(1) − F(0) [M1]
+- = 0 − (−1) [A1]
+- = **1** [A1]
+! "Hence" means use F. There is no need to integrate by parts.
+
+Q int-4 | int | none | Partial fractions
+(a) Find A and B so that \fr{x + 7}{(x + 1)(x − 2)} = \fr{A}{x + 1} + \fr{B}{x − 2}. **(3)**
+(b) Hence find the exact value of \int{3}{4} \fr{x + 7}{(x + 1)(x − 2)} dx. **(4)**
+- (a) x + 7 = A(x − 2) + B(x + 1) [M1]
+- x = −1: 6 = −3A, so **A = −2**. [A1]
+- x = 2: 9 = 3B, so **B = 3**. [A1]
+- (b) A primitive is −2 ln|x + 1| + 3 ln|x − 2|. [M1] [A1]
+- (−2 ln 5 + 3 ln 2) − (−2 ln 4 + 3 ln 1) [M1]
+- = 3 ln 2 + 2 ln 4 − 2 ln 5 = **7 ln 2 − 2 ln 5** [A1]
+! ln 4 = 2 ln 2, and ln 1 = 0.
+
+Q geo-1 | geo | none | A triangle and its plane
+A(1, 0, 2), B(3, 1, 2) and C(2, 2, 5).
+(a) Find \bv{AB} × \bv{AC}. **(4)**
+(b) Find the exact area of triangle ABC. **(2)**
+(c) Find a Cartesian equation of the plane ABC. **(2)**
+- (a) \bv{AB} = \cv{2}{1}{0} and \bv{AC} = \cv{1}{2}{3} [M1] [A1]
+- \bv{AB} × \bv{AC} = \cv{1 × 3 − 0 × 2}{0 × 1 − 2 × 3}{2 × 2 − 1 × 1} [M1]
+- = **\cv{3}{−6}{3}** [A1]
+- (b) Area = \fr{1}{2}\sq{9 + 36 + 9} = \fr{1}{2}\sq{54} [M1]
+- = **\fr{3\sq{6}}{2} square units** [A1]
+- (c) A normal is \cv{1}{−2}{1}, so x − 2y + z = d. [M1]
+- A is in the plane: 1 − 0 + 2 = 3, so **x − 2y + z = 3**. [A1]
+! Check B and C in your equation: 3 − 2 + 2 = 3 and 2 − 4 + 5 = 3.
+
+Q geo-2 | geo | calc | A line meets a plane
+The line L is \cv{x}{y}{z} = \cv{1}{2}{−1} + λ\cv{2}{−1}{3} and the plane P is x + 2y + z = 10.
+(a) Find the point where L meets P. **(4)**
+(b) Find the angle between L and P. **(3)**
+- (a) A general point of L is (1 + 2λ, 2 − λ, −1 + 3λ). [M1]
+- 1 + 2λ + 2(2 − λ) − 1 + 3λ = 10 [M1]
+- 4 + 3λ = 10, so λ = 2. [A1]
+- The point is **(5, 0, 5)**. [A1]
+- (b) \bv{d} · \bv{n} = 2 × 1 + (−1) × 2 + 3 × 1 = 3 [M1]
+- sin θ = \fr{3}{\sq{14} × \sq{6}} [A1]
+- θ ≈ **19.1°** [A1]
+! It is sin for a line and a plane, because \bv{n} is perpendicular to the plane.
+
+Q geo-3 | geo | calc | Do they meet?
+L_{1}: \cv{x}{y}{z} = \cv{1}{0}{1} + λ\cv{1}{2}{1} and L_{2}: \cv{x}{y}{z} = \cv{0}{1}{3} + μ\cv{1}{−1}{0}.
+(a) Show that L_{1} and L_{2} are skew. **(5)**
+(b) Find the acute angle between their directions. **(3)**
+- (a) \cv{1}{2}{1} is not a multiple of \cv{1}{−1}{0}, so the lines are not parallel. [R1]
+- Set them equal: 1 + λ = μ, 2λ = 1 − μ and 1 + λ = 3. [M1]
+- The first two give 2λ = 1 − (1 + λ), so λ = 0 and μ = 1. [M1] [A1]
+- The third becomes 1 = 3, which is false. They don't meet and aren't parallel, so they are **skew**. [R1]
+- (b) \bv{d_{1}} · \bv{d_{2}} = 1 − 2 + 0 = −1 [M1]
+- cos θ = \fr{|−1|}{\sq{6} × \sq{2}} [A1]
+- θ ≈ **73.2°** [A1]
+! Skew needs two reasons: not parallel, and no common point.
+
+Q geo-4 | geo | none | A tetrahedron
+O(0, 0, 0), A(2, 1, 0), B(0, 3, 1) and C(1, 0, 4).
+(a) Find \bv{OB} × \bv{OC}. **(2)**
+(b) Find the volume of the tetrahedron OABC. **(3)**
+(c) Are the four points in one plane? Give a reason. **(1)**
+- (a) \cv{3 × 4 − 1 × 0}{1 × 1 − 0 × 4}{0 × 0 − 3 × 1} [M1]
+- = **\cv{12}{1}{−3}** [A1]
+- (b) \bv{OA} · (\bv{OB} × \bv{OC}) = 2 × 12 + 1 × 1 + 0 = 25 [M1] [A1]
+- Volume = \fr{1}{6} × 25 = **\fr{25}{6} cubic units** [A1]
+- (c) **No**: the volume is not 0. [R1]
+! The triple product answers both (b) and (c).
+
+Q cp-1 | cp | none | Two events
+P(A) = 0.5, P(B) = 0.4 and P(A ∪ B) = 0.7.
+(a) Find P(A ∩ B). **(2)**
+(b) Find P(A|B). **(2)**
+(c) Are A and B independent? Justify. **(2)**
+- (a) P(A ∩ B) = P(A) + P(B) − P(A ∪ B) [M1]
+- = 0.5 + 0.4 − 0.7 = **0.2** [A1]
+- (b) P(A|B) = \fr{P(A ∩ B)}{P(B)} = \fr{0.2}{0.4} [M1]
+- = **0.5** [A1]
+- (c) P(A) × P(B) = 0.5 × 0.4 = 0.2 [M1]
+- This equals P(A ∩ B), so **yes, they are independent**. [R1]
+! In (c) you can also say P(A|B) = 0.5 = P(A).
+
+Q cp-2 | cp | none | Late for school
+Sami goes to school by bus on 60% of days and by bike on the others. He is late on 15% of bus days and 5% of bike days.
+(a) Find the probability that he is late. **(3)**
+(b) Sami is late today. Find the probability that he took the bus. **(3)**
+- (a) Let B = bus and L = late. P(B)P(L|B) + P(B′)P(L|B′) [M1]
+- = 0.6 × 0.15 + 0.4 × 0.05 = 0.09 + 0.02 [A1]
+- = **0.11** [A1]
+- (b) P(B|L) = \fr{P(B ∩ L)}{P(L)} [M1]
+- = \fr{0.09}{0.11} [A1]
+- = **\fr{9}{11}** [A1]
+! Name the events and draw the tree. The top of (b) is one of the two roads from (a).
+
+Q cp-3 | cp | none | Two pens
+A box holds 4 black pens and 6 blue pens. Two are taken at random, without putting the first one back.
+(a) Find the probability that both are blue. **(2)**
+(b) Find the probability of one pen of each colour. **(3)**
+- (a) \fr{6}{10} × \fr{5}{9} [M1]
+- = \fr{30}{90} = **\fr{1}{3}** [A1]
+- (b) Black then blue, or blue then black: [M1]
+- \fr{4}{10} × \fr{6}{9} + \fr{6}{10} × \fr{4}{9} = \fr{48}{90} [A1]
+- = **\fr{8}{15}** [A1]
+! "One of each" can happen in two orders.
+
+Q cp-4 | cp | none | Music and art
+Of 80 students, 45 take music, 30 take art and 12 take both. One student is chosen at random.
+(a) Find the probability that the student takes neither. **(2)**
+(b) The student takes music. Find the probability that they also take art. **(2)**
+(c) Are "music" and "art" mutually exclusive? Give a reason. **(1)**
+- (a) At least one: 45 + 30 − 12 = 63, so 80 − 63 = 17 take neither. [M1]
+- P = **\fr{17}{80}** [A1]
+- (b) Only the 45 music students count, and 12 of them take art: \fr{12}{45}. [M1]
+- = **\fr{4}{15}** [A1]
+- (c) **No**: 12 students take both. [R1]
+! In (b), divide by 45, not by 80.
+
+Q bin-1 | bin | calc | Guessing a test
+A test has 15 questions with 4 answers each, and one answer is right. Mia guesses every one. X is the number she gets right.
+(a) Give the distribution of X, with a reason. **(2)**
+(b) Find P(X = 4). **(2)**
+(c) Find the probability that she gets at least 6 right. **(2)**
+(d) Find the mean and standard deviation of X. **(2)**
+- (a) 15 independent trials, each right with the same probability 0.25, [R1]
+- so **X ~ B(15, 0.25)**. [A1]
+- (b) P(X = 4) = \binom{15}{4} × 0.25^{4} × 0.75^{11} [M1]
+- ≈ **0.225** [A1]
+- (c) P(X ≥ 6) = 1 − P(X ≤ 5) [M1]
+- ≈ 1 − 0.852 = **0.148** [A1]
+- (d) E(X) = 15 × 0.25 = **3.75** [A1]
+- σ = \sq{15 × 0.25 × 0.75} ≈ **1.68** [A1]
+! The opposite of "at least 6" is "at most 5".
+
+Q bin-2 | bin | calc | How many tickets?
+Each ticket in a big raffle wins with probability 0.08, independently of the others.
+(a) Find the probability of at least one win with 10 tickets. **(2)**
+(b) How many tickets do you need for at least a 90% chance of a win? **(4)**
+- (a) 1 − 0.92^{10} [M1]
+- ≈ **0.566** [A1]
+- (b) 1 − 0.92^{n} ≥ 0.9, so 0.92^{n} ≤ 0.1. [M1]
+- n ln 0.92 ≤ ln 0.1 [M1]
+- n ≥ \fr{ln 0.1}{ln 0.92} ≈ 27.6, because ln 0.92 < 0 flips the sign. [A1]
+- You need **28 tickets**. [A1]
+! Say why the sign flips. Then round up.
+
+Q bin-3 | bin | calc | A table with a gap
+X takes the values 0, 1, 2 and 5 with P(X = 0) = 0.4, P(X = 1) = k, P(X = 2) = 0.2 and P(X = 5) = 0.1.
+(a) Find k. **(1)**
+(b) Find E(X). **(2)**
+(c) Find Var(X). **(3)**
+- (a) The probabilities add up to 1, so **k = 0.3**. [A1]
+- (b) E(X) = 0 × 0.4 + 1 × 0.3 + 2 × 0.2 + 5 × 0.1 [M1]
+- = **1.2** [A1]
+- (c) Σx^{2}P(X = x) = 0.3 + 4 × 0.2 + 25 × 0.1 = 3.6 [M1] [A1]
+- Var(X) = 3.6 − 1.2^{2} = **2.16** [A1]
+! Square the values, not the probabilities.
+
+Q bin-4 | bin | none | Four rolls
+A fair die is rolled 4 times.
+(a) Find the exact probability of exactly two sixes. **(3)**
+(b) Find the exact probability of at least one six. **(2)**
+- (a) X ~ B(4, \fr{1}{6}), so P(X = 2) = \binom{4}{2}(\fr{1}{6})^{2}(\fr{5}{6})^{2} [M1]
+- = 6 × \fr{25}{1296} [A1]
+- = **\fr{25}{216}** [A1]
+- (b) 1 − (\fr{5}{6})^{4} [M1]
+- = 1 − \fr{625}{1296} = **\fr{671}{1296}** [A1]
+! \binom{4}{2} = \fr{4 × 3}{2} = 6.
+
+Q biv-1 | biv | calc | Study time and scores
+Six students wrote down their study time x (hours) and test score y.
+@table x (hours)|1|2|3|4|5|6
+@table y (score)|42|50|55|61|70|72
+(a) Find r and describe the correlation. **(2)**
+(b) Find the regression line of y on x. **(2)**
+(c) Predict the score after 4.5 hours. Is the prediction reliable? **(3)**
+(d) Why should you not use the line for 12 hours? **(1)**
+- (a) From the calculator, **r ≈ 0.992**. [A1]
+- A very strong, positive, linear correlation: students who study longer tend to score higher. [R1]
+- (b) **y = 6.17x + 36.7** [A1] [A1]
+- (c) 6.17 × 4.5 + 36.7 [M1]
+- ≈ **64.5** [A1]
+- Reliable: 4.5 is inside the data (1 to 6 hours) and the correlation is very strong. [R1]
+- (d) 12 is far outside the data (extrapolation). The line even predicts more than 100. [R1]
+! Use the stored values of the line, not the rounded ones.
+
+Q biv-2 | biv | calc | Back from a log model
+The number y of visitors (in hundreds) x months after a café opens follows ln y = 0.25x + 1.5.
+(a) Write y in the form Ae^{kx}. **(2)**
+(b) Predict y when x = 8. **(2)**
+(c) By what percentage does y grow each month? **(2)**
+- (a) y = e^{0.25x + 1.5} = e^{1.5} × e^{0.25x} [M1]
+- **y ≈ 4.48e^{0.25x}** [A1]
+- (b) y = e^{0.25 × 8 + 1.5} = e^{3.5} [M1]
+- ≈ **33.1**, so about 3310 visitors [A1]
+- (c) Each month y is multiplied by e^{0.25} ≈ 1.284. [M1]
+- That is a growth of about **28.4%**. [A1]
+! y counts hundreds, so give the real number as well.
+
+Q biv-3 | biv | calc | What r tells you
+For 20 used cars, the correlation between age (years) and price (€) is r = −0.92.
+(a) Describe the correlation in context. **(2)**
+(b) Find r^{2} and explain what it means here. **(3)**
+- (a) It is negative and strong: [A1]
+- **older cars tend to have a lower price**. [R1]
+- (b) r^{2} = (−0.92)^{2} [M1]
+- ≈ **0.846** [A1]
+- About 84.6% of the variation in price can be explained by the variation in age. [R1]
+! "In context" means: use the words age and price.
+
+Q biv-4 | biv | calc | Heating a house
+The daily heating cost y (in cents) and the outside temperature x (in °C) have the regression line y = −18x + 640. The mean temperature was 15 °C.
+(a) Find the mean cost. **(2)**
+(b) Explain what −18 means here. **(2)**
+(c) Explain what 640 means here. **(1)**
+- (a) The line goes through the mean point, so ȳ = −18 × 15 + 640. [M1]
+- = **370 cents** [A1]
+- (b) For each extra degree outside, [M1]
+- the daily cost **falls by about 18 cents**. [A1]
+- (c) At 0 °C the model gives a daily cost of about **640 cents**. [A1]
+! Always give the units: cents per degree.
