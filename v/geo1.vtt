@@ -84,80 +84,80 @@ Here u is two times v.
 00:01:19.200 --> 00:01:22.232
 If one component does not fit, they are not parallel.
 
-00:01:23.402 --> 00:01:25.945
+00:01:23.402 --> 00:01:25.833
 Three points on one line are called collinear.
 
-00:01:26.285 --> 00:01:26.863
+00:01:26.173 --> 00:01:26.751
 Test:
 
-00:01:27.083 --> 00:01:29.879
+00:01:26.971 --> 00:01:29.766
 the vectors A B and A C must be parallel.
 
-00:01:30.219 --> 00:01:31.389
+00:01:30.106 --> 00:01:31.276
 They share the point A.
 
-00:01:31.809 --> 00:01:35.386
+00:01:31.696 --> 00:01:35.154
 Here A C is three times A B, so the points are collinear.
 
-00:01:35.806 --> 00:01:39.179
+00:01:35.574 --> 00:01:38.947
 In some questions, vectors are written with i, j and k.
 
-00:01:39.519 --> 00:01:45.319
+00:01:39.287 --> 00:01:45.087
 They are the unit vectors along the axes, so three i minus j plus two k is this column.
 
-00:01:46.489 --> 00:01:48.076
+00:01:46.257 --> 00:01:47.844
 Subtracting in the wrong order.
 
-00:01:48.496 --> 00:01:51.515
+00:01:48.264 --> 00:01:51.283
 The vector from A to B is always B minus A.
 
-00:01:51.855 --> 00:01:53.945
+00:01:51.623 --> 00:01:53.713
 And use brackets with negative numbers.
 
-00:01:55.115 --> 00:01:56.436
+00:01:54.883 --> 00:01:56.204
 Exam-style question.
 
-00:01:56.776 --> 00:02:01.552
+00:01:56.544 --> 00:02:01.320
 A is the point minus two, one, four, and B is the point four, minus one, one.
 
-00:02:01.892 --> 00:02:03.997
+00:02:01.660 --> 00:02:03.765
 Find the vector A B and its length.
 
-00:02:04.417 --> 00:02:06.068
+00:02:04.185 --> 00:02:05.836
 B minus A, in each row.
 
-00:02:06.408 --> 00:02:08.328
+00:02:06.176 --> 00:02:08.096
 Four minus minus two is six.
 
-00:02:08.668 --> 00:02:10.828
+00:02:08.436 --> 00:02:10.596
 Minus one minus one is minus two.
 
-00:02:11.168 --> 00:02:13.018
+00:02:10.936 --> 00:02:12.786
 One minus four is minus three.
 
-00:02:13.438 --> 00:02:14.286
+00:02:13.206 --> 00:02:14.054
 Now the length:
 
-00:02:14.506 --> 00:02:16.108
+00:02:14.274 --> 00:02:15.876
 square the components and add.
 
-00:02:16.448 --> 00:02:18.133
+00:02:16.216 --> 00:02:17.901
 The squares are all positive.
 
-00:02:18.473 --> 00:02:21.242
+00:02:18.241 --> 00:02:21.010
 Thirty-six plus four plus nine is forty-nine.
 
-00:02:21.582 --> 00:02:22.688
+00:02:21.350 --> 00:02:22.456
 The length is seven.
 
-00:02:23.858 --> 00:02:24.537
+00:02:23.626 --> 00:02:24.305
 Remember:
 
-00:02:24.757 --> 00:02:27.154
+00:02:24.525 --> 00:02:26.922
 the vector from A to B is B minus A.
 
-00:02:27.573 --> 00:02:30.114
+00:02:27.341 --> 00:02:29.882
 Its length is the root of the sum of the squares.
 
-00:02:30.534 --> 00:02:33.126
+00:02:30.302 --> 00:02:32.894
 Parallel vectors are multiples of each other.
