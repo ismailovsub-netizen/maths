@@ -1,7 +1,7 @@
 # One common mistake for every lesson ("!"), and quick questions for the lessons that have no drill ("?").
 # "# lesson id", then "! text", then "? question || right answer || wrong || wrong || the reason". The app shuffles the answers.
 # exp1
-! Writing x = \fr{5}{e} for e^{x} = 5. The e is not multiplying x, it is raised to the power x. Only ln brings x down: x = ln 5.
+! Writing x = \fr{5}{e} for e^{x} = 5. The e is not multiplying x, it is raised to the power x. Take ln of both sides: x = ln 5.
 # exp2
 ! Writing ln(a + b) = ln a + ln b. There is no rule for the ln of a sum. Only a **product** inside splits into a sum outside.
 # exp3
@@ -16,10 +16,10 @@
 ? What is the derivative of ln(x^{2} + 4)? || \fr{2x}{x^{2} + 4} || \fr{1}{x^{2} + 4} || \fr{x^{2} + 4}{2x} || (ln u)′ = \fr{u′}{u}: the derivative of the inside goes on top, and the inside goes underneath.
 ? f(2) = 3 and f′(2) = 4. What is the tangent at x = 2? || y = 4x − 5 || y = 4x + 3 || y = 3x + 4 || y = f′(2)(x − 2) + f(2) = 4(x − 2) + 3 = 4x − 5. The slope is f′(2), not f(2).
 # exp7
-! Writing "\fr{∞}{∞} = 1". Two infinities do not cancel. Ask which one grows faster, and name the rule you use.
-? What is the limit of \fr{x^{5}}{e^{x}} as x → +∞? || 0 || +∞ || 1 || The exponential beats every power, and it is underneath, so the fraction goes to 0.
-? What is the limit of \fr{x}{ln x} as x → +∞? || +∞ || 0 || 1 || Every power of x beats ln x. The winner is on top, so the limit is +∞.
-? What is the limit of x^{2}e^{−x} as x → +∞? || 0 || +∞ || −∞ || x^{2}e^{−x} = \fr{x^{2}}{e^{x}}. The exponential wins underneath, so the limit is 0.
+! Writing "\fr{∞}{∞} = 1". \fr{∞}{∞} is an indeterminate form. Find out which function grows faster, and name the rule you use.
+? What is the limit of \fr{x^{5}}{e^{x}} as x → +∞? || 0 || +∞ || 1 || The exponential grows faster than every power, and it is in the denominator, so the limit is 0.
+? What is the limit of \fr{x}{ln x} as x → +∞? || +∞ || 0 || 1 || Every positive power of x grows faster than ln x, and x is in the numerator, so the limit is +∞.
+? What is the limit of x^{2}e^{−x} as x → +∞? || 0 || +∞ || −∞ || x^{2}e^{−x} = \fr{x^{2}}{e^{x}}. The exponential grows faster and is in the denominator, so the limit is 0.
 # exp8
 ! Rounding k too early. k = 0.0231 and k = 0.02 give very different answers after 50 years. Keep the exact value, such as \fr{ln 2}{30}.
 ? A quantity doubles every 10 years. What is k in y = Ae^{kt}? || \fr{ln 2}{10} || \fr{2}{10} || 10 ln 2 || After 10 years e^{10k} = 2, so 10k = ln 2 and k = \fr{ln 2}{10}.
@@ -30,23 +30,23 @@
 # rf2
 ! Using L'Hôpital's rule on a limit that is not \fr{0}{0} or \fr{∞}{∞}. For \fr{x + 1}{x} at x = 1 you just put x = 1 in and get 2.
 # rf3
-! Writing (uv)′ = u′v′. For x · x that would give 1, but the derivative of x^{2} is 2x. Each part takes its turn: u′v + uv′.
+! Writing (uv)′ = u′v′. For x · x that would give 1, but the derivative of x^{2} is 2x. You need both terms: u′v + uv′.
 # rf4
-! Stopping at f′(x) = 0. That finds a flat spot. You still have to show that f′ changes sign there.
+! Stopping at f′(x) = 0. That finds a point with a horizontal tangent. You still have to show that f′ changes sign there.
 # rf5
-! Saying "f″(x) = 0, so it is an inflection point". For x^{4}, f″(0) = 0 but the curve never switches its bend. Show that f″ **changes sign**.
-? f″(x) = 6x − 12. Where is the inflection point? || At x = 2, because f″ changes sign there || At x = 2, because f′(2) = 0 || There is none || f″ is negative before 2 and positive after 2, so the bend switches at x = 2. f′ is not needed.
-? On an interval f′ > 0 and f″ < 0. What does the curve do? || It goes up, but less and less steeply || It goes up, more and more steeply || It goes down || f′ > 0 means up. f″ < 0 means the slope is getting smaller, so the climb flattens.
-? f is continuous and increasing on [0; 3], f(0) = −1 and f(3) = 5. How many solutions has f(x) = 2 there? || Exactly one || At least one, maybe more || Three || 2 lies between −1 and 5, so the curve hits it. Because f only goes up, it can't come back to it.
+! Saying "f″(x) = 0, so it is an inflection point". For x^{4}, f″(0) = 0 but the concavity does not change. Show that f″ **changes sign**.
+? f″(x) = 6x − 12. Where is the inflection point? || At x = 2, because f″ changes sign there || At x = 2, because f′(2) = 0 || There is none || f″ is negative before 2 and positive after 2, so the concavity changes at x = 2. f′ is not needed.
+? On an interval f′ > 0 and f″ < 0. What does the curve do? || It goes up, but less and less steeply || It goes up, more and more steeply || It goes down || f′ > 0 means up. f″ < 0 means the slope is getting smaller, so the curve becomes less steep.
+? What happens to the slope f′ at a point where the curve changes from concave down to concave up? || It has its smallest value || It is always 0 || It changes sign || Before the point the slope decreases and after it the slope increases, so it is smallest at the point itself. It does not have to be 0.
 # rf6
 ! Putting in a number for a because it is easier. A result for a = 1 says nothing about the other curves. Keep the letter.
 ? f_{a}(x) = ax^{2} + 1 passes through (2, 13). What is a? || 3 || 6 || 13 || f_{a}(2) = 4a + 1 = 13, so 4a = 12 and a = 3.
 ? Which point lies on every curve f_{a}(x) = x^{2} + a(x − 3)? || (3, 9) || (0, 0) || (3, 0) || a disappears when x − 3 = 0. At x = 3, f_{a}(3) = 9 for every a.
 ? f_{a}(x) = x^{2} − 2ax. Where is its minimum? || At x = a || At x = 2a || At x = 0 || f_{a}′(x) = 2x − 2a = 0 gives x = a. The derivative goes from negative to positive there.
 # rf7
-! Doing f(g(x)) in the wrong order. The function **closest to x** works first, so start with g.
-? f(x) = x + 1 and g(x) = x^{2}. What is f(g(3))? || 10 || 16 || 12 || g works first: g(3) = 9. Then f(9) = 10. (16 is g(f(3)).)
-? What is the inverse of f(x) = 2x − 6? || \fr{x + 6}{2} || \fr{x}{2} + 6 || \fr{1}{2x − 6} || f doubles, then subtracts 6. To undo it, add 6 first, then halve. \fr{1}{f(x)} is something else.
+! Calculating f(g(x)) in the wrong order. Apply the function **closest to x** first, so start with g.
+? f(x) = x + 1 and g(x) = x^{2}. What is f(g(3))? || 10 || 16 || 12 || Apply g first: g(3) = 9. Then f(9) = 10. (16 is g(f(3)).)
+? What is the inverse of f(x) = 2x − 6? || \fr{x + 6}{2} || \fr{x}{2} + 6 || \fr{1}{2x − 6} || f doubles, then subtracts 6. The inverse does the opposite in reverse order: add 6, then halve. \fr{1}{f(x)} is something else.
 ? Solve |x − 4| < 3. || 1 < x < 7 || x < 7 || −7 < x < 7 || x must be less than 3 away from 4, so it lies between 4 − 3 and 4 + 3.
 # rf8
 ! Checking only that the slopes match. A curve with a gap can have equal slopes on both sides. Check that it is **continuous** first.
@@ -77,7 +77,7 @@
 ? What is a primitive of xe^{x}? || (x − 1)e^{x} || \fr{x^{2}}{2}e^{x} || (x + 1)e^{x} || By parts: xe^{x} − \int e^{x} dx = xe^{x} − e^{x}. You can't integrate the two factors separately.
 ? \int{0}{t} e^{−x} dx = 1 − e^{−t}. What is the integral up to +∞? || 1 || 0 || It has no value || As t → +∞, e^{−t} → 0, so the integral settles at 1.
 # geo1
-! Working out A − B for \bv{AB}. That is the walk from B back to A. Always end minus start.
+! Working out A − B for \bv{AB}. That is \bv{BA}. Always subtract the start point from the end point.
 ? A(2, 1, 5) and B(4, 0, 1). What is \bv{AB}? || \cv{2}{−1}{−4} || \cv{−2}{1}{4} || \cv{6}{1}{6} || B − A = (4 − 2, 0 − 1, 1 − 5). The second answer is \bv{BA}.
 ? What is the length of \cv{2}{−2}{1}? || 3 || 1 || 5 || \sq{4 + 4 + 1} = \sq{9} = 3. Squares are never negative.
 ? What is the midpoint of A(1, 3, 0) and B(5, −1, 4)? || (3, 1, 2) || (2, −2, 2) || (6, 2, 4) || Add the coordinates and halve: \fr{1 + 5}{2} = 3, \fr{3 − 1}{2} = 1, \fr{0 + 4}{2} = 2.
@@ -98,9 +98,9 @@
 ? The directions are not multiples, and the three equations have no common solution. What are the lines? || Skew || Parallel || The same line || Not parallel and no meeting point is exactly what skew means.
 ? Both lines use the letter λ. What do you do before you set them equal? || Rename one of them μ || Set λ = 0 || Nothing || The lines can pass through the meeting point at different values, so they need different letters.
 # geo7
-! Forgetting to find d. The normal gives the tilt. A point of the plane gives the last number.
+! Forgetting to find d. The normal gives a, b and c. Substitute a point of the plane to find d.
 # geo8
-! Giving λ as the answer. λ only tells you where on the line. Put it back in to get the **point**.
+! Giving λ as the answer. λ only tells you where on the line. Substitute it into the line to get the **point**.
 # geo9
 ! Using cos for a line and a plane. The formula has the normal in it, so the angle with the plane needs **sin**.
 ? The normals of two planes have dot product 0. What are the planes? || Perpendicular || Parallel || The same plane || Planes meet at the same angle as their normals. Dot product 0 means 90°.
@@ -116,41 +116,41 @@
 ? A price falls 20% a year. What is the ratio? || 0.8 || 0.2 || 1.2 || 80% of the price is left each year, so you multiply by 0.8.
 ? 4, x, 25 are consecutive geometric terms and x > 0. What is x? || 10 || 14.5 || 100 || x^{2} = 4 × 25 = 100, so x = 10. 14.5 would make them arithmetic.
 # seq4
-! Using S_{∞} when |r| ≥ 1. For 1 + 2 + 4 + … the formula gives −1, which is nonsense. Check |r| < 1 first, in writing.
+! Using S_{∞} when |r| ≥ 1. For 1 + 2 + 4 + … the formula gives −1, which is impossible. Check |r| < 1 first, in writing.
 # seq5
-! Writing v_{n+1} = u_{n+1} and forgetting the − ℓ. Both v_{n} and v_{n+1} have the resting point taken off.
+! Writing v_{n+1} = u_{n+1} and forgetting the − ℓ. v_{n+1} = u_{n+1} − ℓ, just as v_{n} = u_{n} − ℓ.
 # seq6
 ! Rounding to the nearest whole number. If n > 7.2, the first n that works is **8**.
-? Which sequence is increasing? || u_{n} = 5 − \fr{1}{n + 1} || u_{n} = \fr{1}{n + 1} || u_{n} = (−2)^{n} || As n grows, \fr{1}{n + 1} shrinks, so less is taken off 5. (−2)^{n} jumps up and down.
+? Which sequence is increasing? || u_{n} = 5 − \fr{1}{n + 1} || u_{n} = \fr{1}{n + 1} || u_{n} = (−2)^{n} || As n increases, \fr{1}{n + 1} decreases, so 5 − \fr{1}{n + 1} increases. (−2)^{n} changes sign at every term.
 ? Which is the first n with 0.5^{n} < 0.01? || 7 || 6 || 5 || n > \fr{ln 0.01}{ln 0.5} ≈ 6.64, so n = 7. Check: 0.5^{6} ≈ 0.016 is still too big.
 ? u_{n+1} − u_{n} = −3n − 1 for n ≥ 0. What does the sequence do? || It decreases || It increases || It is constant || −3n − 1 is negative for every n ≥ 0, so each term is smaller than the one before.
 # cp1
-! Adding P(A) + P(B) for "A or B" and forgetting to take off the overlap.
-? P(A) = 0.6, P(B) = 0.3, P(A ∩ B) = 0.1. What is P(A ∪ B)? || 0.8 || 0.9 || 0.18 || 0.6 + 0.3 − 0.1 = 0.8. The overlap was counted twice.
+! Adding P(A) + P(B) for "A or B" and forgetting to subtract P(A ∩ B).
+? P(A) = 0.6, P(B) = 0.3, P(A ∩ B) = 0.1. What is P(A ∪ B)? || 0.8 || 0.9 || 0.18 || 0.6 + 0.3 − 0.1 = 0.8. P(A ∩ B) was counted twice.
 ? You throw a die three times. What is P(at least one six)? || 1 − (\fr{5}{6})^{3} || 3 × \fr{1}{6} || (\fr{1}{6})^{3} || The opposite is no six at all: (\fr{5}{6})^{3}. Adding \fr{1}{6} three times counts some results twice.
-? P(A|B) = 0.7. What is P(A′|B)? || 0.3 || 0.7 || You can't tell || Inside the world of B, A either happens or not, so the two add up to 1.
+? P(A|B) = 0.7. What is P(A′|B)? || 0.3 || 0.7 || You can't tell || If B has happened, then either A or A′ happens, so the two probabilities add up to 1.
 # cp2
-! Dividing by the total instead of the "given" group. The words after "given that" tell you what goes underneath.
-? P(A ∩ B) = 0.12 and P(B) = 0.4. What is P(A|B)? || 0.3 || 0.048 || 0.52 || P(A|B) = \fr{0.12}{0.4} = 0.3. The given event goes underneath.
-? 50 people: 20 wear glasses, and 8 of those 20 are left-handed. Given that a person wears glasses, what is P(left-handed)? || \fr{8}{20} || \fr{8}{50} || \fr{20}{50} || Shrink the world to the 20 with glasses. 8 of them are left-handed.
+! Dividing by the total instead of the "given" group. The event after "given that" goes in the denominator.
+? P(A ∩ B) = 0.12 and P(B) = 0.4. What is P(A|B)? || 0.3 || 0.048 || 0.52 || P(A|B) = \fr{0.12}{0.4} = 0.3. The given event goes in the denominator.
+? 50 people: 20 wear glasses, and 8 of those 20 are left-handed. Given that a person wears glasses, what is P(left-handed)? || \fr{8}{20} || \fr{8}{50} || \fr{20}{50} || Only the 20 people with glasses count. 8 of them are left-handed.
 ? P(A) = 0.5 and P(B|A) = 0.2. What is P(A ∩ B)? || 0.1 || 0.7 || 0.4 || Along the branch you multiply: 0.5 × 0.2 = 0.1.
 # cp3
-! Keeping the same fractions for the second draw. Without replacement, both the top and the bottom can change.
+! Keeping the same fractions for the second draw. Without replacement, both the numerator and the denominator can change.
 # cp4
-! Assuming events are independent because they "feel" unrelated. In an exam you must test it: compare P(A ∩ B) with P(A) × P(B).
+! Assuming that events are independent because they seem unrelated. In an exam you must test it: compare P(A ∩ B) with P(A) × P(B).
 ? P(A) = 0.5, P(B) = 0.4, P(A ∩ B) = 0.25. Are A and B independent? || No, because 0.5 × 0.4 = 0.2 || Yes, because both can happen || Yes, because 0.25 > 0.2 || Independent needs P(A ∩ B) to be exactly 0.2. It is 0.25.
-? A and B are mutually exclusive, with P(A) = 0.3 and P(B) = 0.5. What is P(A ∩ B)? || 0 || 0.15 || 0.8 || They can't both happen, so the overlap is empty. 0.15 would be for independent events.
+? A and B are mutually exclusive, with P(A) = 0.3 and P(B) = 0.5. What is P(A ∩ B)? || 0 || 0.15 || 0.8 || They can't both happen, so P(A ∩ B) = 0. 0.15 would be for independent events.
 ? A and B are independent and P(A) = 0.3. What is P(A|B)? || 0.3 || 0 || You need P(B) || Knowing B changes nothing, so P(A|B) = P(A).
 # cp5
 ! Mixing up P(rings | worn) and P(worn | rings). The first is about the alarm. The second is what you want to know when it rings.
 # bin1
-! Forgetting to take off the price of the game. If you pay €3 and win €10, your gain is **€7**.
+! Forgetting to subtract the price of the game. If you pay €3 and win €10, your gain is **€7**.
 # bin2
 ! Leaving out \binom{n}{k}. Without it you only count one order, such as success first and then failures.
 # bin3
 ! Giving the variance when the question asks for the standard deviation. Take the square root.
 # bin4
-! Writing P(X ≥ 3) = 1 − P(X ≤ 3). That throws away 3 itself. The opposite of "at least 3" is "at most **2**".
+! Writing P(X ≥ 3) = 1 − P(X ≤ 3). That also removes the value 3. The opposite of "at least 3" is "at most **2**".
 ? Which one is P(X ≥ 5)? || 1 − P(X ≤ 4) || 1 − P(X ≤ 5) || P(X ≤ 5) || The values below 5 stop at 4, so take P(X ≤ 4) away from 1.
 ? Which one is P(X < 7)? || P(X ≤ 6) || P(X ≤ 7) || 1 − P(X ≤ 7) || "Less than 7" stops at 6.
 ? Which one is P(4 ≤ X ≤ 9)? || P(X ≤ 9) − P(X ≤ 3) || P(X ≤ 9) − P(X ≤ 4) || P(X ≤ 9) − P(X ≤ 5) || You want to keep 4, so only remove 0 to 3.
@@ -158,13 +158,13 @@
 ! Rounding n down. If n ≥ 28.4, then 28 tries are not quite enough. You need **29**.
 # biv1
 ! Writing "x causes y". Write "there is a strong positive correlation between x and y", using their names.
-? The dots slope down and lie close to a line. Which r fits? || −0.94 || 0.94 || −0.12 || Down means negative. Close to a line means near −1.
-? r = 0.02. What can you say? || There is no linear correlation || x and y are not related at all || The correlation is strong || r only looks for straight lines. The dots could still follow a curve.
-? Towns with more shops also have more traffic accidents. What is the best comment? || Both rise with the size of the town || Shops cause accidents || The data must be wrong || A third variable, the number of people, drives both.
+? The points go down from left to right and lie close to a line. Which r is possible? || −0.94 || 0.94 || −0.12 || Down means negative. Close to a line means near −1.
+? r = 0.02. What can you say? || There is no linear correlation || x and y are not related at all || The correlation is strong || r measures only linear correlation. The points could still follow a curve.
+? Towns with more shops also have more traffic accidents. What is the best comment? || Both rise with the size of the town || Shops cause accidents || The data must be wrong || Both depend on a third variable, the number of people.
 # biv2
 ! Saying "r = 0.9 means 90%". It is **r^{2}** that gives the percentage: 81%.
 # biv3
-! Trusting a prediction far outside the data. The line fits the range you measured, not everything beyond it.
+! Relying on a prediction far outside the data. The line describes only the range that was measured.
 # biv4
 ! Stopping at ln y. If ln y = 3.2, then y = e^{3.2} ≈ 24.5, not 3.2.
 # exam1
@@ -177,3 +177,30 @@
 ? You could not show in (a) that k = 3. What do you do in (b), which uses k? || Use k = 3 anyway || Leave (b) out || Use your own wrong value of k || The result is given, so you may use it. All the marks for (b) are still there.
 ? Part B asks for a time and you get 7.4183 minutes. What do you write? || 7.42 minutes || 7 || 7.4183 || Give 3 significant figures unless you are told otherwise, and add the unit.
 ? You have 5 minutes left. What helps most? || Check signs, units and rejected solutions || Start a new 10-mark question || Copy your work out neatly || Small slips are quick to find and each one is worth a mark.
+# exp9
+! Putting x into f when the question asks for the slope. f(a) is the y-coordinate. **f′(a)** is the slope.
+? f(x) = x^{2} + 3x. What is the slope at x = 2? || 7 || 10 || 2 || f′(x) = 2x + 3, so f′(2) = 7. f(2) = 10 is the y-coordinate.
+? What is the derivative of \fr{1}{x}? || −\fr{1}{x^{2}} || \fr{1}{x^{2}} || ln x || \fr{1}{x} = x^{−1}. Multiply by −1 and lower the power by 1: −x^{−2}.
+? f′(3) = −4. What does this mean? || At x = 3 the tangent has slope −4 || The graph passes through (3, −4) || f(3) is negative || f′(3) is the slope of the tangent at x = 3. It says nothing about the value f(3).
+# exp10
+! Using f(a) as the slope. The slope of the tangent is **f′(a)**, and the slope of the normal is −\fr{1}{f′(a)}.
+# exp11
+! Using the slope at the new point. Each step uses the slope at the point where the step **starts**.
+? \fr{dy}{dx} = 2x and y(1) = 3. What is y(1.1) with one step h = 0.1? || 3.2 || 3.22 || 5 || The slope at (1, 3) is 2, so y = 3 + 0.1 × 2 = 3.2.
+? How do you get a better approximation? || Use a smaller h || Use a larger h || Start from another point || A smaller step stays closer to the curve before the slope is calculated again.
+? The solution is concave up. What does Euler's method give? || A value that is too small || A value that is too large || The exact value || The tangents of a concave up curve lie below the curve, so each step ends too low.
+# rf9
+! Drawing a sketch without labels. Write the coordinates of the intercepts, extrema and points of inflection, and the equations of the asymptotes.
+? f is continuous and increasing on [0; 3], f(0) = −1 and f(3) = 5. How many solutions has f(x) = 2 there? || Exactly one || At least one, maybe more || Three || 2 lies between −1 and 5, so f takes this value at least once. Because f only increases, it takes it only once.
+? Which step shows you the horizontal asymptotes? || The limits at ±∞ || Solving f′(x) = 0 || Solving f(x) = 0 || If f(x) tends to a number L at +∞ or −∞, then y = L is a horizontal asymptote.
+? f(x) = (x − 4)e^{x}. Where does the graph cross the x-axis? || At (4, 0) only || At (4, 0) and (0, −4) || Nowhere || e^{x} is never 0, so f(x) = 0 only when x = 4. (0, −4) is the y-intercept.
+# rf10
+! Forgetting to check the remaining fraction. y = mx + p is an asymptote only because the fraction **tends to 0**.
+? f(x) = 2x − 1 + \fr{5}{x + 3}. What is the oblique asymptote? || y = 2x − 1 || y = 2x || x = −3 || \fr{5}{x + 3} → 0 as x → ±∞, so f(x) − (2x − 1) → 0. x = −3 is the vertical asymptote.
+? Which function has an oblique asymptote? || \fr{x^{2} + 1}{x − 2} || \fr{x + 1}{x − 2} || \fr{x^{3}}{x − 2} || The degree of the numerator must be exactly 1 more than the degree of the denominator.
+? \fr{x^{2} + 3x}{x + 1} = x + 2 − \fr{2}{x + 1}. What is the oblique asymptote? || y = x + 2 || y = x + 3 || y = −2 || The fraction tends to 0, so the line that remains is y = x + 2.
+# geo10
+! Using the velocity vector as the speed. The speed is a number: the **length** of the velocity vector.
+? A boat moves with velocity \cvv{3}{−4} in m/s. What is its speed? || 5 m/s || −1 m/s || 7 m/s || \sq{3^{2} + (−4)^{2}} = \sq{25} = 5.
+? What are the centre and radius of (x + 1)^{2} + (y − 3)^{2} = 16? || (−1, 3) and 4 || (1, −3) and 4 || (−1, 3) and 16 || x + 1 = x − (−1), and r^{2} = 16 gives r = 4.
+? Two boats pass through the same point, one at t = 2 and the other at t = 5. Do they collide? || No, they are there at different times || Yes, their paths cross || Only if they have the same speed || They must be at the same point at the same time t.

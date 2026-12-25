@@ -1,7 +1,8 @@
 # Builds the phone app into one page plus the files a phone needs to install it and run it offline.
 # Sources: lessons.txt (the course), quiz.txt, exam.txt, cards.txt, gen.js (random drills), app.js, app.css, body.html.
-# Run: python3 build.py [output folder, default ../site]   then   node check.js
+# figs.py draws the graphs. Run: python3 build.py [output folder, default ../site]   then   node check.js
 import os, re, sys, json, hashlib, html
+from figs import FIG
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'site')
 rd = lambda f: open(os.path.join(HERE, f), encoding='utf-8').read()
@@ -35,7 +36,7 @@ def inline(s):
     s = html.escape(s.strip(), quote=False).replace('^{', '\\sup{').replace('_{', '\\sub{').replace('\\int ', '<span class="pbint"><span class="s">∫</span></span>')
     s = expand(re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', s))
     assert not re.search(r'\\[a-z]+|\*\*', s), s
-    return s
+    return re.sub('([′″])\\(', '\\1\u2060(', s)   # no line break between f′ and its bracket
 rows = lambda f: [l.strip() for l in rd(f).split('\n') if l.strip()]
 
 cards = []; topic = None
@@ -56,15 +57,39 @@ for l in rows('quiz.txt')[2:]:
         on['q'].append({'q': p[0], 'a': p[1:4], 'why': p[4]})
 
 gens = re.findall(r"\{ id: '(\w+)', t:", rd('gen.js'))
-lessons, used = [], []
+def blocks(ls): # the lines of one screen: numbered steps, bullets, formulas, drawings and text
+    out, tag = '', None
+    for l in ls:
+        m = re.match(r'(\d+\.|-) (.*)', l); t = m and ('ol' if m[1] != '-' else 'ul')
+        if tag and t != tag: out += f'</{tag}>'
+        if t and t != tag: out += f'<{t}>'
+        tag = t
+        if m: out += f'<li>{inline(m[2])}</li>'
+        elif l == '@slider': out += '<div data-slider></div>'
+        elif l.startswith('@'): k, _, cap = l[1:].partition(' | '); drawn.add(k); out += f'<figure>{FIG[k]}<figcaption>{inline(cap)}</figcaption></figure>'
+        elif l.startswith('= '): out += f'<p class="fx">{inline(l[2:])}</p>'
+        else: out += f'<p>{inline(l)}</p>'
+    return out + (f'</{tag}>' if tag else '')
+lessons, used, drawn = [], [], set()
 for l in rows('lessons.txt'):
     if l.startswith('## '): topic = l[3:]
+    elif l.startswith('> '): lessons[-1]['x'].append([inline(l[2:]), []])
+    elif l.startswith('~ '): lessons[-1]['w'] = {'src': inline(l[2:]), 'q': [], 'sol': []}
+    elif not re.match(r'\w+ \| .* \| .* \| ', l):
+        w = lessons[-1].get('w') if not l.startswith('#') else None
+        if w: w['sol'].append(inline(l.split('. ', 1)[1])) if re.match(r'\d+\. ', l) else w['q'].append(l)
+        elif not l.startswith('#'): lessons[-1]['x'][-1][1].append(l)
     elif not l.startswith('#'):
-        lid, name, cs, ds, text = l.split(' | ', 4)
+        lid, name, cs, ds = l.split(' | ')
         cs = [f'{topic}{x}' for x in cs.split(',')]; ds = [] if ds == '-' else ds.split(',')
         used += cs + ds
         assert ds or len(quiz[lid]['q']) == 3, lid
-        lessons.append({'id': lid, 't': topic, 'n': inline(name), 'c': cs, 'd': ds, 'x': [inline(p) for p in text.split('//')], **quiz.pop(lid)})
+        lessons.append({'id': lid, 't': topic, 'n': inline(name), 'c': cs, 'd': ds, 'x': [], **quiz.pop(lid)})
+for l in lessons:
+    l['x'] = [f'<h2>{h}</h2>{blocks(b)}' for h, b in l['x']]
+    l['w']['q'] = blocks(l['w']['q'])
+    assert l['x'] and len(l['w']['sol']) > 1, l['id']
+assert drawn == set(FIG), drawn ^ set(FIG)
 assert not quiz and set(used) == ids | set(gens) and sum(x in ids for x in used) == len(ids), set(used) ^ (ids | set(gens))
 
 exam = []
@@ -78,6 +103,7 @@ for l in rows('exam.txt')[2:]:
     elif l.startswith('- '):
         mk = re.findall(r'\[([MABR]1)\]', l); exam[-1]['m'] += len(mk)
         exam[-1]['s'].append([inline(re.sub(r'\[([MABR]1)\]', '', l[2:])) + ''.join(f' <span class="mk">{x}</span>' for x in mk), len(mk)])
+    elif l.startswith('~ '): exam[-1]['src'] = inline(l[2:])
     elif l.startswith('! '): exam[-1]['tip'] = inline(l[2:])
     else:
         exam[-1]['q'] += f'<p>{inline(l)}</p>'

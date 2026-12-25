@@ -1,74 +1,1271 @@
-# The course. "## topic", then: id | title | card numbers in that topic of cards.txt (from 0) | drill ids from gen.js | explanation (paragraphs split by //)
-# Lesson ids are saved in people's progress: never rename or reuse one. Maths: same macros as cards.txt, plus **bold**.
+# The course. "## topic", then for each lesson a header line: id | title | card numbers in that topic of cards.txt (from 0) | drill ids from gen.js, or -
+# Under it: "> heading" starts a screen, "1. " a numbered step, "- " a bullet, "= " a formula on its own line, "@name | caption" a drawing from figs.py, the rest is text.
+# "~ source" starts the worked example: first the question, then its numbered steps. Questions are our own, with the method and level of the paper that is named.
+# Lesson ids are saved in people's progress: never rename or reuse one. Style: direct explanations, no similes or metaphors. Maths: same macros as cards.txt, plus **bold**.
 
 ## exp
-exp1 | What e and ln mean | 1,8,21 | expsolve | e is just a number, about 2.718, and e^{x} is that number to a power. As x grows, e^{x} explodes. As x becomes very negative, e^{x} shrinks towards 0 but never gets there, so **e^{x} is always positive**. // ln is the undo button for e. The question "e to what power gives 5?" has the answer ln 5. So if e^{x} = 5, then x = ln 5. // That is the whole method for solving: when x is stuck in a power of e, take ln of both sides. e^{2x} = 7 becomes 2x = ln 7, so x = \fr{ln 7}{2}.
-exp2 | The log laws | 0,19,3 | loglaws | Logs are powers, and powers add when you multiply: e^{2} × e^{3} = e^{5}. So logs turn **multiplying into adding**, dividing into subtracting, and a power into a number in front. // Example: ln 12 = ln(4 × 3) = ln 4 + ln 3. And ln 9 = ln(3^{2}) = 2 ln 3. // Other bases work the same way. log_{2} 8 = 3 because 2^{3} = 8. The laws do not change, and you can swap any base for ln by dividing.
-exp3 | Hidden quadratics | 9,10,11 | expq,lnq | e^{2x} is the same as (e^{x})^{2}. So 2e^{2x} − 5e^{x} − 3 = 0 is an ordinary quadratic wearing a costume. // Give e^{x} a nickname, X. Solve the quadratic in X, then go back to x. The same trick works with X = ln x. // When you go back, check what is possible. e^{x} can never be negative, so a negative X is thrown out. ln x **can** be negative, so there you keep it.
-exp4 | Log equations and domains | 2,12,20 | logdom | You can only take ln of a positive number. So before you solve, write down which x are allowed. In ln(x − 3), you need x > 3. // Then squeeze the logs into one with the laws, undo the log, and solve what is left. // The algebra often gives an extra solution that was never allowed. Compare each one with the domain, and **say in writing** why you reject it. That sentence is worth a mark.
-exp5 | Unknown powers and inequalities | 13,14 | expsolve | When the base is not e, as in 3^{x} = 7, take ln anyway. The power comes down to the front: x ln 3 = ln 7. // Inequalities have one danger. ln of a number between 0 and 1 is **negative**, and dividing by a negative flips the sign. ln 0.8 ≈ −0.22, so in n ln 0.8 < ln 0.1 the division gives n **>** \fr{ln 0.1}{ln 0.8}. // If n counts something, like years, round up to the first whole number that works.
-exp6 | Differentiating e and ln | 4,5,15 | - | The derivative tells you the slope of a curve. e^{x} has a special property: its slope is equal to its height, so (e^{x})′ = e^{x}. // If something else is in the power, multiply by its derivative: (e^{3x})′ = 3e^{3x}. // For ln, put the inside underneath and its derivative on top: (ln(x^{2} + 1))′ = \fr{2x}{x^{2} + 1}. // A tangent is the straight line that touches the curve at one point. It needs that point, and the slope there.
-exp7 | The race to infinity | 6,7 | - | What is \fr{e^{x}}{x^{3}} when x is huge? Top and bottom both explode, so it is a race. // The order never changes: **e^{x} beats every power of x, and every power of x beats ln x**. If the winner is on top the limit is +∞. If it is underneath, the limit is 0. // At x = 10, x^{3} = 1000, but e^{10} ≈ 22 026.
-exp8 | Growth, decay and models | 16,17,18 | - | y = Ae^{kt} describes anything that changes in proportion to how much there is, such as money, bacteria or radioactivity. A is the starting amount. If k > 0 it grows, and if k < 0 it decays. // The time to double (or to halve) is always the same, wherever you start. // Curved data can be straightened. Take ln of y = ae^{bx} and you get ln y = ln a + bx, a straight line with gradient b.
+exp1 | What e and ln mean | 1,8,21 | expsolve
+> The number e
+**e** is a fixed number, like π: e ≈ 2.718.
+e^{x} means e raised to the power x. So e^{2} = e × e ≈ 7.39, e^{0} = 1 and e^{−1} = \fr{1}{e} ≈ 0.37.
+@expx | y = e^{x}. The x-axis is a horizontal asymptote: the curve gets as close to 0 as you want, but never reaches it.
+- e^{x} is **always positive**, for every x.
+- As x → +∞, e^{x} → +∞. As x → −∞, e^{x} → 0.
+> The natural logarithm ln
+**ln a** is the power you must raise e to in order to get a.
+= y = ln a ⇔ e^{y} = a
+Example: ln 5 ≈ 1.61, because e^{1.61} ≈ 5.
+ln and e^{x} are inverse functions. Each one reverses the other:
+= ln(e^{x}) = x and e^{ln x} = x
+ln a exists only when **a > 0**, because e^{y} is never 0 or negative.
+@inv | The graph of ln x is the reflection of the graph of e^{x} in the line y = x.
+> Solving an equation with e
+Use this when x is in the power of e:
+1. Get the exponential alone on one side.
+2. Take ln of both sides. The left side becomes the power.
+3. Solve for x.
+Example: e^{2x} = 7 gives 2x = ln 7, so x = \fr{ln 7}{2}. This is the exact answer.
+~ Method of the pre-Bac revision pack, exponentials
+Solve 4e^{3x} − 5 = 15. Give the exact answer.
+1. Isolate the exponential: 4e^{3x} = 20, so e^{3x} = 5.
+2. Take ln of both sides: 3x = ln 5.
+3. Divide by 3: **x = \fr{ln 5}{3}**.
+
+exp2 | The log laws | 0,19,3 | loglaws
+> Logarithms in any base
+**log_{a} x** is the power you must raise a to in order to get x.
+= y = log_{a} x ⇔ a^{y} = x
+- log_{2} 8 = 3, because 2^{3} = 8.
+- log_{5}\fr{1}{25} = −2, because 5^{−2} = \fr{1}{25}.
+ln is the logarithm with base e. log without a base means base 10.
+> The three laws
+A logarithm is a power, so the laws come from the rules for powers. For example e^{p} × e^{q} = e^{p + q} gives the first one.
+= ln a + ln b = ln(ab)
+= ln a − ln b = ln\fr{a}{b}
+= k ln a = ln(a^{k})
+They work in every base, and in both directions.
+Example: ln 12 = ln(4 × 3) = ln 4 + ln 3.
+> Changing the base
+Your calculator has ln. Use it for a log in any base:
+= log_{a} x = \fr{ln x}{ln a}
+Example: log_{4} 63 = \fr{ln 63}{ln 4} ≈ 2.99.
+~ Method of the pre-Bac revision pack, exponentials and logs
+Solve 2 log_{3} x − log_{3} 4 = 2.
+1. Move the 2 into the power: 2 log_{3} x = log_{3}(x^{2}).
+2. Subtracting logs means dividing: log_{3}\fr{x^{2}}{4} = 2.
+3. Write it without the log: \fr{x^{2}}{4} = 3^{2} = 9, so x^{2} = 36.
+4. x = 6 or x = −6. log_{3} x needs x > 0, so **x = 6**.
+
+exp3 | Quadratic equations in e^{x} or ln x | 9,10,11 | expq,lnq
+> Recognise the form
+Some equations contain both e^{2x} and e^{x}. Because
+= e^{2x} = (e^{x})^{2}
+they are quadratic equations in which the unknown is e^{x}.
+In the same way, an equation with (ln x)^{2} and ln x is a quadratic in ln x.
+> The method
+1. Substitute X = e^{x} (or X = ln x).
+2. Solve the quadratic equation in X.
+3. Go back to x for each solution.
+- X = e^{x}: a solution X ≤ 0 is **rejected**, because e^{x} > 0. If X > 0, then x = ln X.
+- X = ln x: every X is possible, also a negative one. Then x = e^{X}.
+@hid | e^{x} = 2 has one solution. e^{x} = −½ has none, because the curve is always above the x-axis.
+> If e^{−x} appears
+Multiply every term by e^{x} first. Then e^{−x} × e^{x} = 1, and you get e^{2x} and e^{x}.
+Example: e^{x} = 7 − 10e^{−x} becomes e^{2x} = 7e^{x} − 10.
+~ Based on a pre-Bac practice paper, question A1
+Solve 3e^{2x} − 5e^{x} − 2 = 0.
+1. Let X = e^{x}, with X > 0. Then 3X^{2} − 5X − 2 = 0.
+2. Factorise: (3X + 1)(X − 2) = 0, so X = −\fr{1}{3} or X = 2.
+3. e^{x} = −\fr{1}{3} is impossible, because e^{x} > 0 for all x.
+4. e^{x} = 2 gives **x = ln 2**.
+
+exp4 | Log equations and their domain | 2,12,20 | logdom
+> Domain first
+A logarithm exists only if the expression inside it is **positive**. So ln(x − 3) needs x − 3 > 0, which means x > 3.
+@dom | y = ln(x − 3) exists only for x > 3. The line x = 3 is a vertical asymptote.
+If an equation has several logs, all the conditions must be true at the same time.
+> The method
+1. Write the domain.
+2. Use the laws to combine the logs into one.
+3. Remove the log: ln A = ln B gives A = B, and ln A = k gives A = e^{k}.
+4. Solve the equation that is left.
+5. Reject every solution outside the domain, and **write the reason**.
+~ Based on an EB sample paper, question A3
+Solve log_{2} x + log_{2}(x − 2) = 3.
+1. Domain: x > 0 and x − 2 > 0, so x > 2.
+2. Combine: log_{2}(x(x − 2)) = 3.
+3. Remove the log: x(x − 2) = 2^{3}, so x^{2} − 2x − 8 = 0.
+4. Factorise: (x − 4)(x + 2) = 0, so x = 4 or x = −2.
+5. −2 is not in the domain, so **x = 4**.
+
+exp5 | Unknown powers and inequalities | 13,14 | expsolve
+> An unknown power with another base
+For a^{x} = b, take ln of both sides and use ln(a^{x}) = x ln a:
+= a^{x} = b ⇒ x = \fr{ln b}{ln a}
+Example: 3^{x} = 7 gives x = \fr{ln 7}{ln 3} ≈ 1.77.
+> Inequalities
+Solve them in the same way, but check the sign of the number you divide by.
+- ln a > 0 if a > 1. The inequality sign stays.
+- ln a < 0 if 0 < a < 1. Dividing by a negative number **reverses** the sign.
+@dec | 0.8^{n} < 0.1. The first whole number that works is n = 11.
+Example: n ln 0.8 < ln 0.1 gives n > \fr{ln 0.1}{ln 0.8} ≈ 10.3. If n must be a whole number, the first one is 11.
+~ Based on Pre-Bac January 2022, question B4
+The mass of a radioactive sample falls by 15% each year. It is 2.4 g now. After how many years is it below 0.5 g?
+1. A fall of 15% leaves 85%, so the mass after t years is 2.4 × 0.85^{t}.
+2. 2.4 × 0.85^{t} < 0.5, so 0.85^{t} < \fr{0.5}{2.4}.
+3. Take ln: t ln 0.85 < ln\fr{0.5}{2.4}.
+4. ln 0.85 is negative, so the sign reverses: t > \fr{ln(0.5/2.4)}{ln 0.85} ≈ 9.65.
+5. **After about 9.65 years**, so during the 10th year.
+
+exp9 | What a derivative is | 22,23 | -
+> Slope of a straight line
+The **slope** of a line is the amount y changes when x increases by 1.
+= slope = \fr{y_{2} − y_{1}}{x_{2} − x_{1}}
+@slope | x goes up by 1 and y goes up by 2, so the slope is 2.
+- Positive slope: the line goes up from left to right.
+- Negative slope: the line goes down.
+- Slope 0: the line is horizontal.
+> Slope of a curve
+The slope of a curve is different at each point. The slope at a point is the slope of the **tangent** there: the straight line through the point with the same direction as the curve.
+The **derivative** f′(a) is the slope of the tangent at x = a.
+@secant | y = x^{2}. The tangent at (1, 1) has slope 2, so f′(1) = 2.
+> Where the derivative comes from
+Take the points at x and at x + h. The line through them has slope \fr{f(x + h) − f(x)}{h}. When h → 0, the second point moves to the first one and this line becomes the tangent:
+= f′(x) = \lim{h→0} \fr{f(x + h) − f(x)}{h}
+For f(x) = x^{2} the fraction is \fr{2xh + h^{2}}{h} = 2x + h, and this tends to 2x. So f′(x) = 2x.
+> The power rule
+Multiply by the power, then make the power 1 smaller:
+= (x^{n})′ = n x^{n − 1}
+- (x^{3})′ = 3x^{2} and (5x^{2})′ = 10x.
+- A constant has derivative 0: (7)′ = 0.
+- Differentiate a sum term by term.
+- Write roots and fractions as powers first: √x = x^{1/2} and \fr{1}{x^{2}} = x^{−2}.
+~ First step of every Bac Part B1
+f(x) = 2x^{3} − \fr{4}{x} + 1. Find the slope of the graph at x = 2.
+1. Write the fraction as a power: f(x) = 2x^{3} − 4x^{−1} + 1.
+2. Differentiate each term: f′(x) = 6x^{2} + 4x^{−2} = 6x^{2} + \fr{4}{x^{2}}.
+3. Put in x = 2: f′(2) = 24 + 1 = **25**.
+
+exp6 | Differentiating e and ln | 4,5 | -
+> The derivative of e^{x}
+= (e^{x})′ = e^{x}
+At every point of y = e^{x}, the slope is equal to the y-coordinate. e is the only base with this property.
+@eslope | At height 1 the slope is 1. At height e the slope is e.
+> With something else in the power
+Copy the exponential and multiply by the derivative u′ of the power:
+= (e^{u})′ = u′e^{u}
+- (e^{3x})′ = 3e^{3x}
+- (e^{x^{2}})′ = 2x e^{x^{2}}
+For another base, also multiply by ln a: (a^{x})′ = a^{x} ln a.
+> The derivative of ln
+= (ln x)′ = \fr{1}{x}
+With something else inside, write the derivative of the inside over the inside:
+= (ln u)′ = \fr{u′}{u}
+Example: (ln(x^{2} + 1))′ = \fr{2x}{x^{2} + 1}.
+If the inside is a product or a fraction, split the ln with the log laws first. It is shorter: ln\fr{x}{x + 1} = ln x − ln(x + 1).
+~ Based on Pre-Bac 2020, question A1
+Differentiate f(x) = 3 ln(x^{2} + 4) + e^{−2x}.
+1. First term: u = x^{2} + 4, u′ = 2x, so the derivative is 3 × \fr{2x}{x^{2} + 4}.
+2. Second term: u = −2x, u′ = −2, so the derivative is −2e^{−2x}.
+3. **f′(x) = \fr{6x}{x^{2} + 4} − 2e^{−2x}**.
+
+exp10 | Tangents and normals | 15,24 | tangent
+> The tangent
+The tangent at x = a passes through (a, f(a)) and has slope f′(a). So its equation is
+= y = f′(a)(x − a) + f(a)
+1. Find f(a), the y-coordinate.
+2. Find f′(x), then f′(a), the slope.
+3. Substitute and simplify to y = mx + p.
+> The normal
+The **normal** passes through the same point and is perpendicular to the tangent.
+@norm | Tangent and normal to y = x^{2} at (1, 1): slopes 2 and −½.
+Two perpendicular slopes multiply to −1, so the slope of the normal is −\fr{1}{f′(a)}:
+= y = −\fr{1}{f′(a)}(x − a) + f(a)
+If f′(a) = 0, the tangent is horizontal and the normal is the vertical line x = a.
+> If the point is not on the curve
+"Find the tangent to y = e^{x} that passes through (0, 0)." The origin is not on the curve, so the point of contact is unknown.
+1. Call the point of contact x = a. The tangent is y = e^{a}(x − a) + e^{a}.
+2. Put in (0, 0): 0 = −a e^{a} + e^{a}, so a = 1.
+3. The tangent is y = ex.
+~ Based on Pre-Bac 2020, question A1
+Find the tangent to f(x) = 4 ln(x^{2} + 1) at x = 1.
+1. f(1) = 4 ln 2. The point is (1, 4 ln 2).
+2. f′(x) = \fr{8x}{x^{2} + 1}, so f′(1) = \fr{8}{2} = 4.
+3. y = 4(x − 1) + 4 ln 2.
+4. **y = 4x − 4 + 4 ln 2**.
+
+exp7 | Limits with e^{x} and ln x | 6,7 | -
+> Which function grows faster
+For large x:
+- e^{x} becomes larger than every power of x.
+- Every positive power of x becomes larger than ln x.
+@grow | For large x the order is always e^{x}, then powers of x, then ln x.
+At x = 10, x^{3} = 1000 and e^{10} ≈ 22 026.
+> Limits of fractions
+Look at which function grows faster:
+- If the faster one is in the **numerator**, the limit is +∞ (or −∞).
+- If it is in the **denominator**, the limit is 0.
+= \lim{x→+∞} \fr{e^{x}}{x^{n}} = +∞ and \lim{x→+∞} \fr{ln x}{x} = 0
+> Products with e^{−x}
+Write the product as a fraction first, using e^{−x} = \fr{1}{e^{x}}:
+= x^{n}e^{−x} = \fr{x^{n}}{e^{x}} → 0 as x → +∞
+Two more limits to know: x ln x → 0 as x → 0^{+}, and xe^{x} → 0 as x → −∞.
+~ Based on Pre-Bac January 2022, question B1 (a) and (b)
+f(x) = xe^{3 − x}. Find the limits at −∞ and +∞, and the asymptote.
+1. x → −∞: x → −∞ and e^{3 − x} → +∞, so the product **f(x) → −∞**.
+2. x → +∞: write f(x) = \fr{x}{e^{x − 3}}. The exponential grows faster and is in the denominator, so **f(x) → 0**.
+3. The limit at +∞ is a number, so there is a horizontal asymptote: **y = 0**.
+
+exp8 | Growth and decay models | 16,17,18 | -
+> The model
+If the rate of change of a quantity is proportional to the quantity itself, then
+= y = Ae^{kt}
+- A is the value at t = 0.
+- k > 0 gives growth. k < 0 gives decay.
+In each unit of time, y is multiplied by e^{k}. If e^{k} = 1.05, the growth is 5% per unit of time.
+> Doubling time and half-life
+The **doubling time** is the time in which the quantity becomes twice as large. The **half-life** is the time in which half of it is left. Solve e^{kt} = 2 or e^{kt} = \fr{1}{2}:
+= doubling time \fr{ln 2}{k}, half-life \fr{ln 2}{|k|}
+@half | Half-life 3. After each 3 units of time, half of the current amount is left.
+> Finding A and k from data
+1. A is the value at t = 0.
+2. Substitute the other value and divide by A.
+3. Take ln to find k. Keep k exact.
+You can also make the graph straight. Taking ln of y = ae^{bx} gives ln y = ln a + bx. If you plot ln y against x, you get a line with slope b and intercept ln a.
+~ Based on an EB sample paper, question B3
+The concentration of a drug is C(t) = 12e^{−0.2t} mg/L, t in hours. Find the half-life, and the rate of change at t = 5.
+1. Half-life: e^{−0.2t} = \fr{1}{2}, so t = \fr{ln 2}{0.2} ≈ **3.47 hours**.
+2. Differentiate: C′(t) = −2.4e^{−0.2t}.
+3. C′(5) = −2.4e^{−1} ≈ −0.883.
+4. After 5 hours the concentration is **falling by about 0.883 mg/L per hour**.
+
+exp11 | Euler's method | 25 | -
+> What it is for
+A **differential equation** gives the slope \fr{dy}{dx} of an unknown curve, for example \fr{dy}{dx} = y. Euler's method finds approximate points of the curve, starting from one known point.
+> One step
+From a known point, move a small distance h to the right along the tangent:
+= x_{new} = x + h
+= y_{new} = y + h × slope at (x, y)
+Repeat from the new point. A smaller h gives a better approximation.
+@euler | \fr{dy}{dx} = y with y(0) = 1 and h = 0.5. The estimate for y(1) is 2.25. The exact value is e ≈ 2.72.
+If the curve is concave up, its tangents are below it, so the estimate is too small.
+~ From the course notes on exponentials
+\fr{dy}{dx} = x + y and y(0) = 1. Use h = 0.1 to estimate y(0.2).
+1. At (0, 1) the slope is 0 + 1 = 1. So y = 1 + 0.1 × 1 = 1.1 at x = 0.1.
+2. At (0.1, 1.1) the slope is 0.1 + 1.1 = 1.2. So y = 1.1 + 0.1 × 1.2 = 1.22 at x = 0.2.
+3. **y(0.2) ≈ 1.22**.
 
 ## rf
-rf1 | Limits and asymptotes | 0,1,2,3 | liminf | A limit asks where f(x) is heading. As x → +∞, \fr{1}{x} gets closer and closer to 0, so its limit is 0. // An asymptote is a line the curve gets as close to as you like. If f(x) settles at a number L, the horizontal line y = L is one. If f(x) shoots off to ±∞ near x = a, the vertical line x = a is one. // For a fraction of polynomials at ±∞, only the highest powers matter. \fr{3x^{2} + x}{2x^{2} − 5} behaves like \fr{3x^{2}}{2x^{2}} = \fr{3}{2}.
-rf2 | When you get 0 over 0 | 4,5 | lim00 | Put x = 0 into \fr{e^{x} − 1}{x} and you get \fr{0}{0}. That does not mean "no answer". It means **you can't tell yet**: the form is indeterminate. // L'Hôpital's rule: differentiate the top and the bottom separately, then try again. Here that gives \fr{e^{x}}{1} → 1. // It only works for \fr{0}{0} or \fr{∞}{∞}, so write down which one you have before you use it. And it is not the quotient rule: each part is differentiated on its own.
-rf3 | The rules for derivatives | 6,7 | quot,tangent | Three rules handle nearly every function in the exam. // **Product:** each part takes a turn at being differentiated, then add. (x^{2}e^{x})′ = 2xe^{x} + x^{2}e^{x}. // **Quotient:** the same idea with a minus, all over the bottom squared. The order matters: start with u′v. // **Chain:** for a function inside another, differentiate the outside, then multiply by the derivative of the inside. ((3x + 1)^{5})′ = 5(3x + 1)^{4} × 3.
-rf4 | Uphill, downhill, top | 9,22,23 | prodexp | f′ is the slope under your feet. Where f′ > 0 you walk uphill, where f′ < 0 downhill. At a top or a bottom the ground is flat, so f′ = 0. // So: find f′, **factorise it**, and look at the sign of each factor. A factor like e^{−x} is always positive, so it never changes the sign. // f′ = 0 alone does not prove a maximum. You need f′ to change from + to −. Show it in a table, and use exact values.
-rf5 | Bending, and the full study | 10,8,11 | - | f″ tells you how the curve bends. f″ > 0 bends like a smile (convex), f″ < 0 like a frown (concave). Where it switches is a **point of inflection**. // Put everything together and you have a function study, the 20-mark question in Part B. It always goes in the same order: domain, limits, f′, table, f″, sketch. // One more tool: if a continuous curve only goes up on [a; b], it hits each height between f(a) and f(b) exactly once.
-rf6 | Families of functions | 12,13,14 | - | f_{a}(x) = x + a ln x is not one function but a drawer full of them, one for each value of a. Treat a as a number you do not know yet. // "Find a" means use a clue. If the curve passes through (e, 5), then e + a ln e = 5, so a = 5 − e. // "Show that all the curves pass through one point" means find the x that makes a disappear. Here ln 1 = 0, so x = 1 gives f_{a}(1) = 1 for every a.
-rf7 | Composite, inverse and modulus | 15,16,17 | - | **Composite:** f(g(x)) is a factory line. g works first, then f works on what g made. // **Inverse:** f^{−1} undoes f. If f doubles and then adds 3, f^{−1} subtracts 3 and then halves. To find it, swap x and y, then solve for y. // **Modulus:** |x| is the distance from 0, so it is never negative. |x − 3| < 2 means x is less than 2 away from 3: 1 < x < 5.
-rf8 | Joining pieces, matching graphs | 18,19,20,21 | - | A piecewise function uses one rule on the left and another on the right. It is **continuous** if you can draw the join without lifting your pen. It is **differentiable** if there is also no corner, so the slopes match too. // To match a formula to a graph, don't plot points. Check quick facts: the value at 0, the domain, the asymptotes, the symmetry. One clear fact per graph is enough.
+rf1 | Limits and asymptotes | 0,1,3 | liminf
+> What a limit is
+\lim{x→a} f(x) = L means: when x gets closer and closer to a, f(x) gets as close as you want to L. x can also go to +∞ or −∞.
+Always try to substitute first. If you get a number, that is the limit.
+> Asymptotes
+An **asymptote** is a line that the graph gets closer and closer to.
+@asy | f(x) = 2 + \fr{3}{x − 1} has the vertical asymptote x = 1 and the horizontal asymptote y = 2.
+- **Horizontal** y = L: f(x) → L as x → +∞ or x → −∞.
+- **Vertical** x = a: f(x) → ±∞ as x → a. Look where a denominator is 0, or where the inside of a ln becomes 0.
+The graph may cross a horizontal asymptote. It cannot cross a vertical one.
+> Fractions of polynomials at ±∞
+Only the highest power in the numerator and in the denominator matters:
+- Same degree: the limit is the quotient of the leading coefficients.
+- Higher degree in the denominator: the limit is 0.
+- Higher degree in the numerator: the limit is ±∞.
+Example: \fr{3x^{2} + x}{2x^{2} − 5} → \fr{3}{2}.
+~ Based on an EB sample paper, question A1
+f(x) = a + e^{−x} and g(x) = \fr{6x + 1}{2x − 5} have the same limit at +∞. Find a, and the asymptotes of g.
+1. As x → +∞, e^{−x} → 0, so f(x) → a.
+2. g(x) → \fr{6}{2} = 3, because both degrees are 1.
+3. The limits are equal, so **a = 3**.
+4. g has the horizontal asymptote **y = 3**. The denominator is 0 at x = \fr{5}{2} and the numerator is not, so **x = \fr{5}{2}** is a vertical asymptote.
+
+rf2 | Limits of the form 0/0 | 4,5 | lim00
+> Indeterminate forms
+Put x = 0 into \fr{e^{x} − 1}{x} and you get \fr{0}{0}. This is an **indeterminate form**: it does not tell you what the limit is, and you must do more work.
+The forms are \fr{0}{0}, \fr{∞}{∞}, 0 × ∞ and ∞ − ∞.
+@hole | \fr{e^{x} − 1}{x} has no value at x = 0, but its limit there is 1.
+> L'Hôpital's rule
+If \fr{f(x)}{g(x)} has the form \fr{0}{0} or \fr{∞}{∞}, then
+= \lim{} \fr{f(x)}{g(x)} = \lim{} \fr{f′(x)}{g′(x)}
+1. Substitute, and write down the form you get.
+2. Differentiate the numerator and the denominator **separately**. This is not the quotient rule.
+3. Substitute again. If it is still \fr{0}{0}, repeat.
+> Other methods for 0/0 and ∞ − ∞
+- Polynomials: factorise and cancel the common factor. \fr{x^{2} − 9}{x − 3} = x + 3 → 6 as x → 3.
+- Roots: multiply the numerator and denominator by the conjugate. For √A − B the conjugate is √A + B.
+- 0 × ∞: write the product as a fraction, then use L'Hôpital.
+~ Based on a pre-Bac practice paper, question B1 (b)
+Calculate \lim{x→+∞} \fr{4e^{x}}{3 + e^{x}} by hand.
+1. Numerator and denominator both tend to +∞. The form is \fr{∞}{∞}.
+2. Use L'Hôpital: differentiate each part. \fr{(4e^{x})′}{(3 + e^{x})′} = \fr{4e^{x}}{e^{x}}.
+3. This equals 4 for every x, so **the limit is 4**.
+
+rf10 | Oblique asymptotes | 2 | -
+> What it is
+An **oblique asymptote** is a line y = mx + p with m ≠ 0 that the graph gets closer and closer to as x → ±∞.
+= \lim{x→±∞} [f(x) − (mx + p)] = 0
+@obl | f(x) = x + 1 + \fr{1}{x − 1}. The term \fr{1}{x − 1} tends to 0, so the graph approaches y = x + 1.
+> How to find it
+A fraction of polynomials has an oblique asymptote when the degree of the numerator is **exactly one more** than the degree of the denominator.
+1. Divide the polynomials: f(x) = mx + p + \fr{remainder}{denominator}.
+2. The fraction tends to 0.
+3. The asymptote is y = mx + p.
+~ From the course notes on real functions, Bac Part B1 style
+Find the asymptotes of f(x) = \fr{x^{2} + 4x + 5}{x + 1}.
+1. Divide: x^{2} + 4x + 5 = (x + 1)(x + 3) + 2.
+2. So f(x) = x + 3 + \fr{2}{x + 1}.
+3. As x → ±∞, \fr{2}{x + 1} → 0. Oblique asymptote: **y = x + 3**.
+4. At x = −1 the denominator is 0 and the numerator is 2. Vertical asymptote: **x = −1**.
+
+rf3 | The rules for derivatives | 6,7 | quot
+> Product rule
+Use it when two expressions with x are multiplied.
+= (uv)′ = u′v + uv′
+Example: (x^{2}e^{x})′ = 2x e^{x} + x^{2}e^{x} = xe^{x}(2 + x). Factorise at the end, because you need the factors to solve f′(x) = 0.
+> Quotient rule
+Use it when an expression with x is divided by another one.
+= (\fr{u}{v})′ = \fr{u′v − uv′}{v^{2}}
+The order matters because of the minus sign: u′v comes first.
+> Chain rule
+Use it when one function is inside another one.
+= (f(g(x)))′ = f′(g(x)) × g′(x)
+1. Differentiate the outside function and leave the inside unchanged.
+2. Multiply by the derivative of the inside.
+Example: ((3x + 1)^{5})′ = 5(3x + 1)^{4} × 3 = 15(3x + 1)^{4}.
+> Trigonometric functions
+= (sin x)′ = cos x and (cos x)′ = −sin x
+= (tan x)′ = \fr{1}{cos^{2} x}
+With ax + b inside, multiply by a: (sin(2x + 1))′ = 2 cos(2x + 1).
+~ Based on a pre-Bac practice paper, question B1 (c)
+Differentiate f(x) = \fr{5e^{x}}{e^{x} + 2}.
+1. u = 5e^{x}, u′ = 5e^{x}. v = e^{x} + 2, v′ = e^{x}.
+2. f′(x) = \fr{5e^{x}(e^{x} + 2) − 5e^{x} × e^{x}}{(e^{x} + 2)^{2}}.
+3. The terms 5e^{2x} cancel: **f′(x) = \fr{10e^{x}}{(e^{x} + 2)^{2}}**.
+
+rf4 | Increasing, decreasing, maximum, minimum | 9,22,23 | prodexp
+> Increasing and decreasing
+- f is **increasing** where its y-values get larger as x gets larger. There f′(x) > 0.
+- f is **decreasing** where its y-values get smaller as x gets larger. There f′(x) < 0.
+@cubic | f(x) = x^{3} − 3x^{2} + 2 is increasing, then decreasing, then increasing.
+> Maximum and minimum
+A point where f′(x) = 0 is a **stationary point**. Its tangent is horizontal.
+- **Local maximum**: higher than all the points close to it. f′ changes from + to −.
+- **Local minimum**: lower than all the points close to it. f′ changes from − to +.
+> Why f′(x) = 0 is not enough
+@flat | y = x^{3} has slope 0 at the origin, but it is increasing on both sides. This is not a maximum or a minimum.
+You must show that f′ **changes sign**. Or use f″: a stationary point with f″ < 0 is a maximum, and one with f″ > 0 is a minimum.
+> The method
+1. Find f′(x) and factorise it.
+2. Solve f′(x) = 0.
+3. Find the sign of f′ before and after each solution. A factor such as e^{−x} is always positive, so it does not change the sign.
+4. Put x into **f** (not f′) to find the y-coordinate.
+~ Based on Pre-Bac January 2022, question B1 (d)
+Find the local extrema of f(x) = xe^{3 − x} and classify them.
+1. Product rule: f′(x) = e^{3 − x} − xe^{3 − x} = e^{3 − x}(1 − x).
+2. e^{3 − x} > 0, so f′(x) = 0 only when x = 1.
+3. For x < 1, 1 − x > 0, so f is increasing. For x > 1, 1 − x < 0, so f is decreasing.
+4. f′ changes from + to −. f(1) = e^{2}. **Local maximum at (1, e^{2})**, and no minimum.
+
+rf5 | Concavity and points of inflection | 10 | -
+> The second derivative
+f″ is the derivative of f′. f′ is the slope of the graph, so f″ tells you how the **slope** changes.
+- f″(x) > 0: the slope increases as x increases.
+- f″(x) < 0: the slope decreases as x increases.
+f″ > 0 does not mean that f increases. If the slope goes from −5 to −2, the slope increases, but the graph still goes down.
+> Concave up (convex)
+**f″ > 0.** The slope increases from left to right. The curve lies above its tangents.
+@up | The slopes increase: −2, then 0, then 2.
+> Concave down
+**f″ < 0.** The slope decreases from left to right. The curve lies below its tangents.
+@down | The slopes decrease: 2, then 0, then −2.
+> Point of inflection
+A **point of inflection** is a point where the curve changes from concave down to concave up, or from concave up to concave down.
+@poi | f(x) = x^{3} − 3x^{2} + 2 is concave down before x = 1 and concave up after it.
+- Before the point the slope decreases, and after it the slope increases. So at the point itself the slope has its smallest value, here −3. If the change is the other way round, the slope has its largest value there.
+- The curve is below the tangent on one side and above it on the other side. So the tangent **crosses** the curve at a point of inflection.
+> Move the point
+@slider
+> How to find it
+1. Find f″(x) and solve f″(x) = 0.
+2. Check that f″ **changes sign** there. Test one value on each side.
+3. Put x into f to find the y-coordinate.
+f″(x) = 0 alone is not enough:
+@x4 | y = x^{4}: f″(x) = 12x^{2} is 0 at x = 0, but it is positive on both sides. The concavity does not change.
+> Compare with a maximum or minimum
+- At a maximum or minimum, **f′** changes sign.
+- At a point of inflection, **f″** changes sign.
+The slope at a point of inflection does not have to be 0. If f′ is also 0 there, it is called a stationary point of inflection. Example: (0, 0) on y = x^{3}.
+~ Based on Pre-Bac January 2022, question B1 (e)
+Find the point of inflection of f(x) = xe^{3 − x}. You know that f′(x) = e^{3 − x}(1 − x).
+1. Product rule on f′: f″(x) = −e^{3 − x}(1 − x) − e^{3 − x} = e^{3 − x}(x − 2).
+2. e^{3 − x} > 0, so f″(x) = 0 only when x = 2.
+3. For x < 2, f″ < 0. For x > 2, f″ > 0. The sign changes, so there is a point of inflection.
+4. f(2) = 2e. **The point of inflection is (2, 2e)**.
+
+rf9 | The full function study | 8,11 | -
+> What the question asks
+"Study the function" is the 20-mark question B1. Always work in the same order:
+1. **Domain**: where does f exist?
+2. **Limits** at the ends of the domain. They give the asymptotes.
+3. **Intercepts**: f(0), and the solutions of f(x) = 0.
+4. **f′** with its sign: increasing, decreasing, extrema.
+5. **f″** with its sign: concavity, points of inflection.
+6. **Sketch** with every point and asymptote labelled.
+@study | f(x) = xe^{2 − x}. A sketch must show the intercepts, the maximum, the point of inflection and the asymptote.
+> Number of solutions of f(x) = k
+If f is continuous and only increases (or only decreases) on [a; b], and k lies between f(a) and f(b), then f(x) = k has **exactly one** solution in [a; b].
+- Continuous means that f takes every value between f(a) and f(b), so there is at least one solution.
+- Only increasing means that f cannot return to a value, so there is at most one.
+~ Based on a pre-Bac practice paper, question B1
+Study f(x) = (x + 1)e^{−x}: intercepts, limits, maximum and point of inflection.
+1. Domain ℝ. f(0) = 1. f(x) = 0 when x = −1.
+2. x → −∞: f(x) → −∞. x → +∞: f(x) = \fr{x + 1}{e^{x}} → 0, so y = 0 is an asymptote.
+3. f′(x) = e^{−x} − (x + 1)e^{−x} = −xe^{−x}. It changes from + to − at x = 0: **maximum (0, 1)**.
+4. f″(x) = −e^{−x} + xe^{−x} = e^{−x}(x − 1). It changes sign at x = 1: **point of inflection (1, \fr{2}{e})**.
+5. Sketch: from −∞ up through (−1, 0) to (0, 1), then down towards the x-axis.
+
+rf6 | Functions with a parameter | 12,13,14 | -
+> What a parameter is
+f_{a}(x) = x + a ln x contains a letter a that is a constant. Each value of a gives a different function. All of them together are a **family** of functions.
+When you differentiate or integrate, treat a as a number.
+@fam | f_{a}(x) = x + a ln x for a = 1, a = 2 and a = −1.
+> Finding a
+Each fact about the graph gives one equation:
+- The curve passes through (p, q): f(p) = q.
+- Slope m at x = p: f′(p) = m.
+- Maximum or minimum at x = p: f′(p) = 0.
+- Point of inflection at x = p: f″(p) = 0.
+Two unknown letters need two facts.
+> Results for every a
+- "Show that all the curves pass through one point": find the x for which the part with a becomes 0. For x + a ln x this is x = 1, and f_{a}(1) = 1 for every a.
+- "Prove for all a": keep the letter, and use what you know about its sign, such as a > 0.
+~ Based on Pre-Bac 2020, question B1 (a)
+f(x) = e^{kx}(x − a) with f(1) = −2e and f(4) = e^{4}. Find a and k, which are whole numbers.
+1. f(1) = e^{k}(1 − a) = −2e. Compare: k = 1 and 1 − a = −2, so a = 3.
+2. Check with the second fact: f(4) = e^{4}(4 − 3) = e^{4}. It is correct.
+3. **k = 1 and a = 3**, so f(x) = e^{x}(x − 3).
+
+rf7 | Composite, inverse and modulus functions | 15,16,17 | -
+> Composite functions
+f(g(x)) means: apply g to x first, then apply f to the result.
+Example: f(x) = x + 1 and g(x) = x^{2}. Then f(g(x)) = x^{2} + 1, but g(f(x)) = (x + 1)^{2}. The order matters.
+> Inverse functions
+The inverse f^{−1} takes each output of f back to its input: if f(1) = 3, then f^{−1}(3) = 1.
+1. Write y = f(x).
+2. Swap x and y.
+3. Solve for y.
+@invf | f(x) = 2x + 1 and f^{−1}(x) = \fr{x − 1}{2}. The graphs are reflections in y = x.
+- The domain of f^{−1} is the range of f.
+- f has an inverse only if each y-value comes from one x-value.
+> The modulus
+|x| is x without its minus sign: |5| = 5 and |−5| = 5. So |x| ≥ 0.
+- |A| = k means A = k or A = −k.
+- |A| < k means −k < A < k.
+- |A| > k means A > k or A < −k.
+@mod | For y = |f(x)|, the part of the graph below the x-axis is reflected upwards. Here |2x − 3| = 1 at x = 1 and x = 2.
+~ Method of the pre-Bac revision pack, functions
+f(x) = ln(2x − 5) for x > \fr{5}{2}. Find f^{−1} and its domain.
+1. Swap x and y: x = ln(2y − 5).
+2. Remove the ln: e^{x} = 2y − 5.
+3. Solve for y: **f^{−1}(x) = \fr{e^{x} + 5}{2}**.
+4. The range of f is ℝ, so **the domain of f^{−1} is ℝ**.
+
+rf8 | Piecewise functions and matching graphs | 18,19,20,21 | -
+> Continuous and differentiable
+A **piecewise function** uses different formulas on different parts of its domain. At a join x = a, test two things in this order:
+- **Continuous**: left limit = right limit = f(a). The graph has no gap.
+- **Differentiable**: it is continuous, and the slope on the left equals the slope on the right. The graph has no corner.
+@piece | A gap: not continuous. A corner: continuous, but not differentiable. Smooth: both.
+> Even and odd functions
+- **Even**: f(−x) = f(x). The graph is symmetric in the y-axis. Example: x^{2}.
+- **Odd**: f(−x) = −f(x). The graph is symmetric about the origin. Example: x^{3}.
+> Matching formulas with graphs
+For each formula, find facts that you can see on a graph:
+- the domain,
+- the value at x = 0,
+- the asymptotes,
+- increasing or decreasing.
+One fact that fits only one graph is enough. Write it down as the reason.
+@match | 1 + e^{1 − x} has the horizontal asymptote y = 1. −ln(x + 1) passes through (0, 0) and has the vertical asymptote x = −1.
+~ Based on Pre-Bac 2020, question B1 (g)
+g(x) = 3 − x for x ≤ 0 and g(x) = e^{x}(3 − x) for x > 0. Is g continuous at 0? Is it differentiable at 0?
+1. Left value: g(0) = 3. Right limit: e^{0} × 3 = 3. They are equal, so **g is continuous at 0**.
+2. Slope on the left: −1.
+3. On the right: g′(x) = e^{x}(3 − x) − e^{x} = e^{x}(2 − x), which tends to 2.
+4. −1 ≠ 2, so **g is not differentiable at 0**. The graph has a corner there.
 
 ## int
-int1 | Differentiation backwards | 0,8,18 | - | Differentiating x^{2} gives 2x. Integrating goes back: a function whose derivative is 2x is x^{2}. We call it a **primitive**. // But x^{2} + 5 also has derivative 2x. So does x^{2} − 1. That is why you write **+ c**: any constant works. // For a power, add 1 to the power, then divide by the new power: \fr{x^{3}}{3} is a primitive of x^{2}. You can always check by differentiating.
-int2 | Definite integrals | 5,6,7 | intpoly | \int{1}{3} 2x dx has limits, so the answer is a number. Find a primitive, put in the top number, put in the bottom number, and subtract: [x^{2}] from 1 to 3 is 9 − 1 = 8. // The + c would cancel, so leave it out. // Take care with signs. Put **brackets around F(b) and F(a)** before you subtract.
-int3 | Linear insides | 1,2,4,17 | intexp | (2x + 1)^{3}, e^{3x} and \fr{1}{5x − 2} all have something simple of the form ax + b inside. // Integrate as if the inside were just x, then **divide by a**. So a primitive of e^{3x} is \fr{1}{3}e^{3x}. // Why divide? Because differentiating it back multiplies by 3, and the \fr{1}{3} cancels that. // This only works when the inside is ax + b, not x^{2}.
-int4 | Spot the pattern | 3,11,12 | - | Sometimes the derivative of one part is sitting right next to it. In \fr{2x}{x^{2} + 1}, the top is the derivative of the bottom. That is the chain rule waiting to be undone. // \fr{u′}{u} comes from ln|u|, and u′e^{u} comes from e^{u}. // If only a number is missing, put it in and balance it outside: xe^{x^{2}} = \fr{1}{2} × 2xe^{x^{2}}.
-int5 | Areas | 9,10,16 | area | An integral adds up thin strips under a curve. Strips below the x-axis count as negative, but an **area is never negative**. // So if the curve crosses the axis, find where, split there, and add the sizes. // Between two curves, find where they meet, then integrate **top minus bottom**. Test one x value in between to see which curve is on top.
-int6 | Partial fractions | 13 | pf | \fr{5x + 1}{(x − 1)(x + 2)} is hard to integrate, but \fr{2}{x − 1} + \fr{3}{x + 2} is easy, and they are the same thing. // To find the top numbers, call them A and B and multiply everything by the bottom: 5x + 1 = A(x + 2) + B(x − 1). // Now choose x cleverly. x = 1 kills B and gives A. x = −2 kills A and gives B. Each piece then integrates to an ln.
-int7 | By parts, and up to infinity | 14,15 | - | **By parts** is the product rule backwards. Use it for products such as xe^{x}. Let u be the part that gets simpler when you differentiate it (x becomes 1). // For xe^{x}: u = x and v′ = e^{x}, so the primitive is xe^{x} − e^{x} + c. // An integral **up to +∞** is a limit. Stop at t, work it out, then let t → +∞. If it settles at a number, the endless area is finite.
+int1 | Primitives | 0,8,18 | -
+> What a primitive is
+F is a **primitive** of f if F′ = f. Finding a primitive is the reverse of differentiating.
+Example: (x^{2})′ = 2x, so x^{2} is a primitive of 2x.
+x^{2} + 5 and x^{2} − 1 also have the derivative 2x, because a constant has derivative 0. So we write **+ c** for any constant:
+= \int f(x) dx = F(x) + c
+@prim | Three primitives of 2x. At the same x they all have the same slope.
+> The power rule
+Add 1 to the power, then divide by the new power:
+= \int x^{n} dx = \fr{x^{n + 1}}{n + 1} + c, for n ≠ −1
+= \int \fr{1}{x} dx = ln|x| + c
+- Write roots and fractions as powers first: √x = x^{1/2}.
+- There is **no product rule or quotient rule** for integrals. Expand or split first: \fr{x^{2} + 3}{x} = x + \fr{3}{x}.
+> Finding c
+If you know one value of F, you can find c: substitute the values and solve. Then write the complete function.
+Example: F(x) = x^{2} + c and F(1) = 4 gives c = 3.
+> Proving that F is a primitive of f
+Differentiate F and show that you get f. You do not need to integrate.
+~ Based on Pre-Bac January 2022, question B1 (f)
+Prove that F(x) = −(x + 1)e^{3 − x} is a primitive of f(x) = xe^{3 − x}.
+1. Product rule with u = −(x + 1), u′ = −1 and v = e^{3 − x}, v′ = −e^{3 − x}.
+2. F′(x) = −e^{3 − x} + (x + 1)e^{3 − x}.
+3. Factorise: e^{3 − x}(−1 + x + 1) = xe^{3 − x}.
+4. **F′(x) = f(x), so F is a primitive of f**.
+
+int2 | Definite integrals | 5,6,7 | intpoly
+> What it measures
+Divide the region under the curve from a to b into thin rectangles and add their areas. As the rectangles get thinner, the total tends to one number, the **definite integral** \int{a}{b} f(x) dx.
+@split | If f(x) ≥ 0, the definite integral is the area under the curve from a to b.
+> How to calculate it
+= \int{a}{b} f(x) dx = [F(x)]_{a}^{b} = F(b) − F(a)
+1. Find a primitive F. Leave out + c, because it cancels.
+2. Substitute the upper limit b.
+3. Substitute the lower limit a, in brackets.
+4. Subtract.
+@areaint | \int{1}{3} x^{2} dx = [\fr{x^{3}}{3}]_{1}^{3} = 9 − \fr{1}{3} = \fr{26}{3}
+> Properties
+- \int{a}{b} f + \int{b}{c} f = \int{a}{c} f
+- \int{b}{a} f = −\int{a}{b} f
+- A constant factor can go in front of the integral.
+- The **mean value** of f on [a; b] is \fr{1}{b − a}\int{a}{b} f(x) dx.
+~ Based on Pre-Bac 2020, question A2
+Calculate \int{0}{4} (√(2x + 1) − 1) dx.
+1. Write the root as a power: (2x + 1)^{1/2}.
+2. Primitive: \fr{(2x + 1)^{3/2}}{3/2 × 2} − x = \fr{1}{3}(2x + 1)^{3/2} − x.
+3. Upper limit: \fr{1}{3} × 9^{3/2} − 4 = 9 − 4 = 5.
+4. Lower limit: \fr{1}{3} × 1 − 0 = \fr{1}{3}.
+5. 5 − \fr{1}{3} = **\fr{14}{3}**.
+
+int3 | Functions of ax + b | 1,2,4,17 | intexp
+> The rule
+If the inside is ax + b, integrate as usual and then **divide by a**:
+= \int (ax + b)^{n} dx = \fr{(ax + b)^{n + 1}}{a(n + 1)} + c
+= \int e^{ax + b} dx = \fr{1}{a}e^{ax + b} + c
+= \int \fr{1}{ax + b} dx = \fr{1}{a} ln|ax + b| + c
+= \int cos(ax + b) dx = \fr{1}{a} sin(ax + b) + c
+= \int sin(ax + b) dx = −\fr{1}{a} cos(ax + b) + c
+> Why you divide by a
+The chain rule multiplies by a when you differentiate. Dividing by a cancels this. Check: (\fr{1}{3}e^{3x})′ = \fr{1}{3} × 3e^{3x} = e^{3x}.
+The rule works only if the inside is ax + b. It does not work for e^{x^{2}}.
+~ Method of the pre-Bac revision pack, integration 2
+Calculate \int{0}{2} \fr{6}{3x + 1} dx exactly.
+1. a = 3, so a primitive is 6 × \fr{1}{3} ln|3x + 1| = 2 ln|3x + 1|.
+2. Upper limit: 2 ln 7. Lower limit: 2 ln 1 = 0.
+3. The integral is **2 ln 7**.
+
+int4 | Recognising u′/u and u′eᵘ | 3,11,12 | -
+> The two patterns
+Look for a function u whose derivative u′ is also in the expression:
+= \int \fr{u′}{u} dx = ln|u| + c
+= \int u′e^{u} dx = e^{u} + c
+They are the chain rule in reverse.
+> If only a number is missing
+Multiply inside by the number you need and divide outside by the same number.
+1. Choose u: the denominator, or the power of e.
+2. Find u′.
+3. Compare it with what is there, and correct the constant.
+Example: \fr{x}{x^{2} + 9} = \fr{1}{2} × \fr{2x}{x^{2} + 9}, so a primitive is \fr{1}{2} ln(x^{2} + 9).
+You can only correct a **number**. If a factor x is missing, the pattern does not work.
+~ Based on a pre-Bac practice paper, question B1 (g)
+Calculate \int{0}{ln 4} \fr{3e^{x}}{e^{x} + 2} dx exactly.
+1. u = e^{x} + 2 and u′ = e^{x}. The numerator is 3u′.
+2. A primitive is 3 ln(e^{x} + 2).
+3. Upper limit: 3 ln(4 + 2) = 3 ln 6. Lower limit: 3 ln(1 + 2) = 3 ln 3.
+4. 3 ln 6 − 3 ln 3 = 3 ln\fr{6}{3} = **3 ln 2**.
+
+int5 | Areas | 9,10,16 | area
+> Below the x-axis
+Where f(x) < 0, the integral is negative. An area is always positive.
+@below | f(x) = x^{2} − 3x. The integral from 0 to 3 is −4.5, so the area there is 4.5.
+1. Solve f(x) = 0 to find where the curve crosses the axis.
+2. Integrate each part separately.
+3. Add the absolute values.
+> Between two curves
+= area = \int{a}{b} (top − bottom) dx
+1. Solve f(x) = g(x). The solutions are the limits a and b.
+2. Test one x-value between them to see which curve is on top.
+3. Integrate top minus bottom.
+@between | From −2 to 1 the curve 4 − x^{2} is above the line x + 2. The area is \fr{9}{2}.
+This also works if part of the region is below the x-axis. If the curves cross inside the interval, split it there.
+~ Based on Pre-Bac January 2022, question A6
+Find the exact area between f(x) = \fr{6}{x + 1} and g(x) = 4 − x.
+1. Intersections: 6 = (4 − x)(x + 1), so x^{2} − 3x + 2 = 0 and x = 1 or x = 2.
+2. At x = 1.5: f = 2.4 and g = 2.5, so g is on top.
+3. Area = \int{1}{2} (4 − x − \fr{6}{x + 1}) dx = [4x − \fr{x^{2}}{2} − 6 ln|x + 1|]_{1}^{2}.
+4. (6 − 6 ln 3) − (3.5 − 6 ln 2) = **\fr{5}{2} − 6 ln\fr{3}{2}** square units (≈ 0.067).
+
+int6 | Partial fractions | 13 | pf
+> The idea
+A fraction with a factorised denominator can be written as a sum of simpler fractions. Each of these has an ln as primitive.
+= \fr{px + q}{(x − α)(x − β)} = \fr{A}{x − α} + \fr{B}{x − β}
+> How to find A and B
+Example: \fr{5x + 1}{(x − 1)(x + 2)}.
+1. Write \fr{A}{x − 1} + \fr{B}{x + 2} and multiply by the denominator: 5x + 1 = A(x + 2) + B(x − 1).
+2. Put x = 1. The term with B is 0: 6 = 3A, so A = 2.
+3. Put x = −2. The term with A is 0: −9 = −3B, so B = 3.
+4. A primitive is 2 ln|x − 1| + 3 ln|x + 2|.
+> A squared factor
+For (x − α)^{2} in the denominator you need two fractions: \fr{A}{x − α} + \fr{B}{(x − α)^{2}}. The primitive of \fr{B}{(x − α)^{2}} is −\fr{B}{x − α}.
+~ Method of the pre-Bac revision pack, integration 2
+Find \int \fr{4x}{(x + 1)(x − 3)} dx.
+1. 4x = A(x − 3) + B(x + 1).
+2. x = −1: −4 = −4A, so A = 1. x = 3: 12 = 4B, so B = 3.
+3. The integral is **ln|x + 1| + 3 ln|x − 3| + c**.
+
+int7 | Integration by parts, improper integrals | 14,15 | -
+> Integration by parts
+Use it for a product such as xe^{x}, where one factor becomes simpler when you differentiate it.
+= \int uv′ dx = uv − \int u′v dx
+1. Choose u: the factor that becomes simpler, usually the polynomial.
+2. v′ is the other factor. Find v.
+3. Substitute, and calculate the new integral.
+Example: u = x and v′ = e^{x} gives \int xe^{x} dx = xe^{x} − e^{x} + c.
+> A limit of +∞
+An integral up to +∞ is defined as a limit:
+= \int{a}{+∞} f(x) dx = \lim{t→+∞} \int{a}{t} f(x) dx
+1. Integrate from a to t.
+2. Let t → +∞.
+If the limit is a number, the integral **converges** and the area is finite. If not, it diverges.
+@imp | \int{1}{+∞} \fr{1}{x^{2}} dx = 1. For \fr{1}{x} the area from 1 to +∞ is infinite.
+~ Based on an EB sample paper, question B3 (7)
+The concentration of a drug is g(t) = te^{−0.5t}, t in hours. Find the exact area under the curve from t = 0 to t = 4.
+1. u = t, u′ = 1. v′ = e^{−0.5t}, v = −2e^{−0.5t}.
+2. \int te^{−0.5t} dt = −2te^{−0.5t} + \int 2e^{−0.5t} dt = −2te^{−0.5t} − 4e^{−0.5t}.
+3. t = 4: −8e^{−2} − 4e^{−2} = −12e^{−2}. t = 0: −4.
+4. The area is **4 − 12e^{−2}** ≈ 2.38.
 
 ## geo
-geo1 | Vectors | 0,1,2,26 | - | A vector is a set of walking instructions: \cv{3}{1}{2} means 3 along, 1 across, 2 up. A point is a place. A vector is a move. // To get from A to B, take **end minus start**: \bv{AB} = B − A. From A(1, 2, 0) to B(4, 3, 2) the move is \cv{3}{1}{2}. // Its length is Pythagoras in 3D: \sq{3^{2} + 1^{2} + 2^{2}} = \sq{14}.
-geo2 | The dot product | 3,4,5 | dot | Multiply matching components and add. The answer is a **number**, and it says how far two vectors point the same way. // \cv{1}{2}{3} · \cv{4}{0}{−1} = 4 + 0 − 3 = 1. // If the answer is 0, the vectors are at right angles. That is the fastest test for perpendicular. // Divide the dot product by the two lengths and you have cos θ, so you can find any angle.
-geo3 | The cross product and area | 6,7,10 | cross,tri | The cross product takes two vectors and gives a new **vector** at right angles to both, like a nail through a sheet of paper. // Each component ignores its own row. For the top one, cover the top row and work out "down minus up": a_{2}b_{3} − a_{3}b_{2}. // Its length is the area of the parallelogram the two vectors make. Half of that is the triangle. // Check it: the dot product of your answer with each starting vector must be 0.
-geo4 | Volumes | 8,9 | tetra | Take the cross product of two edges, then the dot product with the third edge. This triple product gives the volume of the slanted box (parallelepiped) the edges make. // A tetrahedron is exactly **one sixth** of that box. // If the volume is 0, the box is flat: the points all lie in one plane. That is how you prove points are coplanar.
-geo5 | Lines in space | 11,12,14 | - | To describe a line you need a place to start and a direction to walk in: \bv{r} = \bv{a} + λ\bv{d}. Each value of λ gives one point. λ = 0 is the start, λ = 2 is two steps along. // In \cv{x}{y}{z} = \cv{1}{0}{2} + λ\cv{3}{1}{−1}, a general point is (1 + 3λ, λ, 2 − λ). You will use that point all the time. // The angle between two lines is the angle between their directions.
-geo6 | Two lines, and distances | 13,27,15,16 | - | On paper two lines either cross or are parallel. In space there is a third case. They can miss each other, like two aeroplanes at different heights: these are **skew** lines. // First compare the directions. If one is a multiple of the other, the lines are parallel. // If not, set the two general points equal and solve two of the equations for λ and μ. Then test the third. If it works they meet, and if it fails they are skew.
-geo7 | Planes | 17,18,19 | plane3 | A plane is a flat sheet going on for ever. One vector fixes its tilt: the **normal**, the nail sticking straight out of it. // In 2x − y + 2z = 5 the normal is right there in the numbers: \cv{2}{−1}{2}. // To get a plane through three points, make two vectors in it, then cross them to get the normal. Put in one of the points to find the last number.
-geo8 | Lines meeting planes | 20,21,22 | lineplane | To find where a line hits a plane, put the line's general point into the plane's equation. You get one equation in λ. Solve it, then put λ back into the line. // Compare the direction with the normal to see how they lie. If \bv{d} · \bv{n} = 0, the line runs **along** the plane, not through it. If \bv{d} is a multiple of \bv{n}, the line goes straight through at a right angle.
-geo9 | Angles and distances with planes | 23,24,25 | - | Two planes meet at the same angle as their nails do, so use the normals with cos. // For a line and a plane, the dot product gives the angle with the **nail**, not with the sheet. The two add up to 90°, and that is why the formula has sin. // The distance from a point to a plane: put the point into the plane's equation, take the size, and divide by the length of the normal.
+geo1 | Vectors | 0,1,2,10,26 | -
+> Points and vectors
+A **point** has a position: A(1, 2, 0). A **vector** describes a displacement: its length and its direction, but no fixed position.
+The vector from A to B is B minus A:
+= \bv{AB} = \cv{x_{B} − x_{A}}{y_{B} − y_{A}}{z_{B} − z_{A}}
+@vec | \bv{AB} goes from A to B. \bv{BA} has the same length and the opposite direction.
+> Length and midpoint
+= |\cv{a}{b}{c}| = \sq{a^{2} + b^{2} + c^{2}}
+The distance from A to B is the length of \bv{AB}. The midpoint of [AB] is the average of the coordinates.
+> Parallel vectors
+Two vectors are parallel if one is a multiple of the other: \bv{u} = k\bv{v}.
+Three points A, B, C are **collinear** (on one line) if \bv{AB} = k\bv{AC}. The two vectors share the point A.
+In questions with **i**, **j**, **k**: 3**i** − **j** + 2**k** is the column \cv{3}{−1}{2}.
+~ Method of the pre-Bac revision pack, vectors
+A(−2, 1, 4) and B(4, −1, 1). Find \bv{AB} and its length.
+1. \bv{AB} = \cv{4 − (−2)}{−1 − 1}{1 − 4} = **\cv{6}{−2}{−3}**.
+2. |\bv{AB}| = \sq{36 + 4 + 9} = \sq{49} = **7**.
+
+geo2 | The dot product | 3,4,5 | dot
+> How to calculate it
+Multiply the matching components and add. The result is a **number**.
+= \cv{a_{1}}{a_{2}}{a_{3}} · \cv{b_{1}}{b_{2}}{b_{3}} = a_{1}b_{1} + a_{2}b_{2} + a_{3}b_{3}
+> What it tells you
+= \bv{u} · \bv{v} = |\bv{u}||\bv{v}| cos θ
+θ is the angle between the vectors when they start at the same point.
+@dot | The sign of the dot product tells you the type of angle.
+**\bv{u} · \bv{v} = 0 means that the vectors are perpendicular.** This is the test you will use most.
+> The angle
+= cos θ = \fr{\bv{u} · \bv{v}}{|\bv{u}||\bv{v}|}
+For the angle at A in triangle ABC, use \bv{AB} and \bv{AC}. Both must start at A.
+~ Based on Pre-Bac January 2022, question B2 (f)
+A(1, 0, 0), B(1, 4, 0) and T(3, 2, 4). Find the angle ∠BAT to 1 decimal place.
+1. Both vectors start at A: \bv{AB} = \cv{0}{4}{0} and \bv{AT} = \cv{2}{2}{4}.
+2. \bv{AB} · \bv{AT} = 0 + 8 + 0 = 8.
+3. |\bv{AB}| = 4 and |\bv{AT}| = \sq{4 + 4 + 16} = \sq{24}.
+4. cos θ = \fr{8}{4\sq{24}} ≈ 0.408, so **θ ≈ 65.9°**.
+
+geo3 | The cross product and area | 6,7 | cross,tri
+> What it is
+\bv{u} × \bv{v} is a **vector** that is perpendicular to both \bv{u} and \bv{v}.
+@cross | The length of \bv{u} × \bv{v} is the area of the parallelogram with sides \bv{u} and \bv{v}.
+> How to calculate it
+= \cv{a_{1}}{a_{2}}{a_{3}} × \cv{b_{1}}{b_{2}}{b_{3}} = \cv{a_{2}b_{3} − a_{3}b_{2}}{a_{3}b_{1} − a_{1}b_{3}}{a_{1}b_{2} − a_{2}b_{1}}
+1. First component: use rows 2 and 3.
+2. Second component: use rows 3 and 1, in this order.
+3. Third component: use rows 1 and 2.
+Check: the dot product of your answer with \bv{u} and with \bv{v} must be 0.
+> Areas
+- Parallelogram: |\bv{u} × \bv{v}|
+- Triangle ABC: \fr{1}{2}|\bv{AB} × \bv{AC}|
+If \bv{u} × \bv{v} = \bv{0}, the vectors are parallel.
+~ Based on Pre-Bac 2020, question B2 (f)
+Find a vector perpendicular to both \cv{1}{2}{0} and \cv{3}{1}{−1}.
+1. Row 1: 2 × (−1) − 0 × 1 = −2.
+2. Row 2: 0 × 3 − 1 × (−1) = 1.
+3. Row 3: 1 × 1 − 2 × 3 = −5.
+4. **\cv{−2}{1}{−5}**. Check: −2 + 2 + 0 = 0 and −6 + 1 + 5 = 0.
+
+geo4 | Volumes | 8,9 | tetra
+> The triple product
+\bv{a} · (\bv{b} × \bv{c}) is a number. Calculate the cross product first, then the dot product.
+@box | The three vectors start at the same corner. They form a parallelepiped (grey) and a tetrahedron (coloured).
+= parallelepiped: V = |\bv{a} · (\bv{b} × \bv{c})|
+= tetrahedron: V = \fr{1}{6}|\bv{a} · (\bv{b} × \bv{c})|
+> Points in one plane
+If the triple product is 0, the volume is 0. Then the three vectors lie in one plane.
+So A, B, C, D are **coplanar** if \bv{AB} · (\bv{AC} × \bv{AD}) = 0.
+~ Based on an EB sample paper, question A2
+\bv{a} = \cv{1}{2}{1}, \bv{b} = \cv{n}{1}{−1}, \bv{c} = \cv{1}{2}{3}. Find the volume of the parallelepiped in terms of n.
+1. \bv{b} × \bv{c} = \cv{1 × 3 − (−1) × 2}{−1 × 1 − n × 3}{n × 2 − 1 × 1} = \cv{5}{−1 − 3n}{2n − 1}.
+2. \bv{a} · (\bv{b} × \bv{c}) = 5 + 2(−1 − 3n) + (2n − 1) = 2 − 4n.
+3. **V = |2 − 4n|**. The vectors are coplanar when n = \fr{1}{2}.
+
+geo5 | Lines in space | 11,12,14 | -
+> The vector equation
+A line is fixed by one point A on it and a **direction vector** \bv{d}:
+= \bv{r} = \bv{a} + λ\bv{d}
+Each number λ gives one point of the line.
+@line3 | λ = 0 gives A. λ = 2 gives A + 2\bv{d}.
+For the line through A and B, use \bv{d} = \bv{AB}.
+> Parametric and Cartesian form
+\cv{x}{y}{z} = \cv{1}{0}{2} + λ\cv{3}{1}{−1} can be written in two other ways:
+- Parametric: x = 1 + 3λ, y = λ, z = 2 − λ.
+- Cartesian: \fr{x − 1}{3} = \fr{y}{1} = \fr{z − 2}{−1}. Each fraction is equal to λ.
+To test whether a point lies on the line, find λ from one coordinate and check that the same λ fits the other two.
+> The angle between two lines
+Use only the direction vectors. The modulus gives the acute angle:
+= cos θ = \fr{|\bv{d_{1}} · \bv{d_{2}}|}{|\bv{d_{1}}||\bv{d_{2}}|}
+~ Based on Pre-Bac January 2022, question B2 (a)
+A(3, 1, 0) and T(2, 3, 5). Find a vector equation of the line AT. Is P(1, 5, 10) on it?
+1. Direction: \bv{AT} = \cv{−1}{2}{5}.
+2. **\bv{r} = \cv{3}{1}{0} + λ\cv{−1}{2}{5}**.
+3. For P: 3 − λ = 1 gives λ = 2.
+4. Check: 1 + 2 × 2 = 5 and 5 × 2 = 10. Both fit, so **P is on the line**.
+
+geo6 | Two lines, and distances | 13,27,15,16 | -
+> Three positions
+@skew | Two different lines in space are parallel, meet at one point, or are skew.
+**Skew** means: not parallel, and no common point. This is possible only in space, not in a plane.
+> Which one is it?
+1. Compare the directions. If one is a multiple of the other, the lines are parallel. If they also share a point, they are the same line.
+2. If not, write a general point of each line. Use different letters, λ and μ.
+3. Set the coordinates equal. Solve two of the three equations for λ and μ.
+4. Test them in the third equation. It fits: the lines meet. It does not fit: they are skew.
+> Distances
+@foot | The shortest distance from P to a line is perpendicular to the line.
+- Point P to the line through A with direction \bv{d}: \fr{|\bv{AP} × \bv{d}|}{|\bv{d}|}
+- Two skew lines: \fr{|\bv{A_{1}A_{2}} · \bv{n}|}{|\bv{n}|} with \bv{n} = \bv{d_{1}} × \bv{d_{2}}
+~ Based on Pre-Bac 2020, question B2
+L_{1}: \cv{1}{2}{0} + λ\cv{1}{1}{2} and L_{2}: \cv{4}{1}{3} + μ\cv{−1}{2}{1}. Do they meet?
+1. \cv{1}{1}{2} is not a multiple of \cv{−1}{2}{1}, so they are not parallel.
+2. x: 1 + λ = 4 − μ. y: 2 + λ = 1 + 2μ. Subtract: 1 = −3 + 3μ, so μ = \fr{4}{3} and λ = \fr{5}{3}.
+3. z: 2λ = \fr{10}{3}, but 3 + μ = \fr{13}{3}. They are not equal.
+4. Not parallel and no common point: **the lines are skew**.
+
+geo7 | Planes | 17,18,19 | plane3
+> The normal vector
+A **normal** \bv{n} of a plane is a vector perpendicular to the plane.
+@plane | \bv{n} is perpendicular to every direction in the plane.
+The plane with normal \cv{a}{b}{c} has the equation
+= ax + by + cz = d
+You can read the normal from the equation: 2x − y + 2z = 5 has the normal \cv{2}{−1}{2}.
+> Finding the equation
+1. Find two vectors in the plane. For three points use \bv{AB} and \bv{AC}. For \bv{r} = \bv{a} + λ\bv{u} + μ\bv{v} use \bv{u} and \bv{v}.
+2. Their cross product is a normal. You may divide it by a common factor.
+3. Substitute one point of the plane to find d.
+A point lies in the plane if its coordinates fit the equation.
+~ Based on Pre-Bac January 2022, question B2 (b)
+A(1, 0, 0), D(3, 0, 0) and T(2, 2, 6). Find a Cartesian equation of the plane ADT.
+1. \bv{AD} = \cv{2}{0}{0} and \bv{AT} = \cv{1}{2}{6}.
+2. \bv{AD} × \bv{AT} = \cv{0 × 6 − 0 × 2}{0 × 1 − 2 × 6}{2 × 2 − 0 × 1} = \cv{0}{−12}{4}. Divide by 4: \bv{n} = \cv{0}{−3}{1}.
+3. The equation is −3y + z = d. With A: d = 0.
+4. **−3y + z = 0**. Check with T: −6 + 6 = 0.
+
+geo8 | Lines and planes | 20,21,22 | lineplane
+> Compare the direction with the normal
+- \bv{d} · \bv{n} = 0: the line is **parallel** to the plane. If one point of the line fits the plane equation, the line lies in the plane.
+- \bv{d} = k\bv{n}: the line is **perpendicular** to the plane.
+- \bv{d} · \bv{n} ≠ 0: the line meets the plane at exactly one point.
+@lp | If \bv{d} · \bv{n} ≠ 0, there is one point of intersection.
+> The point of intersection
+1. Write a general point of the line with λ.
+2. Substitute it into the equation of the plane.
+3. Solve for λ.
+4. Put λ back into the line. The answer is a point.
+~ Based on a pre-Bac practice paper, question B2 (b)
+The line \cv{x}{y}{z} = \cv{2}{1}{1} + λ\cv{p}{1}{3} and the plane 2x + 4y − 3z = 1 are parallel. Find p.
+1. The normal is \cv{2}{4}{−3} and the direction is \cv{p}{1}{3}.
+2. Parallel means \bv{d} · \bv{n} = 0: 2p + 4 − 9 = 0.
+3. **p = \fr{5}{2}**.
+4. The point (2, 1, 1) gives 4 + 4 − 3 = 5 ≠ 1, so the line does not lie in the plane.
+
+geo9 | Angles and distances with planes | 23,24,25 | -
+> Two planes
+The angle between two planes equals the angle between their normals:
+= cos θ = \fr{|\bv{n_{1}} · \bv{n_{2}}|}{|\bv{n_{1}}||\bv{n_{2}}|}
+\bv{n_{1}} · \bv{n_{2}} = 0 means perpendicular planes. Multiples mean parallel planes.
+> A line and a plane
+@lpang | The dot product with \bv{n} gives the angle 90° − θ. So the formula for θ has sin.
+= sin θ = \fr{|\bv{d} · \bv{n}|}{|\bv{d}||\bv{n}|}
+> A point and a plane
+The distance from (x_{0}, y_{0}, z_{0}) to ax + by + cz = d is
+= \fr{|ax_{0} + by_{0} + cz_{0} − d|}{\sq{a^{2} + b^{2} + c^{2}}}
+Substitute the point, take the absolute value, and divide by the length of the normal.
+~ Based on Pre-Bac January 2022, question A7
+The distance from A(1, 0, 2) to the plane 2x + ky + z = 1 is 1, with k > 0. Find k.
+1. Substitute A: |2 + 0 + 2 − 1| = 3.
+2. Divide by the length of the normal: \fr{3}{\sq{4 + k^{2} + 1}} = 1.
+3. \sq{5 + k^{2}} = 3, so k^{2} = 4.
+4. k > 0, so **k = 2**.
+
+geo10 | Moving points, circles and spheres | 28,29 | -
+> Position at time t
+A point that starts at A and moves with constant velocity \bv{v} has the position
+= \bv{r} = \bv{a} + t\bv{v}
+t is the time. The **speed** is the length |\bv{v}|.
+Two moving points meet only if they are at the same place at the **same** time t.
+> Circles and spheres
+All the points at distance r from a centre:
+= circle: (x − a)^{2} + (y − b)^{2} = r^{2}
+= sphere: (x − a)^{2} + (y − b)^{2} + (z − c)^{2} = r^{2}
+@circ | (x − 2)^{2} + (y − 1)^{2} = 9 has centre (2, 1) and radius 3.
+~ Based on an EB sample paper, question B1 (moving toy)
+A drone is at \cv{x}{y}{z} = \cv{2}{0}{1} + t\cv{3}{6}{2}, in metres, t in seconds. Find its speed, and when it is 15 m high.
+1. Speed: \sq{9 + 36 + 4} = \sq{49} = **7 m/s**.
+2. The height is z = 1 + 2t.
+3. 1 + 2t = 15 gives **t = 7 seconds**.
 
 ## seq
-seq1 | Arithmetic sequences | 0,7,9,18 | ap2 | 3, 7, 11, 15, … is a staircase: you **add the same number** each time. That number is the common difference d, here 4. // To reach the 10th term from the 1st you climb 9 steps, not 10. So u_{10} = 3 + 9 × 4 = 39. That is where n − 1 comes from. // Given two terms, count the steps between them. If u_{3} = 11 and u_{8} = 31, five steps cover 20, so d = 4.
-seq2 | Adding up a staircase | 1,5 | apsum | To add 1 + 2 + … + 100, pair the first with the last: 1 + 100, 2 + 99, 3 + 98. Every pair makes 101, and there are 50 pairs, so the sum is 5050. // That works for every arithmetic sequence: the sum is **the number of terms × the average of the first and the last**.
-seq3 | Geometric sequences | 2,8,10,16 | - | 3, 6, 12, 24, … **multiplies by the same number** each time. That number is the ratio r, here 2. To find it, divide a term by the one before. // Percentages are geometric sequences. "Grows 5% a year" means × 1.05. "Falls 12% a year" means × 0.88. // To **prove** a sequence is geometric, three terms are not enough. Work with letters: show that v_{n+1} = (a constant) × v_{n}.
-seq4 | Geometric sums, up to infinity | 3,4,6,17,19 | sinf | Eat half a pizza, then half of what is left, and so on. You eat for ever, but never more than one pizza. When the terms shrink (|r| < 1), an endless sum can have a **finite total**. // The total is \fr{first term}{1 − r}. For \fr{1}{2} + \fr{1}{4} + \fr{1}{8} + … it is \fr{\fr{1}{2}}{1 − \fr{1}{2}} = 1. // Write "|r| < 1" before you use the formula. If the ratio is 1 or more, there is no total.
-seq5 | The exam favourite: v_{n} = u_{n} − ℓ | 11,12,13 | arigeo | u_{n+1} = \fr{1}{2}u_{n} + 4 is neither arithmetic nor geometric. But it has a **resting point**: a value that stays where it is. Solve ℓ = \fr{1}{2}ℓ + 4 to get ℓ = 8. // Now measure the distance from the resting point: v_{n} = u_{n} − 8. That distance halves each time, so v_{n} is geometric. // Find v_{n}, then add 8 back to get u_{n}.
-seq6 | Going up, and "from which n?" | 15,14 | - | To show that a sequence goes up, look at the change u_{n+1} − u_{n}. If it is positive for every n, the sequence is increasing. // "From which term is it below 0.01?" is an inequality with n in the power. Take ln, divide, and remember to **flip the sign** when you divide by ln r, which is negative for 0 < r < 1. Then round n up.
+seq1 | Arithmetic sequences | 0,7,9,18 | ap2
+> What it is
+A **sequence** is a list of numbers in order: u_{1}, u_{2}, u_{3}, … The index n gives the position of the term.
+In an **arithmetic** sequence you add the same number d each time. d is the **common difference**:
+= u_{n+1} − u_{n} = d
+@ap | 3, 7, 11, 15, 19: d = 4. The points lie on a straight line.
+> The n-th term
+From the 1st term to the n-th term you add d exactly n − 1 times:
+= u_{n} = u_{1} + (n − 1)d
+Example: u_{10} = 3 + 9 × 4 = 39. If the first term is called u_{0}, then u_{n} = u_{0} + nd.
+> Two terms are given
+1. Count the differences between them. From u_{3} to u_{8} there are 5.
+2. Divide the total change by this number to find d.
+3. Go back to u_{1}.
+If a, b, c are consecutive terms, then 2b = a + c.
+~ Method of the pre-Bac revision pack, arithmetic sequences
+An arithmetic sequence has u_{3} = 14 and u_{9} = 50. Is 128 a term of the sequence?
+1. From u_{3} to u_{9} there are 6 differences: 6d = 36, so d = 6.
+2. u_{1} = 14 − 2 × 6 = 2, so u_{n} = 2 + 6(n − 1) = 6n − 4.
+3. 6n − 4 = 128 gives n = 22.
+4. 22 is a positive whole number, so **128 is the 22nd term**.
+
+seq2 | Arithmetic series | 1,5 | apsum
+> The sum
+A **series** is the sum of the terms of a sequence. S_{n} is the sum of the first n terms.
+= S_{n} = \fr{n}{2}(u_{1} + u_{n})
+= S_{n} = \fr{n}{2}(2u_{1} + (n − 1)d)
+Use the first formula if you know the last term, and the second if you know d.
+> Why it works
+In 1 + 2 + … + 100, add the first and the last term: 1 + 100 = 101. Also 2 + 99 = 101 and 3 + 98 = 101. There are 50 pairs, so the sum is 50 × 101 = 5050.
+> The Σ notation
+Σ means "sum". Under it is the first value of k, and above it the last value.
+Σ_{k=1}^{4} (2k + 1) = 3 + 5 + 7 + 9 = 24
+You can get a term back from the sums: u_{n} = S_{n} − S_{n−1}.
+~ Based on an EB sample paper, question B2 (1)
+A fine is €60 on day 1 and rises by €15 each day. Find the total for 30 days.
+1. The fines are arithmetic: u_{1} = 60, d = 15.
+2. S_{30} = \fr{30}{2}(2 × 60 + 29 × 15).
+3. = 15 × (120 + 435) = 15 × 555.
+4. **The total is €8325**.
+
+seq3 | Geometric sequences | 2,8,10,16 | -
+> What it is
+In a **geometric** sequence you multiply by the same number r each time. r is the **common ratio**:
+= \fr{u_{n+1}}{u_{n}} = r
+@gp | 3, 6, 12, 24, 48: r = 2. The points lie on an exponential curve.
+> The n-th term
+From the 1st to the n-th term you multiply by r exactly n − 1 times:
+= u_{n} = u_{1}r^{n − 1}
+If the first term is called u_{0}, then u_{n} = u_{0}r^{n}.
+If a, b, c are consecutive terms, then b^{2} = ac.
+> Percentages
+- Increase of p%: r = 1 + \fr{p}{100}. For 5%, r = 1.05.
+- Decrease of p%: r = 1 − \fr{p}{100}. For 12%, r = 0.88.
+- Interest i per year, added k times a year: divide i by k, and use k periods per year.
+> Proving that a sequence is geometric
+Three terms are not a proof. Show for **every n** that v_{n+1} = (a constant) × v_{n}.
+~ Based on Pre-Bac January 2022, question A4
+3, k and k^{2} − 18 are consecutive terms of a geometric sequence. Find k.
+1. The ratio is constant: \fr{k}{3} = \fr{k^{2} − 18}{k}.
+2. Multiply: k^{2} = 3(k^{2} − 18), so 2k^{2} = 54 and k^{2} = 27.
+3. **k = 3√3 or k = −3√3**.
+4. Check: the terms are 3, ±3√3, 9, with ratio ±√3. Both are possible.
+
+seq4 | Geometric series | 3,4,6,17,19 | sinf
+> The sum of n terms
+= S_{n} = \fr{u_{1}(1 − r^{n})}{1 − r}, for r ≠ 1
+> The sum of infinitely many terms
+If |r| < 1, then r^{n} → 0 as n → +∞. So S_{n} tends to a number, the **sum to infinity**:
+= S_{∞} = \fr{u_{1}}{1 − r}, only if |r| < 1
+@sums | \fr{1}{2} + \fr{1}{4} + \fr{1}{8} + … Each term is half of the previous one. The sums get as close to 1 as you want, but never pass it.
+If |r| ≥ 1, there is no sum to infinity. Always write "|r| < 1" before you use the formula.
+> The ratio contains a letter
+1. Find r by dividing a term by the one before it.
+2. Write S_{∞} = \fr{u_{1}}{1 − r} and set it equal to the given value.
+3. Solve, and check that |r| < 1.
+~ Based on a pre-Bac practice paper, question Q4
+Find b if 1 + 3b + 9b^{2} + 27b^{3} + … = \fr{4}{7}.
+1. The ratio is r = 3b and u_{1} = 1.
+2. S_{∞} = \fr{1}{1 − 3b} = \fr{4}{7}, so 7 = 4 − 12b.
+3. b = −\fr{1}{4}.
+4. Check: r = −\fr{3}{4}, and |r| < 1. So **b = −\fr{1}{4}**.
+
+seq5 | The Bac question with v_{n} = u_{n} − ℓ | 11,12,13 | arigeo
+> The type of sequence
+u_{n+1} = au_{n} + b is not arithmetic and not geometric (if a ≠ 1 and b ≠ 0). But if you subtract the right number ℓ from every term, you get a geometric sequence.
+> Finding ℓ
+ℓ is the value that does not change: if u_{n} = ℓ, then u_{n+1} = ℓ too.
+= ℓ = aℓ + b
+Example: u_{n+1} = \fr{1}{2}u_{n} + 4 gives ℓ = \fr{1}{2}ℓ + 4, so ℓ = 8.
+@rest | u_{0} = 2. The difference u_{n} − 8 is −6, −3, −1.5, … It is halved each time.
+> The proof, step by step
+Let v_{n} = u_{n} − ℓ.
+1. Write v_{n+1} = u_{n+1} − ℓ.
+2. Replace u_{n+1} by au_{n} + b.
+3. Take a out as a factor: you get a(u_{n} − ℓ) = av_{n}.
+4. Conclude: v_{n+1} = av_{n} for every n, so (v_{n}) is geometric with ratio a.
+Then u_{n} = v_{n} + ℓ. If |a| < 1, v_{n} → 0 and u_{n} → ℓ.
+~ Based on a pre-Bac practice paper, question B4
+u_{1} = 3 and u_{n+1} = \fr{3}{4}u_{n} + 5. Let v_{n} = u_{n} − 20. Prove that (v_{n}) is geometric and find u_{n}.
+1. v_{n+1} = u_{n+1} − 20 = \fr{3}{4}u_{n} + 5 − 20 = \fr{3}{4}u_{n} − 15.
+2. Factorise: \fr{3}{4}(u_{n} − 20) = \fr{3}{4}v_{n}. So (v_{n}) is geometric with ratio \fr{3}{4}.
+3. v_{1} = 3 − 20 = −17, so v_{n} = −17(\fr{3}{4})^{n − 1}.
+4. **u_{n} = 20 − 17(\fr{3}{4})^{n − 1}**, and u_{n} → 20.
+
+seq6 | Increasing sequences, and "from which n?" | 15,14 | -
+> Increasing or decreasing
+Calculate the difference of two consecutive terms, with letters:
+- u_{n+1} − u_{n} > 0 for every n: the sequence is **increasing**.
+- u_{n+1} − u_{n} < 0 for every n: it is **decreasing**.
+> What happens to r^{n}
+- |r| < 1: r^{n} → 0.
+- r > 1: r^{n} → +∞.
+- r ≤ −1: no limit, because the sign changes at every term.
+> From which n?
+1. Write the inequality, for example 5 × 0.7^{n} < 0.01.
+2. Isolate the power: 0.7^{n} < 0.002.
+3. Take ln: n ln 0.7 < ln 0.002.
+4. ln 0.7 < 0, so the sign reverses: n > \fr{ln 0.002}{ln 0.7} ≈ 17.4.
+5. Round **up**: n = 18.
+~ Based on Pre-Bac 2020, question B5 (c)
+u_{n} = 9 − 5 × 0.6^{n}. From which n is u_{n} > 8.99?
+1. 5 × 0.6^{n} < 0.01, so 0.6^{n} < 0.002.
+2. n ln 0.6 < ln 0.002. ln 0.6 is negative, so n > \fr{ln 0.002}{ln 0.6} ≈ 12.2.
+3. **From n = 13**.
 
 ## cp
-cp1 | Events and complements | 5,6,11 | - | P(A) is a number from 0 to 1. A′ means "not A", and P(A′) = 1 − P(A). // A ∩ B means both happen. A ∪ B means at least one happens. If you add P(A) and P(B), the overlap is counted twice, so **take it off once**. // "At least one" is usually hard to count directly. Work out "none" and subtract it from 1.
-cp2 | Given that | 0,1,7,9 | - | "Given that B happened" means **shrink your world** to only the cases where B is true. Then ask how many of those are also A. // In a class of 30, 12 play football, and 3 of those 12 also play tennis. Given that a student plays football, P(tennis) = \fr{3}{12}. You divide by 12, not by 30. // So the "given" event always goes underneath.
-cp3 | Tree diagrams | 8,10 | norepl | A tree is a set of roads that split. **Multiply along** a road, then **add** the roads that end where you want. The branches leaving one point add up to 1. // Take two balls from 5 red and 3 blue without putting the first one back. The second set of branches changes: after a red, only 4 red are left out of 7. So P(both red) = \fr{5}{8} × \fr{4}{7}.
-cp4 | Independent or exclusive? | 2,12 | - | **Independent** means one event tells you nothing about the other. A coin does not remember its last toss. The test is P(A ∩ B) = P(A) × P(B). Work out both sides and compare. // **Mutually exclusive** means they can't both happen, so P(A ∩ B) = 0. // They sound alike but are very different. If two events exclude each other, knowing one tells you a lot about the other: it did not happen.
-cp5 | Total probability and Bayes | 3,4,13 | bayes | 5% of bikes have worn brakes. An alarm goes off for 90% of the worn ones, but also for 10% of the good ones. It rings. How likely is it that the brakes are worn? // Picture 200 bikes. 10 are worn, and the alarm rings for 9 of them. 190 are good, and it rings for 19 of them. So it rings 28 times and only 9 are worn: \fr{9}{28}. // That is Bayes: **the road you want, over all the roads that end in "it rings"**. Adding up the roads underneath is the law of total probability.
+cp1 | Events and complements | 5,6,11 | -
+> The notation
+P(A) is a number from 0 (impossible) to 1 (certain).
+- **A′**: A does not happen. P(A′) = 1 − P(A).
+- **A ∩ B**: A and B both happen.
+- **A ∪ B**: at least one of them happens.
+@venn | The four regions add up to 1. A ∪ B is everything inside the circles.
+> The addition rule
+P(A) + P(B) counts the region "both" twice, so subtract it once:
+= P(A ∪ B) = P(A) + P(B) − P(A ∩ B)
+To fill in a Venn diagram, start with the region "both". Then subtract to find "only A" and "only B".
+> At least one
+Calculate the probability of "none" and subtract it from 1:
+= P(at least one) = 1 − P(none)
+~ Based on the Bac-style probability sheet
+In a class of 25 students, 14 study Spanish, 9 study Latin and 6 study neither. Find the probability that a student studies both.
+1. At least one language: 25 − 6 = 19 students.
+2. 14 + 9 − both = 19, so both = 4.
+3. **P(both) = \fr{4}{25}**.
+
+cp2 | Conditional probability | 0,1,7,9 | -
+> What P(A|B) means
+P(A|B) is the probability of A **if you know that B has happened**. Only the outcomes in B are still possible, so you divide by P(B):
+= P(A|B) = \fr{P(A ∩ B)}{P(B)}
+@given | 12 students play football and 3 of them also play tennis. P(tennis | football) = \fr{3}{12}.
+> Which event goes in the denominator
+The event after "given that", "if" or "of those who" is the known event. It goes in the denominator.
+In a table, divide by the total of that row or column, not by the grand total.
+> The multiplication rule
+Multiply the formula by P(B):
+= P(A ∩ B) = P(B) × P(A|B)
+P(A|B) and P(B|A) are usually different, because the denominators are different.
+~ Based on a pre-Bac practice paper, question B3
+40% of people saw an advert. 10% of all people saw it and bought the product. Find the probability that a person who saw the advert bought the product.
+1. Name the events: S = saw the advert, B = bought the product.
+2. P(S) = 0.4 and P(S ∩ B) = 0.1.
+3. S is the known event: P(B|S) = \fr{0.1}{0.4} = **0.25**.
+
+cp3 | Tree diagrams | 8,10 | norepl
+> How to draw one
+Each stage of the experiment is one set of branches. The branches of the second stage show **conditional** probabilities: they depend on the first stage.
+The branches that start at one point add up to 1.
+@tree | 5 red and 3 blue balls, two taken without replacement.
+> How to use it
+1. **Multiply** along a path to find the probability of that path.
+2. **Add** the paths that belong to your event.
+Example: P(same colour) = \fr{20}{56} + \fr{6}{56} = \fr{26}{56} = \fr{13}{28}.
+> With or without replacement
+- With replacement: the second probabilities are the same as the first.
+- Without replacement: after a red ball, 4 red remain out of 7. The numerator and the denominator can change.
+~ Based on the Bac-style probability sheet
+A bag has 6 green and 4 white balls. Two are taken without replacement. Find P(at least one white).
+1. The opposite event is "both green".
+2. P(both green) = \fr{6}{10} × \fr{5}{9} = \fr{1}{3}.
+3. P(at least one white) = 1 − \fr{1}{3} = **\fr{2}{3}**.
+
+cp4 | Independent or mutually exclusive | 2,12 | -
+> Independent events
+A and B are **independent** if knowing that one has happened does not change the probability of the other: P(A|B) = P(A). The test is
+= P(A ∩ B) = P(A) × P(B)
+1. Calculate P(A) × P(B).
+2. Compare it with P(A ∩ B).
+3. Write a conclusion. If they are not equal, the events are not independent.
+> Mutually exclusive events
+A and B are **mutually exclusive** if they cannot happen together: P(A ∩ B) = 0.
+These are different ideas. If P(A) and P(B) are not 0, mutually exclusive events are never independent: if one happens, the probability of the other becomes 0.
+~ Based on the Bac-style probability sheet
+P(A) = 0.6, P(B) = 0.5 and P(A ∪ B) = 0.8. Are A and B independent?
+1. P(A ∩ B) = 0.6 + 0.5 − 0.8 = 0.3.
+2. P(A) × P(B) = 0.6 × 0.5 = 0.3.
+3. They are equal, so **A and B are independent**.
+
+cp5 | Total probability and Bayes | 3,4,13 | bayes
+> Total probability
+If B can happen in two ways, with A or without A, add the two paths:
+= P(B) = P(A)P(B|A) + P(A′)P(B|A′)
+> Bayes' theorem
+Use it when you know the result of the **second** stage and need the probability of the first stage:
+= P(A|B) = \fr{P(A)P(B|A)}{P(B)}
+1. Draw the tree in the order of time.
+2. Add all the paths that end in the known result. This is the denominator.
+3. The path that also contains A is the numerator.
+> Example
+5% of bikes have worn brakes (W). An alarm rings (R) for 90% of these, and also for 10% of the others.
+@bayes | The first and third paths end in R.
+P(R) = 0.045 + 0.095 = 0.14, so P(W|R) = \fr{0.045}{0.14} ≈ 0.321.
+P(W|R) is much smaller than P(R|W) = 0.9, because only few bikes have worn brakes.
+~ Based on a pre-Bac practice paper, question B3
+30% of customers saw an advert. Of these, 60% bought the product. Of the others, 20% bought it. A customer bought it. Find the probability that they saw the advert.
+1. S = saw the advert, B = bought the product.
+2. P(B) = 0.3 × 0.6 + 0.7 × 0.2 = 0.18 + 0.14 = 0.32.
+3. P(S|B) = \fr{0.18}{0.32} = \fr{9}{16} = **0.5625**.
 
 ## bin
-bin1 | Random variables and E(X) | 4,5,11 | drv | A random variable X is a number decided by chance, such as the score on a die. List its values with their probabilities, and the probabilities must **add up to 1**. // E(X) is the average you expect in the long run: multiply each value by its probability and add. // For a game, let X be what you gain, with the price already taken off. If E(X) = 0, the game is fair.
-bin2 | The binomial model | 0,1,2,10 | binexact | Do the same yes-or-no experiment n times, each time with the same chance p, and count the yeses. That count is binomial: X ~ B(n, p). // For exactly 2 sixes in 3 rolls, one order has probability \fr{1}{6} × \fr{1}{6} × \fr{5}{6}. There are 3 possible orders, so multiply by 3. // The formula says just that: **the number of orders × the probability of one order**.
-bin3 | Mean and spread | 3,13 | binmean | Plant 40 seeds that each sprout with probability 0.9. You expect 40 × 0.9 = 36 to sprout. The mean of a binomial is simply **np**. // The variance is np(1 − p), here 3.6. The standard deviation is its square root, about 1.90. It tells you how far from 36 a normal result falls. // Write the model X ~ B(40, 0.9) first. It is worth a mark.
-bin4 | At least, at most | 6,7,8,12 | - | Your calculator has two commands. binompdf gives **exactly k**. binomcdf gives **at most k**. // Turn every other question into "at most". "At least 3" is everything except 0, 1 and 2, so it is 1 − P(X ≤ 2). // Not sure which number to use? Write out the values you want: 3, 4, 5, … Then see what is left over.
-bin5 | At least one, and how many tries? | 9 | atleast1 | The only way to miss "at least one success" is to fail every time. That has probability (1 − p)^{n}, so P(at least one) = 1 − (1 − p)^{n}. // "How many tries for a 99% chance?" turns this around. Solve (1 − p)^{n} ≤ 0.01 with ln. ln(1 − p) is negative, so **the sign flips**. Round up.
+bin1 | Random variables and E(X) | 4,5,11 | drv
+> A random variable
+A **random variable** X gives a number to each outcome of an experiment, for example the score on a die. Its **distribution** is the list of its values with their probabilities.
+@drv | Each probability is between 0 and 1, and together they add up to 1.
+> The expected value
+E(X) is the average value of X over a very large number of repetitions:
+= E(X) = Σ x × P(X = x)
+For the graph above: 0 × 0.1 + 1 × 0.2 + 2 × 0.4 + 3 × 0.3 = 1.9. E(X) does not have to be a possible value of X.
+> The variance
+The **variance** measures how far the values are from the mean. The standard deviation σ is its square root.
+= Var(X) = E(X^{2}) − (E(X))^{2}
+E(X^{2}) = Σ x^{2} × P(X = x). Square the values, not the probabilities.
+> The cumulative distribution, and games
+F(x) = P(X ≤ x) adds all the probabilities up to x.
+In a game, let X be the gain: what you win **minus the price**. The game is **fair** if E(X) = 0.
+~ Bac Part B style, from the distributions unit
+A game costs €4. You win €10 with probability 0.3, €5 with probability 0.2, and nothing otherwise. Is it fair?
+1. Gains: 10 − 4 = 6, 5 − 4 = 1 and 0 − 4 = −4.
+2. P(gain −4) = 1 − 0.3 − 0.2 = 0.5.
+3. E(X) = 6 × 0.3 + 1 × 0.2 − 4 × 0.5 = 0.
+4. **The game is fair**.
+
+bin2 | The binomial model | 0,1,2,10 | binexact
+> When to use it
+X counts the successes in n trials. X is binomial, X ~ B(n, p), if
+- the number of trials n is fixed,
+- each trial is a success or a failure,
+- the probability p of a success is the same in every trial,
+- the trials are independent.
+In the exam, write these conditions with the words of the question.
+> The formula
+= P(X = k) = \binom{n}{k} p^{k}(1 − p)^{n − k}
+- p^{k}(1 − p)^{n − k} is the probability of k successes and n − k failures in **one** particular order.
+- \binom{n}{k} is the number of possible orders. It is nCr on the calculator.
+Example: 2 sixes in 3 rolls. One order has probability \fr{1}{6} × \fr{1}{6} × \fr{5}{6}, and there are \binom{3}{2} = 3 orders.
+@b10 | B(10, 0.3). The most likely value is 3.
+> A small sample from a large population
+Without replacement, p changes after each draw. If the population is very large, the change is so small that you may still use the binomial model.
+~ Bac Part B style, from the distributions unit
+30% of the students at a large school walk to school. 6 students are chosen at random. Find P(exactly 2 walk).
+1. X = number of students who walk. X ~ B(6, 0.3): 6 independent trials with the same p.
+2. P(X = 2) = \binom{6}{2} × 0.3^{2} × 0.7^{4}.
+3. = 15 × 0.09 × 0.2401 ≈ **0.324**.
+
+bin3 | Mean and standard deviation | 3,13 | binmean
+> The formulas
+For X ~ B(n, p):
+= E(X) = np
+= Var(X) = np(1 − p)
+= σ = \sq{np(1 − p)}
+E(X) is the average number of successes. σ measures how far the values usually are from this average.
+@b40 | B(40, 0.9). The mean is 36 and σ ≈ 1.90. Most values are between 34 and 38.
+> The shape
+- p = 0.5: symmetric.
+- p < 0.5: the longer tail is on the right.
+- p > 0.5: the longer tail is on the left.
+~ Bac Part B style, from the distributions unit
+X ~ B(n, p) has mean 12 and variance 4.8. Find n and p.
+1. np = 12 and np(1 − p) = 4.8.
+2. Divide: 1 − p = \fr{4.8}{12} = 0.4, so p = 0.6.
+3. n = \fr{12}{0.6} = 20. **n = 20 and p = 0.6**.
+
+bin4 | At least, at most | 6,7,8,12 | -
+> The two calculator commands
+- **binompdf(n, p, k)** gives P(X = k).
+- **binomcdf(n, p, k)** gives P(X ≤ k).
+> Write everything with ≤
+- fewer than k: P(X ≤ k − 1)
+- at least k: 1 − P(X ≤ k − 1)
+- more than k: 1 − P(X ≤ k)
+- from a to b: P(X ≤ b) − P(X ≤ a − 1)
+@b10ge | "At least 5" is everything except 0 to 4, so P(X ≥ 5) = 1 − P(X ≤ 4).
+If you are not sure, write the list of values that you want, and the list that you must remove.
+~ Bac Part B style, from the distributions unit
+X ~ B(20, 0.85). Find P(X ≥ 18).
+1. The values wanted are 18, 19 and 20. Remove 0 to 17.
+2. P(X ≥ 18) = 1 − P(X ≤ 17) = 1 − binomcdf(20, 0.85, 17).
+3. ≈ 1 − 0.595 = **0.405**.
+
+bin5 | At least one, and finding n | 9 | atleast1
+> At least one success
+The opposite of "at least one" is "none". None means n failures: (1 − p)^{n}.
+= P(X ≥ 1) = 1 − (1 − p)^{n}
+> Finding n
+"How many trials are needed so that P(at least one) is at least 0.95?"
+1. Write 1 − (1 − p)^{n} ≥ 0.95.
+2. Rearrange: (1 − p)^{n} ≤ 0.05.
+3. Take ln: n ln(1 − p) ≤ ln 0.05.
+4. ln(1 − p) is negative, so the sign reverses: n ≥ \fr{ln 0.05}{ln(1 − p)}.
+5. Round **up**.
+@atl | For p = 0.1, the first n with a probability of at least 0.95 is 29.
+~ Bac Part B style, from the distributions unit
+4% of the lamps from a factory are faulty. How many must be tested so that P(at least one faulty) ≥ 0.5?
+1. 1 − 0.96^{n} ≥ 0.5, so 0.96^{n} ≤ 0.5.
+2. n ln 0.96 ≤ ln 0.5. ln 0.96 is negative, so n ≥ \fr{ln 0.5}{ln 0.96} ≈ 16.98.
+3. **At least 17 lamps**.
 
 ## biv
-biv1 | Scatter diagrams and r | 0,1,2,9,14 | - | Plot pairs of data as dots. If they form a thin sausage sloping up, the two things rise together. // r is a score from −1 to 1 for how close the dots are to a straight line. The **sign** gives the direction and the **size** gives the strength. // A strong r never proves that one thing causes the other. Ice cream sales and sunburn rise together because of the sun.
-biv2 | What r² says | 3,4,5 | r2 | Square r and you get the share of the change in y that x explains. r = 0.9 gives r^{2} = 0.81, so x explains 81% of the variation in y. // Learn the sentence, and use the names from the question. // Going back from r^{2} to r, a square root is always positive, so **you** must add the minus if the dots slope down.
-biv3 | The line of best fit | 6,7,8,12,13 | regmean | The regression line y = ax + b is the best straight line through the dots. Your calculator finds it, and it always goes through the **mean point** (x̄, ȳ). // The gradient a says how much y changes for each extra 1 of x. Say it in the words of the question. // Predictions inside the range of the data are safe. Outside it you are guessing, because the pattern may stop.
-biv4 | Curved data | 10,11 | linmodel | If the dots curve, a straight line is the wrong model. Take ln of y and plot again. If the dots are now straight, the model is exponential. // Your calculator then gives a line for ln y, such as ln y = 0.3x + 1.2. To get back to y, take e of both sides: y = e^{0.3x + 1.2}. // Split the power into two factors: **y = e^{1.2} × e^{0.3x}**, which is about 3.32e^{0.3x}.
+biv1 | Scatter diagrams and r | 0,1,2,9,12,14 | -
+> A scatter diagram
+Each pair of values (x, y) is one point. x is the variable that may explain the other one.
+@scat | Positive: y increases with x. Negative: y decreases when x increases. None: no trend.
+> The correlation coefficient r
+r is a number from −1 to 1. It measures how close the points are to a **straight line**. The calculator gives it.
+- The sign gives the direction.
+- |r| gives the strength: from 0.95 very strong, from 0.87 strong, from 0.7 moderate, from 0.5 weak, below 0.5 very weak.
+> Describing a correlation
+Give four things: **strength, direction, linear or not, outliers**. Use the names of the variables.
+An **outlier** is a point far from the trend. For one variable, a value is an outlier if it is below Q_{1} − 1.5 × IQR or above Q_{3} + 1.5 × IQR, where IQR = Q_{3} − Q_{1}.
+> Correlation is not a cause
+A strong correlation does not prove that x causes y. A third variable may influence both. Example: in towns with more shops there are more accidents, because both numbers depend on the number of people.
+~ Based on an EB sample paper, question B4
+For 12 employees, the correlation between years of experience and salary is r = 0.94. Describe it.
+1. 0.87 ≤ 0.94 < 0.95, so it is strong. r > 0, so it is positive.
+2. **There is a strong, positive, linear correlation between experience and salary.**
+3. In context: employees with more experience generally earn more.
+
+biv2 | The coefficient r² | 3,4,5 | r2
+> What it means
+**r^{2}** is the proportion of the variation in y that can be explained by the variation in x, using the linear model.
+Example: r = 0.9 gives r^{2} = 0.81. So 81% of the variation in y can be explained by the variation in x. The other 19% has other causes.
+> From r^{2} back to r
+r^{2} is never negative, so it does not show the direction:
+= r = \sq{r^{2}} or r = −\sq{r^{2}}
+Take + for a positive correlation and − for a negative one.
+~ Method of the pre-Bac revision pack, correlation
+For the price y of a laptop and its age x, r = −0.88. Find r^{2} and interpret it.
+1. r^{2} = (−0.88)^{2} ≈ 0.774.
+2. **About 77.4% of the variation in price can be explained by the variation in age.**
+3. The other 22.6% is due to other factors, such as the brand.
+
+biv3 | The regression line | 6,7,8,13 | regmean
+> What it is
+The **regression line** y = ax + b is the line for which the sum of the squared vertical distances to the points is as small as possible.
+@reg | The line always passes through the mean point (x̄, ȳ). The red segments are the vertical distances.
+= ȳ = ax̄ + b
+> Interpreting a and b
+- **a**: for each extra 1 unit of x, y changes by about a units.
+- **b**: the predicted value of y when x = 0. It has a meaning only if x = 0 makes sense.
+Use the names and units of the question.
+> Predictions
+Substitute x into the equation.
+- **Interpolation**: x is inside the range of the data. Reliable if the correlation is strong.
+- **Extrapolation**: x is outside the range. Not reliable, because the trend may not continue.
+Use the stored values of a and b, and round only the answer.
+~ Based on an EB sample paper, question B4
+Salary y (€) after x years: y = 1150x + 24 300, from data with 1 ≤ x ≤ 15 and r = 0.94. Interpret 1150, and predict the salary after 8 years.
+1. **For each extra year of experience, the salary rises by about €1150.**
+2. x = 8: y = 1150 × 8 + 24 300 = **€33 500**.
+3. 8 is inside the data and the correlation is strong, so the prediction is reliable.
+
+biv4 | Non-linear data | 10,11 | linmodel
+> When a line does not fit
+If the points follow a curve, compare other models. Choose the one with the largest r^{2} that also fits the situation.
+@curved | An exponential model: y = ae^{bx}.
+> Using ln y
+Taking ln of y = ae^{bx} gives
+= ln y = ln a + bx
+@strait | The same data with ln y. The points now lie on a line, so the exponential model is suitable.
+1. Calculate z = ln y for each point.
+2. Find the regression line z = mx + p.
+3. Go back: y = e^{mx + p} = e^{p} × e^{mx}.
+Example: ln y = 0.3x + 1.2 gives y = e^{1.2}e^{0.3x} ≈ 3.32e^{0.3x}.
+> Percentage growth
+In y = a × b^{x}, y is multiplied by b each time x increases by 1. The growth is (b − 1) × 100%.
+Example: y = 122 × 1.14^{x} grows by 14% per year. For y = ae^{kx}, use b = e^{k}.
+~ Based on the European Bac 2020, question B4
+The output of a solar park is g(x) = 85 × 1.12^{x} MW, x years after 2015. Give the yearly growth, and the first year with more than 300 MW.
+1. b = 1.12, so the output grows by **12% per year**.
+2. 85 × 1.12^{x} > 300, so 1.12^{x} > \fr{300}{85}.
+3. x > \fr{ln(300/85)}{ln 1.12} ≈ 11.13, so x = 12.
+4. 2015 + 12 = **2027**.
 
 ## exam
-exam1 | Write what earns marks | 0,1,2,4,6 | - | The examiner marks what is on the page. A right answer with no method can lose marks, and a wrong answer with a clear method still earns some. // Write the **formula first, then the numbers**. If the arithmetic slips, the method mark is safe. // Part A has no calculator, so keep answers exact. In Part B, write down what you typed. Finish with a sentence that answers the question.
-exam2 | Run the paper | 3,5,7,8 | - | The Pre-Bac has 100 marks: 30 in Part A and 70 in Part B. Every mark counts the same, so an easy mark at the end is worth as much as a hard one at the start. // So don't sink 15 minutes into 2 marks. Leave a gap and move on. // In long questions, later parts often don't need the earlier ones. If a result is given to you, **use it**, even if you could not prove it.
+exam1 | How marks are given | 0,1,2,4,6 | -
+> Write the method
+Marks are given for the method as well as for the answer. A correct answer without a method can lose marks. A wrong answer with a correct method can still earn some.
+1. Write the formula with letters.
+2. Substitute the numbers.
+3. Give the answer.
+4. Finish with a sentence that answers the question, with units.
+> Exact or decimal
+- **Part A**, no calculator: exact answers such as ln 3, \fr{5}{12} or 2\sq{3}.
+- **Part B**, calculator: 3 significant figures, unless the question says something else.
+Round only at the end.
+> Words in the questions
+- **Show that / prove**: the answer is given, and the marks are for the steps. Do not start from the answer.
+- **Hence**: use the previous result.
+- **Justify**: give a reason with a number or a rule.
+- **Interpret**: use the names and units of the question.
+~ Based on Pre-Bac January 2022, question B1 (d)
+You found f′(x) = e^{3 − x}(1 − x). Write a full-mark answer for "Does f have a maximum?"
+1. "e^{3 − x} > 0 for all x, so f′ has the sign of 1 − x." This is the reason.
+2. "f′ > 0 for x < 1 and f′ < 0 for x > 1." This is the sign change.
+3. "f(1) = e^{2}." This is the exact y-coordinate.
+4. "**f has a local maximum at (1, e^{2}).**" This is the conclusion.
+
+exam2 | Working through the paper | 3,5,7,8 | -
+> The paper
+The pre-Bac has 100 marks: **30 in Part A** and **70 in Part B**. Part A has short questions without a calculator. Part B has long questions: B1 (analysis) and B2 (geometry) have 20 marks each.
+> Using your time
+- The marks tell you how long to spend. Give a 2-mark question much less time than a 5-mark one.
+- If you are stuck, leave a space and go to the next question.
+- Later parts of a long question often do not need the earlier ones.
+- If a result is given in part (a), use it in part (b), even if you could not prove it.
+- Keep the last 10 minutes for checking.
+> What to check
+1. Did you answer every part?
+2. Are the solutions in the domain?
+3. Are the signs, units and rounding correct?
+4. Did you give points with both coordinates and asymptotes as equations?
+~ Based on a pre-Bac practice paper, question B4
+(a) Show that v_{n} = u_{n} − 12 is geometric with ratio \fr{2}{3}. (b) Find the limit of u_{n}. You cannot do (a). What do you write for (b)?
+1. The result of (a) is given, so you may use it: the ratio is \fr{2}{3}.
+2. |\fr{2}{3}| < 1, so v_{n} → 0.
+3. u_{n} = v_{n} + 12, so **u_{n} → 12**. This earns all the marks for (b).

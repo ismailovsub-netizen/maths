@@ -1,7 +1,8 @@
-# Exam questions written for this app. None come from school papers or books. checkmaths.py checks every answer.
+# Exam questions written for this app, with the method and level of the paper named after "~". No question is copied from a paper or book. checkmaths.py checks every answer.
 # "Q id | topic | calc or none | title", question lines, then "- step [M1]" lines and "! tip". Ids are saved in progress: never change one.
 
 Q seq-1 | seq | none | Two terms of a sequence
+~ Method of the pre-Bac revision pack, sequences
 In an arithmetic sequence, u_{4} = 17 and u_{11} = 45.
 (a) Find the common difference and the first term. **(3)**
 (b) Find the sum of the first 20 terms. **(2)**
@@ -13,6 +14,7 @@ In an arithmetic sequence, u_{4} = 17 and u_{11} = 45.
 ! Count the steps between the terms, not the terms.
 
 Q seq-2 | seq | none | Three terms in a row
+~ Based on Pre-Bac January 2022, question A4
 x, 6 and x + 9 are consecutive terms of a geometric sequence, and x > 0. Find x and the common ratio. **(5)**
 - The ratio is constant: \fr{6}{x} = \fr{x + 9}{6}. [M1]
 - 36 = x(x + 9), so x^{2} + 9x − 36 = 0. [A1]
@@ -21,7 +23,8 @@ x, 6 and x + 9 are consecutive terms of a geometric sequence, and x > 0. Find x 
 - The terms are 3, 6, 12, so **r = 2**. [A1]
 ! Write down why you reject −12. Then check with the real terms.
 
-Q seq-3 | seq | none | A sequence with a resting point
+Q seq-3 | seq | none | A sequence u_{n+1} = au_{n} + b
+~ Based on a pre-Bac practice paper, question B4
 u_{0} = 3 and u_{n+1} = \fr{2}{3}u_{n} + 4 for every n ≥ 0. Let v_{n} = u_{n} − 12.
 (a) Show that (v_{n}) is geometric and give its ratio. **(3)**
 (b) Find u_{n} in terms of n. **(2)**
@@ -36,6 +39,7 @@ u_{0} = 3 and u_{n+1} = \fr{2}{3}u_{n} + 4 for every n ≥ 0. Let v_{n} = u_{n} 
 ! Factor out \fr{2}{3} from the whole expression: 8 ÷ \fr{2}{3} = 12.
 
 Q seq-4 | seq | calc | Money that grows
+~ Based on an EB sample paper, question B2
 Lena puts €2000 in an account that grows by 3.5% each year.
 (a) How much is in it after 6 years? **(2)**
 (b) After how many full years is there more than €3000 for the first time? **(4)**
@@ -47,7 +51,8 @@ Lena puts €2000 in an account that grows by 3.5% each year.
 - So it takes **12 years**. [A1]
 ! Money is rounded to the cent. A number of full years is rounded up.
 
-Q exp-1 | exp | none | A hidden quadratic
+Q exp-1 | exp | none | A quadratic in eˣ
+~ Based on a pre-Bac practice paper, question A1
 Solve e^{2x} − 6e^{x} + 8 = 0. Give exact answers. **(4)**
 - Let X = e^{x}, with X > 0: X^{2} − 6X + 8 = 0. [M1]
 - (X − 2)(X − 4) = 0, so X = 2 or X = 4. [A1]
@@ -56,6 +61,7 @@ Solve e^{2x} − 6e^{x} + 8 = 0. Give exact answers. **(4)**
 ! ln 4 can also be written 2 ln 2. Both are exact.
 
 Q exp-2 | exp | none | Two logs
+~ Based on an EB sample paper, question A3
 Solve ln(x + 3) + ln(x − 1) = ln 12. **(5)**
 - Domain: x + 3 > 0 and x − 1 > 0, so x > 1. [B1]
 - ln((x + 3)(x − 1)) = ln 12 [M1]
@@ -65,6 +71,7 @@ Solve ln(x + 3) + ln(x − 1) = ln 12. **(5)**
 ! Write the domain first. Then the last mark is easy.
 
 Q exp-3 | exp | calc | Cooling coffee
+~ Method of the pre-Bac revision pack, exponentials
 A cup of coffee cools. Its temperature after t minutes is T = 20 + 65e^{−0.08t}, in °C.
 (a) Find the temperature at the start. **(1)**
 (b) Find the temperature after 10 minutes. **(2)**
@@ -82,6 +89,7 @@ A cup of coffee cools. Its temperature after t minutes is T = 20 + 65e^{−0.08t
 ! In (c), get the exponential alone before you take ln.
 
 Q exp-4 | exp | none | A tangent
+~ Based on Pre-Bac 2020, question A1
 f(x) = x ln x for x > 0. Find the equation of the tangent to the graph at x = e. **(5)**
 - Product rule: f′(x) = 1 × ln x + x × \fr{1}{x} [M1]
 - f′(x) = ln x + 1 [A1]
@@ -91,6 +99,7 @@ f(x) = x ln x for x > 0. Find the equation of the tangent to the graph at x = e.
 ! ln e = 1. Leave e in the answer: it is exact.
 
 Q rf-1 | rf | none | Domain and asymptotes
+~ Based on an EB sample paper, question A1
 f(x) = \fr{3x − 1}{x + 2}.
 (a) Give the domain of f. **(1)**
 (b) Find the equations of its asymptotes, with the limits that prove them. **(5)**
@@ -103,13 +112,14 @@ f(x) = \fr{3x − 1}{x + 2}.
 ! Asymptotes are lines, so write equations.
 
 Q rf-2 | rf | none | A full function study
+~ Based on Pre-Bac January 2022, question B1
 f(x) = (x + 2)e^{−x} for x ∈ ℝ.
 (a) Find the limits of f at −∞ and +∞. **(2)**
 (b) Show that f′(x) = −(x + 1)e^{−x}. **(2)**
 (c) Find the maximum of f and prove that it is one. **(3)**
 (d) Find the point of inflection. **(4)**
 - (a) As x → −∞: x + 2 → −∞ and e^{−x} → +∞, so **f(x) → −∞**. [A1]
-- As x → +∞: f(x) = \fr{x + 2}{e^{x}}, and the exponential wins, so **f(x) → 0**. [A1]
+- As x → +∞: f(x) = \fr{x + 2}{e^{x}}, and the exponential grows faster, so **f(x) → 0**. [A1]
 - (b) f′(x) = 1 × e^{−x} + (x + 2) × (−e^{−x}) [M1]
 - = e^{−x}(1 − x − 2) = −(x + 1)e^{−x}, as required. [A1]
 - (c) e^{−x} > 0, so f′(x) = 0 only at x = −1. [M1]
@@ -122,6 +132,7 @@ f(x) = (x + 2)e^{−x} for x ∈ ℝ.
 ! Always say that e^{−x} > 0. The sign then depends only on the other factor.
 
 Q rf-3 | rf | none | A family of functions
+~ Based on a pre-Bac practice paper, question B1
 For a > 0, f_{a}(x) = x^{2} − a ln x, with x > 0.
 (a) Show that all the curves pass through the point (1, 1). **(2)**
 (b) Find a so that f_{a} has a minimum at x = 2. Justify that it is a minimum. **(5)**
@@ -133,6 +144,7 @@ For a > 0, f_{a}(x) = x^{2} − a ln x, with x > 0.
 ! f′(2) = 0 gives you a. The sign change gives you the last mark.
 
 Q rf-4 | rf | none | An inverse function
+~ Method of the pre-Bac revision pack, functions
 f(x) = \fr{2x + 1}{x − 3} for x ≠ 3.
 (a) Find f^{−1}(x). **(4)**
 (b) Give the domain of f^{−1}. What does it tell you about the range of f? **(2)**
@@ -145,6 +157,7 @@ f(x) = \fr{2x + 1}{x − 3} for x ≠ 3.
 ! Bring every y to one side, then take y out as a factor.
 
 Q int-1 | int | none | A primitive and an integral
+~ Method of the pre-Bac revision pack, integration 1
 f(x) = 3x^{2} − 4x + 1.
 (a) Find \int{0}{2} f(x) dx. **(3)**
 (b) Find the primitive F of f with F(1) = 4. **(2)**
@@ -156,6 +169,7 @@ f(x) = 3x^{2} − 4x + 1.
 ! In (b) the condition is there to find c.
 
 Q int-2 | int | none | Area between two curves
+~ Based on Pre-Bac January 2022, question A6
 Find the exact area enclosed by y = x^{2} and y = x + 2. **(6)**
 - They meet where x^{2} = x + 2, so x^{2} − x − 2 = 0. [M1]
 - (x − 2)(x + 1) = 0, so x = −1 or x = 2. [A1]
@@ -166,6 +180,7 @@ Find the exact area enclosed by y = x^{2} and y = x + 2. **(6)**
 ! Brackets round the second part save the signs.
 
 Q int-3 | int | none | Prove, then use it
+~ Based on Pre-Bac January 2022, question B1 (f) and (g)
 F(x) = (x − 1)e^{x}.
 (a) Prove that F is a primitive of f(x) = xe^{x}. **(2)**
 (b) Hence find \int{0}{1} xe^{x} dx. **(3)**
@@ -177,6 +192,7 @@ F(x) = (x − 1)e^{x}.
 ! "Hence" means use F. There is no need to integrate by parts.
 
 Q int-4 | int | none | Partial fractions
+~ Method of the pre-Bac revision pack, integration 2
 (a) Find A and B so that \fr{x + 7}{(x + 1)(x − 2)} = \fr{A}{x + 1} + \fr{B}{x − 2}. **(3)**
 (b) Hence find the exact value of \int{3}{4} \fr{x + 7}{(x + 1)(x − 2)} dx. **(4)**
 - (a) x + 7 = A(x − 2) + B(x + 1) [M1]
@@ -188,6 +204,7 @@ Q int-4 | int | none | Partial fractions
 ! ln 4 = 2 ln 2, and ln 1 = 0.
 
 Q geo-1 | geo | none | A triangle and its plane
+~ Based on Pre-Bac January 2022, question B2
 A(1, 0, 2), B(3, 1, 2) and C(2, 2, 5).
 (a) Find \bv{AB} × \bv{AC}. **(4)**
 (b) Find the exact area of triangle ABC. **(2)**
@@ -202,6 +219,7 @@ A(1, 0, 2), B(3, 1, 2) and C(2, 2, 5).
 ! Check B and C in your equation: 3 − 2 + 2 = 3 and 2 − 4 + 5 = 3.
 
 Q geo-2 | geo | calc | A line meets a plane
+~ Based on a pre-Bac practice paper, question B2
 The line L is \cv{x}{y}{z} = \cv{1}{2}{−1} + λ\cv{2}{−1}{3} and the plane P is x + 2y + z = 10.
 (a) Find the point where L meets P. **(4)**
 (b) Find the angle between L and P. **(3)**
@@ -215,6 +233,7 @@ The line L is \cv{x}{y}{z} = \cv{1}{2}{−1} + λ\cv{2}{−1}{3} and the plane P
 ! It is sin for a line and a plane, because \bv{n} is perpendicular to the plane.
 
 Q geo-3 | geo | calc | Do they meet?
+~ Based on Pre-Bac 2020, question B2
 L_{1}: \cv{x}{y}{z} = \cv{1}{0}{1} + λ\cv{1}{2}{1} and L_{2}: \cv{x}{y}{z} = \cv{0}{1}{3} + μ\cv{1}{−1}{0}.
 (a) Show that L_{1} and L_{2} are skew. **(5)**
 (b) Find the acute angle between their directions. **(3)**
@@ -228,6 +247,7 @@ L_{1}: \cv{x}{y}{z} = \cv{1}{0}{1} + λ\cv{1}{2}{1} and L_{2}: \cv{x}{y}{z} = \c
 ! Skew needs two reasons: not parallel, and no common point.
 
 Q geo-4 | geo | none | A tetrahedron
+~ Based on an EB sample paper, question B1
 O(0, 0, 0), A(2, 1, 0), B(0, 3, 1) and C(1, 0, 4).
 (a) Find \bv{OB} × \bv{OC}. **(2)**
 (b) Find the volume of the tetrahedron OABC. **(3)**
@@ -240,6 +260,7 @@ O(0, 0, 0), A(2, 1, 0), B(0, 3, 1) and C(1, 0, 4).
 ! The triple product answers both (b) and (c).
 
 Q cp-1 | cp | none | Two events
+~ Based on the Bac-style probability sheet
 P(A) = 0.5, P(B) = 0.4 and P(A ∪ B) = 0.7.
 (a) Find P(A ∩ B). **(2)**
 (b) Find P(A|B). **(2)**
@@ -253,6 +274,7 @@ P(A) = 0.5, P(B) = 0.4 and P(A ∪ B) = 0.7.
 ! In (c) you can also say P(A|B) = 0.5 = P(A).
 
 Q cp-2 | cp | none | Late for school
+~ Based on a pre-Bac practice paper, question B3
 Sami goes to school by bus on 60% of days and by bike on the others. He is late on 15% of bus days and 5% of bike days.
 (a) Find the probability that he is late. **(3)**
 (b) Sami is late today. Find the probability that he took the bus. **(3)**
@@ -262,9 +284,10 @@ Sami goes to school by bus on 60% of days and by bike on the others. He is late 
 - (b) P(B|L) = \fr{P(B ∩ L)}{P(L)} [M1]
 - = \fr{0.09}{0.11} [A1]
 - = **\fr{9}{11}** [A1]
-! Name the events and draw the tree. The top of (b) is one of the two roads from (a).
+! Name the events and draw the tree. The numerator in (b) is one of the two products from (a).
 
 Q cp-3 | cp | none | Two pens
+~ Based on the Bac-style probability sheet
 A box holds 4 black pens and 6 blue pens. Two are taken at random, without putting the first one back.
 (a) Find the probability that both are blue. **(2)**
 (b) Find the probability of one pen of each colour. **(3)**
@@ -276,6 +299,7 @@ A box holds 4 black pens and 6 blue pens. Two are taken at random, without putti
 ! "One of each" can happen in two orders.
 
 Q cp-4 | cp | none | Music and art
+~ Based on the Bac-style probability sheet
 Of 80 students, 45 take music, 30 take art and 12 take both. One student is chosen at random.
 (a) Find the probability that the student takes neither. **(2)**
 (b) The student takes music. Find the probability that they also take art. **(2)**
@@ -288,6 +312,7 @@ Of 80 students, 45 take music, 30 take art and 12 take both. One student is chos
 ! In (b), divide by 45, not by 80.
 
 Q bin-1 | bin | calc | Guessing a test
+~ Bac Part B style, from the distributions unit
 A test has 15 questions with 4 answers each, and one answer is right. Mia guesses every one. X is the number she gets right.
 (a) Give the distribution of X, with a reason. **(2)**
 (b) Find P(X = 4). **(2)**
@@ -304,6 +329,7 @@ A test has 15 questions with 4 answers each, and one answer is right. Mia guesse
 ! The opposite of "at least 6" is "at most 5".
 
 Q bin-2 | bin | calc | How many tickets?
+~ Bac Part B style, from the distributions unit
 Each ticket in a big raffle wins with probability 0.08, independently of the others.
 (a) Find the probability of at least one win with 10 tickets. **(2)**
 (b) How many tickets do you need for at least a 90% chance of a win? **(4)**
@@ -316,6 +342,7 @@ Each ticket in a big raffle wins with probability 0.08, independently of the oth
 ! Say why the sign flips. Then round up.
 
 Q bin-3 | bin | calc | A table with a gap
+~ Bac Part B style, from the distributions unit
 X takes the values 0, 1, 2 and 5 with P(X = 0) = 0.4, P(X = 1) = k, P(X = 2) = 0.2 and P(X = 5) = 0.1.
 (a) Find k. **(1)**
 (b) Find E(X). **(2)**
@@ -328,6 +355,7 @@ X takes the values 0, 1, 2 and 5 with P(X = 0) = 0.4, P(X = 1) = k, P(X = 2) = 0
 ! Square the values, not the probabilities.
 
 Q bin-4 | bin | none | Four rolls
+~ Bac Part B style, from the distributions unit
 A fair die is rolled 4 times.
 (a) Find the exact probability of exactly two sixes. **(3)**
 (b) Find the exact probability of at least one six. **(2)**
@@ -339,6 +367,7 @@ A fair die is rolled 4 times.
 ! \binom{4}{2} = \fr{4 × 3}{2} = 6.
 
 Q biv-1 | biv | calc | Study time and scores
+~ Based on an EB sample paper, question B4
 Six students wrote down their study time x (hours) and test score y.
 @table x (hours)|1|2|3|4|5|6
 @table y (score)|42|50|55|61|70|72
@@ -356,6 +385,7 @@ Six students wrote down their study time x (hours) and test score y.
 ! Use the stored values of the line, not the rounded ones.
 
 Q biv-2 | biv | calc | Back from a log model
+~ Based on the European Bac 2019, question B4
 The number y of visitors (in hundreds) x months after a café opens follows ln y = 0.25x + 1.5.
 (a) Write y in the form Ae^{kx}. **(2)**
 (b) Predict y when x = 8. **(2)**
@@ -369,6 +399,7 @@ The number y of visitors (in hundreds) x months after a café opens follows ln y
 ! y counts hundreds, so give the real number as well.
 
 Q biv-3 | biv | calc | What r tells you
+~ Method of the pre-Bac revision pack, correlation
 For 20 used cars, the correlation between age (years) and price (€) is r = −0.92.
 (a) Describe the correlation in context. **(2)**
 (b) Find r^{2} and explain what it means here. **(3)**
@@ -380,6 +411,7 @@ For 20 used cars, the correlation between age (years) and price (€) is r = −
 ! "In context" means: use the words age and price.
 
 Q biv-4 | biv | calc | Heating a house
+~ Method of the pre-Bac revision pack, correlation
 The daily heating cost y (in cents) and the outside temperature x (in °C) have the regression line y = −18x + 640. The mean temperature was 15 °C.
 (a) Find the mean cost. **(2)**
 (b) Explain what −18 means here. **(2)**
@@ -390,3 +422,190 @@ The daily heating cost y (in cents) and the outside temperature x (in °C) have 
 - the daily cost **falls by about 18 cents**. [A1]
 - (c) At 0 °C the model gives a daily cost of about **640 cents**. [A1]
 ! Always give the units: cents per degree.
+
+Q exp-5 | exp | calc | Two ways to give a drug
+~ Based on an EB sample paper, question B3
+After an injection the concentration of a drug is f(t) = 2e^{−0.4t}. After a tablet it is g(t) = te^{−0.5t}. t is in hours, and the concentrations are in mg/L.
+(a) Find the half-life of the drug after the injection. **(2)**
+(b) Show that g′(t) = e^{−0.5t}(1 − 0.5t). **(2)**
+(c) Find the maximum concentration after the tablet, and when it is reached. **(4)**
+(d) When does the concentration after the tablet fall fastest? **(4)**
+- (a) 2e^{−0.4t} = 1, so −0.4t = ln\fr{1}{2}. [M1]
+- t = \fr{ln 2}{0.4} ≈ **1.73 hours** [A1]
+- (b) g′(t) = 1 × e^{−0.5t} + t × (−0.5e^{−0.5t}) [M1]
+- = e^{−0.5t}(1 − 0.5t), as required. [A1]
+- (c) e^{−0.5t} > 0, so g′(t) = 0 only when 1 − 0.5t = 0, so t = 2. [M1]
+- g′ changes from + to − at t = 2, so this is a maximum. [R1]
+- g(2) = 2e^{−1} [A1]
+- The maximum is **about 0.736 mg/L, after 2 hours**. [A1]
+- (d) The slope is smallest at the point of inflection, so find g″. [R1]
+- g″(t) = −0.5e^{−0.5t}(1 − 0.5t) − 0.5e^{−0.5t} = e^{−0.5t}(0.25t − 1) [M1]
+- g″(t) = 0 when t = 4, and g″ changes from − to + there. [A1]
+- The concentration falls fastest **after 4 hours**. [A1]
+! "Falls fastest" means that the slope has its smallest value. That is the point of inflection.
+
+Q rf-5 | rf | calc | A 20-mark study with two parameters
+~ Based on a pre-Bac practice paper, question B1
+f_{a,b}(x) = \fr{ae^{x}}{b + e^{x}} with a > 0 and b > 0.
+(a) f_{a,b}(0) = 1 and f_{a,b}(ln 3) = 2. Find a and b. **(3)**
+(b) Calculate the limits of f_{a,b} at −∞ and +∞. **(3)**
+(c) Prove that f_{a,b} has no extrema, for all a and b. **(4)**
+From now on, a = 4 and b = 3.
+(d) Give the equations of the asymptotes and the y-intercept. **(3)**
+(e) Find the point of inflection. **(4)**
+(f) Calculate \int{0}{ln 3} f(x) dx exactly. **(3)**
+- (a) f(0) = \fr{a}{b + 1} = 1, so a = b + 1. [M1]
+- f(ln 3) = \fr{3a}{b + 3} = 2, so 3a = 2b + 6. [M1]
+- 3(b + 1) = 2b + 6, so **b = 3 and a = 4**. [A1]
+- (b) x → −∞: e^{x} → 0, so f(x) → \fr{0}{b} = **0**. [A1]
+- x → +∞: the form is \fr{∞}{∞}. L'Hôpital gives \fr{ae^{x}}{e^{x}} [M1]
+- = **a** [A1]
+- (c) f′(x) = \fr{ae^{x}(b + e^{x}) − ae^{x} × e^{x}}{(b + e^{x})^{2}} [M1]
+- = \fr{abe^{x}}{(b + e^{x})^{2}} [A1]
+- a > 0, b > 0, e^{x} > 0, and the square is positive, so f′(x) > 0 for every x. [R1]
+- f′ is never 0 and never changes sign, so there are **no extrema**. [R1]
+- (d) From (b): **y = 0** and **y = 4**. The denominator is never 0, so there is no vertical asymptote. [A1] [A1]
+- f(0) = \fr{4}{3 + 1} = 1, so the y-intercept is **(0, 1)**. [A1]
+- (e) f′(x) = \fr{12e^{x}}{(3 + e^{x})^{2}}, so f″(x) = \fr{12e^{x}(3 + e^{x})^{2} − 12e^{x} × 2(3 + e^{x})e^{x}}{(3 + e^{x})^{4}} [M1]
+- = \fr{12e^{x}(3 − e^{x})}{(3 + e^{x})^{3}} [A1]
+- f″(x) = 0 when e^{x} = 3, so x = ln 3. f″ is positive before and negative after, so it changes sign. [R1]
+- f(ln 3) = 2, so the point of inflection is **(ln 3, 2)**. [A1]
+- (f) The numerator is 4 times the derivative of the denominator, so a primitive is 4 ln(3 + e^{x}). [M1]
+- 4 ln 6 − 4 ln 4 [M1]
+- = **4 ln\fr{3}{2}** [A1]
+! In (c), keep the letters a and b. An answer for one pair of values is not a proof for all of them.
+
+Q rf-6 | rf | none | A function with e^{kx}
+~ Based on Pre-Bac 2020, question B1
+f(x) = e^{kx}(x − a), where k and a are whole numbers.
+(a) f(4) = 0 and f(5) = e^{5}. Find a and k. **(3)**
+(b) Find the exact coordinates of the extremum, and prove that it is a minimum. **(4)**
+(c) Now take k = 2 and a = 4. Find the x-coordinate of the point of inflection. **(4)**
+- (a) f(4) = e^{4k}(4 − a) = 0 and e^{4k} > 0, so **a = 4**. [M1] [A1]
+- f(5) = e^{5k} × 1 = e^{5}, so **k = 1**. [A1]
+- (b) f′(x) = e^{x}(x − 4) + e^{x} = e^{x}(x − 3) [M1]
+- e^{x} > 0, so f′(x) = 0 only at x = 3. [A1]
+- f′ < 0 for x < 3 and f′ > 0 for x > 3, so it is a minimum. [R1]
+- f(3) = −e^{3}, so the minimum is **(3, −e^{3})**. [A1]
+- (c) f′(x) = 2e^{2x}(x − 4) + e^{2x} = e^{2x}(2x − 7) [M1]
+- f″(x) = 2e^{2x}(2x − 7) + 2e^{2x} = 4e^{2x}(x − 3) [M1]
+- f″(x) = 0 at x = 3, and f″ changes from − to + there. [R1]
+- The point of inflection is at **x = 3**. [A1]
+! In (c) the factor e^{2x} gives an extra 2 each time you differentiate.
+
+Q int-5 | int | none | Area under a root function
+~ Based on Pre-Bac 2020, question A2
+f(x) = −1 + \sq{2x + 3}. Find the exact area between the graph of f and the x-axis from x = −1 to x = 3. **(5)**
+- f(−1) = −1 + 1 = 0 and f increases, so f(x) ≥ 0 on the interval. The area is \int{−1}{3} f(x) dx. [M1]
+- \sq{2x + 3} = (2x + 3)^{1/2} has the primitive \fr{1}{3}(2x + 3)^{3/2}. [M1]
+- F(x) = −x + \fr{1}{3}(2x + 3)^{3/2} [A1]
+- F(3) = −3 + 9 = 6 and F(−1) = 1 + \fr{1}{3} = \fr{4}{3}. [M1]
+- Area = 6 − \fr{4}{3} = **\fr{14}{3} square units** [A1]
+! 9^{3/2} means (\sq{9})^{3} = 27. Take the root first.
+
+Q geo-5 | geo | calc | A pyramid
+~ Based on Pre-Bac January 2022, question B2
+A pyramid has the square base A(0, 0, 0), B(4, 0, 0), C(4, 4, 0), D(0, 4, 0) and the top T(2, 2, 6).
+(a) Find a vector equation of the line BT. **(2)**
+(b) Find a Cartesian equation of the plane BCT. **(4)**
+(c) Find the angle ∠ABT. **(3)**
+(d) Find the volume of the tetrahedron ABCT. **(3)**
+- (a) \bv{BT} = \cv{−2}{2}{6} [M1]
+- **\bv{r} = \cv{4}{0}{0} + λ\cv{−2}{2}{6}** [A1]
+- (b) \bv{BC} = \cv{0}{4}{0} and \bv{BT} = \cv{−2}{2}{6} [M1]
+- \bv{BC} × \bv{BT} = \cv{4 × 6 − 0 × 2}{0 × (−2) − 0 × 6}{0 × 2 − 4 × (−2)} = \cv{24}{0}{8} [M1] [A1]
+- Divide by 8: \bv{n} = \cv{3}{0}{1}. With B: **3x + z = 12**. [A1]
+- (c) \bv{BA} = \cv{−4}{0}{0} and \bv{BT} = \cv{−2}{2}{6}, both starting at B. [M1]
+- cos θ = \fr{8}{4 × \sq{44}} [A1]
+- θ ≈ **72.5°** [A1]
+- (d) \bv{BA} · (\bv{BC} × \bv{BT}) = −4 × 24 = −96 [M1] [A1]
+- Volume = \fr{1}{6} × 96 = **16 cubic units** [A1]
+! For the angle at B, both vectors must start at B.
+
+Q geo-6 | geo | none | A line inside a plane
+~ Based on a pre-Bac practice paper, question Q7
+The line \cv{x}{y}{z} = \cv{a}{−1}{2} + λ\cv{a}{2}{1} lies in the plane 2x − 3y + 4z = b. Find a and b. **(4)**
+- The line is in the plane, so its direction is perpendicular to the normal \cv{2}{−3}{4}. [M1]
+- 2a − 6 + 4 = 0, so **a = 1**. [A1]
+- The point (1, −1, 2) is in the plane. [M1]
+- 2 + 3 + 8 = 13, so **b = 13**. [A1]
+! You need both conditions: the direction and one point.
+
+Q geo-7 | geo | calc | A boat and a lighthouse
+~ Based on an EB sample paper, question B1 (moving toy)
+A boat is at \cvv{x}{y} = \cvv{10}{2} + t\cvv{−4}{3}, in km, t in hours. A lighthouse is at the origin.
+(a) Find the speed of the boat. **(2)**
+(b) Find the time when the boat is closest to the lighthouse. **(4)**
+(c) Find this shortest distance. **(2)**
+- (a) Speed = \sq{(−4)^{2} + 3^{2}} [M1]
+- = **5 km/h** [A1]
+- (b) The boat is at (10 − 4t, 2 + 3t). [M1]
+- At the closest point, this position vector is perpendicular to the velocity. [R1]
+- −4(10 − 4t) + 3(2 + 3t) = 0, so −34 + 25t = 0. [M1]
+- **t = 1.36 hours** [A1]
+- (c) The position is (4.56, 6.08). [M1]
+- Distance = \sq{4.56^{2} + 6.08^{2}} = **7.6 km** [A1]
+! The shortest distance is always measured at a right angle to the path.
+
+Q seq-5 | seq | none | A bouncing ball
+~ Based on Pre-Bac 2020, question A4
+A ball falls from a height of 3 m. After each bounce it rises to 60% of the previous height.
+(a) Find the height after the first bounce and after the second bounce. **(2)**
+(b) Find the total distance the ball travels until it stops. **(4)**
+- (a) 3 × 0.6 = **1.8 m** [A1]
+- 1.8 × 0.6 = **1.08 m** [A1]
+- (b) After the first fall of 3 m, each height is travelled twice: up and down. [M1]
+- The heights 1.8, 1.08, … are geometric with r = 0.6, and |r| < 1. [R1]
+- Their sum is \fr{1.8}{1 − 0.6} = 4.5. [M1]
+- Total: 3 + 2 × 4.5 = **12 m** [A1]
+! The first fall of 3 m happens only once, so do not double it.
+
+Q seq-6 | seq | calc | Radioactive decay
+~ Based on Pre-Bac January 2022, question B4
+A laboratory stores a radioactive sample. Each year it loses 12% of the mass it had at the start of that year. Five years after the start, the mass is 3.2 g.
+(a) Find the initial mass. **(2)**
+(b) How many years after the start is the mass below 1 g for the first time? Give a whole number. **(3)**
+- (a) m × 0.88^{5} = 3.2 [M1]
+- m = \fr{3.2}{0.88^{5}} ≈ **6.06 g** [A1]
+- (b) 6.06… × 0.88^{n} < 1 [M1]
+- n > \fr{ln(1/6.06…)}{ln 0.88} ≈ 14.1. ln 0.88 < 0, so the sign reverses. [M1]
+- **15 years** [A1]
+! Use the stored value of the initial mass, not 6.06.
+
+Q cp-5 | cp | calc | Does the advert work?
+~ Based on a pre-Bac practice paper, question B3
+A company asks people about a new drink. 35% of them saw the advert. Of the people who saw it, 24% bought the drink. Of the others, 16% bought it.
+(a) Find the probability that a person bought the drink. **(3)**
+(b) A person bought the drink. Find the probability that they saw the advert. **(3)**
+(c) Are "saw the advert" and "bought the drink" independent? What does this mean for the company? **(3)**
+- (a) S = saw the advert, B = bought the drink. P(B) = P(S)P(B|S) + P(S′)P(B|S′) [M1]
+- = 0.35 × 0.24 + 0.65 × 0.16 = 0.084 + 0.104 [A1]
+- = **0.188** [A1]
+- (b) P(S|B) = \fr{P(S ∩ B)}{P(B)} [M1]
+- = \fr{0.084}{0.188} [A1]
+- ≈ **0.447** [A1]
+- (c) P(B|S) = 0.24 and P(B) = 0.188. [M1]
+- They are different, so the events are **not independent**. [R1]
+- People who saw the advert bought the drink more often (24% against 16%), so the advert seems to help. [R1]
+! In (c), compare two numbers and then write a conclusion.
+
+Q biv-5 | biv | calc | Exponential growth of a park
+~ Based on the European Bac 2020, question B4
+The table shows the output y (in MW) of a solar park, x years after 2012.
+@table x (years)|0|2|4|6|8
+@table y (MW)|50|64|80|102|128
+(a) Find the linear regression line and r. **(3)**
+(b) Explain what the gradient means. **(2)**
+A second model is g(x) = 50 × 1.125^{x}.
+(c) By what percentage does the output grow each year in this model? **(1)**
+(d) In which year does g first give more than 300 MW? **(4)**
+- (a) Calculator: **y = 9.7x + 46** [A1] [A1]
+- **r ≈ 0.991** [A1]
+- (b) For each extra year, [M1]
+- the output increases by **about 9.7 MW**. [A1]
+- (c) 1.125 = 1 + 0.125, so it grows by **12.5%** per year. [A1]
+- (d) 50 × 1.125^{x} > 300, so 1.125^{x} > 6. [M1]
+- x > \fr{ln 6}{ln 1.125} [M1]
+- ≈ 15.2, so x = 16. [A1]
+- 2012 + 16 = **2028** [A1]
+! Give the calendar year. "x = 16" does not answer the question.

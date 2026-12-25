@@ -202,7 +202,7 @@ const GEN = [
   }
   const a = nz(-5, 6), b = nz(-4, 5), n = ri(1, 3);
   return { q: `Find ${LIM('x → +∞')} (${lin([[a, ''], [b, `x${n > 1 ? sup(n) : ''}e${sup('−x')}`]])}).`, f: [F('limit =', a)],
-    sol: [`x${n > 1 ? sup(n) : ''}e${sup('−x')} = ${fr(`x${n > 1 ? sup(n) : ''}`, `e${sup('x')}`)} → 0 as x → +∞ (the exponential beats any power).`, `Limit = <b>${N(a)}</b>.`],
+    sol: [`x${n > 1 ? sup(n) : ''}e${sup('−x')} = ${fr(`x${n > 1 ? sup(n) : ''}`, `e${sup('x')}`)} → 0 as x → +∞ (the exponential grows faster than any power).`, `Limit = <b>${N(a)}</b>.`],
     chk: () => close(a + b * 60 ** n * Math.exp(-60), a, 1e-4) };
 } },
 { id: 'prodexp', t: 'rf', name: 'Derivative of (ax + b)eᶜˣ and its stationary point', make() {

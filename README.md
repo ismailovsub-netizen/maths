@@ -1,6 +1,6 @@
 # Maths from zero
 
-A maths course for a phone: 54 short lessons in 9 topics, practice on a maths keypad, 32 exam questions marked step by step, and searchable formulas. It works without internet and keeps progress on the device.
+A maths course for a phone: 60 short lessons with graphs and worked examples in 9 topics, practice on a maths keypad, 43 exam questions marked step by step, and searchable formulas. It works without internet and keeps progress on the device.
 
 Open it: https://ismailovsub-netizen.github.io/maths/
 

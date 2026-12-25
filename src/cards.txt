@@ -20,7 +20,7 @@ M :: You have v_{n} = v_{1}r^{n − 1} and v_{n} = u_{n} − ℓ. How do you get
 M :: Find the smallest n with u_{1}r^{n − 1} < 0.01 (0 < r < 1) :: Take ln of both sides. Dividing by ln r < 0 flips the inequality. Round n up to the next whole number, and check with a GDC table.
 M :: How do you show a sequence is increasing? :: Show u_{n+1} − u_{n} > 0 for every n (or \fr{u_{n+1}}{u_{n}} > 1 when all terms are positive).
 M :: A quantity grows by p% each year. Which sequence? :: Geometric with r = 1 + \fr{p}{100} (decrease: r = 1 − \fr{p}{100}). After n years: u_{0}r^{n}.
-M :: A ball is dropped from height h and bounces back to a fraction r of its height each time. Total distance travelled? :: h + 2 · \fr{rh}{1 − r}: down once, then every rebound goes up and down. From 3 m with r = 0.6: 3 + 2 × \fr{1.8}{0.4} = 12 m.
+M :: A ball is dropped from height h and rises to a fraction r of its height each time. Total distance travelled? :: h + 2 · \fr{rh}{1 − r}: down once, then every rebound goes up and down. From 3 m with r = 0.6: 3 + 2 × \fr{1.8}{0.4} = 12 m.
 T :: How many terms are there from u_{5} to u_{20}? :: 20 − 5 + 1 = 16 terms, not 15.
 T :: Using S_{∞} without a reason :: Write "|r| < 1, so S_{∞} exists" before using the formula. That sentence carries a mark.
 
@@ -31,7 +31,7 @@ F :: The domain of ln(u(x)) :: Every x with u(x) > 0 (strictly positive).
 F :: Change of base :: log_{a} x = \fr{ln x}{ln a}
 F :: The derivatives of e^{u} and ln u :: (e^{u})′ = u′e^{u};  (ln u)′ = \fr{u′}{u}
 F :: The derivative of a^{x} :: (a^{x})′ = a^{x} ln a
-F :: As x → +∞: \fr{e^{x}}{x^{n}}, x^{n}e^{−x} and \fr{ln x}{x} :: \fr{e^{x}}{x^{n}} → +∞;  x^{n}e^{−x} → 0;  \fr{ln x}{x} → 0.  The exponential beats any power, which beats ln.
+F :: As x → +∞: \fr{e^{x}}{x^{n}}, x^{n}e^{−x} and \fr{ln x}{x} :: \fr{e^{x}}{x^{n}} → +∞;  x^{n}e^{−x} → 0;  \fr{ln x}{x} → 0.  The exponential grows faster than any power, and any power grows faster than ln.
 F :: x ln x as x → 0^{+}, and xe^{x} as x → −∞ :: Both tend to 0.
 F :: ln x as x → 0^{+}, and e^{x} as x → −∞ :: ln x → −∞;  e^{x} → 0 (from above), so y = 0 is an asymptote.
 M :: Solve 2e^{2x} − 5e^{x} − 3 = 0 :: Let X = e^{x} > 0: 2X^{2} − 5X − 3 = 0, so (2X + 1)(X − 3) = 0. X = 3 or X = −\fr{1}{2} (rejected, since e^{x} > 0). So x = ln 3.
@@ -47,6 +47,10 @@ M :: How do you linearise y = ax^{b}? :: ln y = ln a + b ln x. Plot ln y against
 T :: Is ln(a + b) = ln a + ln b? :: No. Only ln(ab) = ln a + ln b. There is no rule for the ln of a sum.
 T :: You found two solutions of a log equation :: Check each one in the domain (every ln argument > 0) and reject in writing: "x = −2 rejected since x > 2".
 T :: e^{x} = −2 :: No solution, since e^{x} > 0 for all x. Write this reason down.
+F :: What f′(a) is :: The slope of the tangent to the graph at x = a. f′(x) = \lim{h→0} \fr{f(x + h) − f(x)}{h}
+F :: The derivative of x^{n} :: n x^{n − 1}. Write roots and fractions as powers first: √x = x^{1/2}, \fr{1}{x} = x^{−1}.
+F :: The normal to y = f(x) at x = a :: y = −\fr{1}{f′(a)}(x − a) + f(a). It is perpendicular to the tangent.
+M :: One step of Euler's method for \fr{dy}{dx} = f(x, y) :: x_{new} = x + h and y_{new} = y + h × f(x, y).
 
 ## rf
 F :: Horizontal asymptote :: If \lim{x→±∞} f(x) = L (a number), then y = L is a horizontal asymptote.
@@ -124,6 +128,8 @@ M :: The angle between two planes; parallel or perpendicular planes :: cos θ = 
 F :: The distance from (x_{0}, y_{0}, z_{0}) to the plane ax + by + cz = d :: \fr{|ax_{0} + by_{0} + cz_{0} − d|}{\sq{a^{2} + b^{2} + c^{2}}}
 T :: Using the point A as a direction vector :: A point is not a direction. The direction of line AB is \bv{AB} = B − A.
 T :: Calling two lines "skew" too early :: First check whether the directions are parallel, then try to solve the system.
+F :: A point moving with constant velocity \bv{v} :: \bv{r} = \bv{a} + t\bv{v}. The speed is |\bv{v}|.
+F :: The equation of a circle and of a sphere :: (x − a)^{2} + (y − b)^{2} = r^{2};  (x − a)^{2} + (y − b)^{2} + (z − c)^{2} = r^{2}. The centre is (a, b) or (a, b, c), and the radius is r.
 
 ## biv
 F :: Pearson's r: its range and what it tells you :: −1 ≤ r ≤ 1. The sign gives the direction. |r| close to 1 means strong linear correlation; r close to 0 means no linear correlation.
@@ -135,7 +141,7 @@ M :: r^{2} = 0.5776 and the correlation is negative. What is r? :: r = −\sq{0.
 F :: The point every regression line goes through :: The mean point (x̄, ȳ). So b = ȳ − ax̄.
 M :: Interpret the gradient a of y = ax + b in context :: "For each extra [1 unit of x], [y] increases by about a [units of y]." Use the names and units from the question.
 F :: Interpolation and extrapolation :: Interpolation: predicting inside the range of the data, reliable if the correlation is strong. Extrapolation: outside the range, unreliable.
-F :: Correlation and causation :: A strong correlation does not prove that x causes y. A hidden third variable may drive both.
+F :: Correlation and causation :: A strong correlation does not prove that x causes y. A third variable may influence both.
 M :: Non-linear data: which model? :: Exponential y = ae^{bx}: ln y is linear in x. Power y = ax^{b}: ln y is linear in ln x. Choose the transformation with |r| closest to 1.
 M :: z = ln y and z = 0.3x + 1.2. Write y in terms of x. :: y = e^{0.3x + 1.2} = e^{1.2} · e^{0.3x} ≈ 3.32e^{0.3x}
 M :: An outlier: what do you do? :: Identify it by its coordinates, give a reason (error or unusual case), and recalculate r and the line without it if that is justified.

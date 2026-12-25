@@ -54,17 +54,18 @@ let bad = 0; const fail = (...a) => { bad++; console.log('FAIL', ...a); if (bad 
       if (l < n - 1) await p.click('#dock [data-act^="lesson:"]').catch(() => fail('no next lesson after', l));
     }
     const st = await p.evaluate(() => [Object.keys(T.S.lessons).length, Object.keys(T.S.cards).length, Object.keys(T.S.at).length]);
-    if (st + '' !== [n, 165, 0] + '') fail('course progress', st);
+    if (st + '' !== [n, await p.evaluate(() => T.CARDS.length), 0] + '') fail('course progress', st);
     await p.click('#ok'); await shot(p, `finished-${w}`); await p.reload(); if (await p.evaluate(() => Object.keys(T.S.lessons).length) !== n) fail('progress lost on reload');
     await p.evaluate(() => T.play(T.EXAM.map(q => ({ k: 'q', q }))));   // every exam question, one mark lost in the first
-    for (let i = 0; i < 40; i++) {
+    for (let i = 0; i < 60; i++) {
       const id = await p.evaluate(() => T.cur?.q?.id); if (!id) break; await wide(p, `${w} ${id}`); if (['seq-3', 'geo-1', 'biv-1'].includes(id)) await shot(p, `q-${id}-${w}`);
       let one = i === 0;
       for (let g = 0; g < 30 && !await p.$('#ok'); g++) { if (await p.$('[data-m]')) { const m = await p.$$('[data-m]'); await m[one ? 0 : m.length - 1].click(); one = false; } else await p.click('#step'); }
       await wide(p, `${w} ${id} marks`); if (id === 'geo-1') await shot(p, `marked-${w}`); await p.click('#ok');
     }
     const q = await p.evaluate(() => [Object.values(T.S.qs).length, Object.values(T.S.qs).reduce((a, s) => a + s[0], 0), Object.values(T.S.qs).reduce((a, s) => a + s[1], 0)]);
-    if (q + '' !== [32, 198, 199] + '') fail('exam scores', q);
+    const want = await p.evaluate(() => [T.EXAM.length, T.EXAM.reduce((a, q) => a + q.m, -1), T.EXAM.reduce((a, q) => a + q.m, 0)]);
+    if (q + '' !== want + '') fail('exam scores', q);
     await p.click('#ok'); for (const v of ['practise', 'exam']) { await p.evaluate(v => { location.hash = v; }, v); await p.waitForTimeout(40); await wide(p, v + ' later'); await shot(p, `${v}-later-${w}`); }
     await p.context().close();
   }
@@ -85,12 +86,15 @@ let bad = 0; const fail = (...a) => { bad++; console.log('FAIL', ...a); if (bad 
       ok(!T.blocked('lesson', T.nextLesson().id) && T.blocked('lesson', 'exam2'), 'lesson locks'); ok(!T.blocked('qs', 'geo') && !T.blocked('paper') && T.EXAM.every(q => !T.blocked('q', q.id)), 'exam questions open from the start');
       const pap = T.ACT.paper().map(x => x.q); ok(pap.length === 4 && new Set(pap.map(q => q.t)).size === 4, 'mixed paper');
       return out; })) fail(x);
+    // progress from before the lessons changed: finished lessons, cards and questions stay, a half-finished lesson starts again
+    await p.evaluate(() => localStorage.setItem('maths-course', JSON.stringify({ lessons: { exp1: [1] }, cards: { exp1: [1, 20000] }, qs: { 'seq-1': [5, 6, 20000] }, at: { exp2: [5, 6] } }))); await p.reload();
+    if (await p.evaluate(() => JSON.stringify([T.S.lessons, T.S.cards, T.S.qs, T.S.at])) !== '[{"exp1":[1]},{"exp1":[1,20000]},{"seq-1":[5,6,20000]},{}]') fail('old progress', await p.evaluate(() => JSON.stringify(T.S)));
     // damaged storage is ignored, good entries survive
-    await p.evaluate(() => localStorage.setItem('maths-course', JSON.stringify({ lessons: { exp1: [1], x: '<b>' }, cards: { exp1: [1], exp2: [2, 9] }, at: { exp2: [999, 2] } }))); await p.reload();
+    await p.evaluate(() => localStorage.setItem('maths-course', JSON.stringify({ lessons: { exp1: [1], x: '<b>' }, cards: { exp1: [1], exp2: [2, 9] }, at: { exp2: [999, 2] }, exam: { v: [2] } }))); await p.reload();
     if (await p.evaluate(() => JSON.stringify([T.S.lessons, T.S.cards])) !== '[{"exp1":[1]},{"exp2":[2,9]}]') fail('validation of saved progress');
     await p.click('#hero button'); if (await p.evaluate(() => T.cur.at) !== 2) fail('resume with a bad position'); await p.click('#close');
     await p.evaluate(() => localStorage.setItem('maths-course', '{broken')); await p.reload(); if (!await p.isVisible('#hero')) fail('broken storage breaks the app');
-    for (const [q, want] of [['tangent', 'f′(a)(x'], ['bayes', 'P(A|B)'], ['L hopital', ''], ["l'hôpital", ''], ['zzz', null]]) { await p.evaluate(() => { location.hash = 'lookup'; }); await p.waitForTimeout(40); await p.fill('#find', q); const r = await p.$$eval('[data-s]', e => e.filter(x => !x.hidden).map(x => x.textContent)); if (want === null ? r.length : !r.length || !r.some(x => x.includes(want))) fail('search', q, r.length); }
+    for (const [q, want] of [['tangent', 'f′(a)(x'], ['bayes', 'P(A|B)'], ['L hopital', ''], ["l'hôpital", ''], ['zzz', null]]) { await p.evaluate(() => { location.hash = 'lookup'; }); await p.waitForTimeout(40); await p.fill('#find', q); const r = await p.$$eval('[data-s]', e => e.filter(x => !x.hidden).map(x => x.textContent.replace(/\u2060/g, ""))); if (want === null ? r.length : !r.length || !r.some(x => x.includes(want))) fail('search', q, r.length); }
     await p.fill('#find', 'tangent'); await shot(p, 'search');
     // formulas: what the serif wrapper picks
     for (const [html, want] of [['So if e<sup>x</sup> = 5, then x = ln 5.', 'ex = 5,|x = ln 5.'], ['A coin does not remember a toss.', ''], ['(a) Find f(x) when x = 10 for a train', 'f(x)|x = 10'], ['the 10th term in 1999 is 3 cm', ''], ['A is P(A|B) = 0.3 and more', 'P(A|B) = 0.3']]) { const got = await p.evaluate(h => { const d = document.createElement('div'); d.innerHTML = h; document.querySelector('#stage').replaceChildren(d); return d; }, html).then(() => p.evaluate(() => { const d = document.querySelector('#stage>div'); window.M(d); return [...d.querySelectorAll('.m')].map(x => x.textContent).join('|') + (d.textContent.length ? '' : 'EMPTY'); })).catch(e => e.message); if (got !== want) fail('serif', html, 'gives', got); }

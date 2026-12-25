@@ -9,7 +9,7 @@ const isoDay = s => { const [y, m, d] = s.split('-').map(Number); return utcDay(
 
 // topics in the order they are taught
 const TOP = { exp: 'Exponentials and logs', rf: 'Real functions', int: 'Integration', geo: 'Geometry in 3D', seq: 'Sequences', cp: 'Conditional probability', bin: 'Binomial distributions', biv: 'Bivariate statistics', exam: 'Exam technique' };
-const ABOUT = { exp: 'Growth, decay, powers', rf: 'Limits, slopes and curves', int: 'Areas under curves', geo: 'Vectors, lines and planes', seq: 'Patterns and their sums', cp: 'Chances, given a clue', bin: 'Counting successes', biv: 'Linking two sets of data', exam: 'Turn work into marks' };
+const ABOUT = { exp: 'e, ln, derivatives, tangents', rf: 'Limits, derivatives, inflection', int: 'Areas under curves', geo: 'Vectors, lines and planes', seq: 'Terms, sums and limits', cp: 'Trees, tables and Bayes', bin: 'Counting successes', biv: 'Correlation and regression', exam: 'How to get the marks' };
 const ORDER = Object.keys(TOP);
 LESSONS.sort((a, b) => ORDER.indexOf(a.t) - ORDER.indexOf(b.t));   // sort is stable, so lessons keep their order inside a topic
 const CARD = Object.fromEntries(CARDS.map(c => [c.id, c]));
@@ -24,6 +24,8 @@ try {
   for (const p in S) for (const [k, v] of Object.entries(old[p] || {})) if (Array.isArray(v) && v.length && v.every(Number.isInteger) && (!SIZE[p] || v.length === SIZE[p])) S[p][k] = v;
 } catch (e) {}
 let full = false;
+const VERSION = 2;   // raise it when the screens inside lessons change: half-finished lessons then start again, all other progress stays
+if (S.exam.v?.[0] !== VERSION) { S.at = {}; S.exam.v = [VERSION]; }
 function save(part, key, ...v) {
   if (v.length) S[part][key] = v; else delete S[part][key];
   try { localStorage.setItem(KEY, JSON.stringify(S)); full = false; } catch (e) { full = true; }
@@ -48,12 +50,12 @@ function pickDrills(pool, n) { // weak types come up more, and never twice in a 
 }
 const asCards = cs => cs.map(c => ({ k: 'card', c })), asQs = qs => qs.map(q => ({ k: 'q', q }));
 function lesson(l) { // one idea a screen, the facts, a worked example, the usual mistake, questions, then the facts again from memory. The order is saved by position (S.at).
-  const items = l.x.map((h, i) => ({ k: 'idea', l, h, i })); items.push({ k: 'facts', l });
-  l.d.forEach((id, n) => { const g = GEN.find(g => g.id === id); items.push({ k: 'watch', g }); if (!n) items.push({ k: 'trap', l }); for (let i = l.d.length > 1 ? 2 : 3; i--;) items.push({ k: 'drill', g }); });
-  if (!l.d.length) items.push({ k: 'trap', l }, ...l.q.map(z => ({ k: 'quiz', l, z })));
+  const items = l.x.map((h, i) => ({ k: 'idea', l, h, i })); items.push({ k: 'facts', l }, { k: 'watch', g: l, o: l.w }, { k: 'trap', l });
+  l.d.forEach((id, n) => { const g = GEN.find(g => g.id === id); if (n) items.push({ k: 'watch', g }); for (let i = l.d.length > 1 ? 2 : 3; i--;) items.push({ k: 'drill', g }); });
+  if (!l.d.length) items.push(...l.q.map(z => ({ k: 'quiz', l, z })));
   return [...items, ...asCards(l.c.map(c => CARD[c]))].map((x, at) => ({ ...x, at }));
 }
-const MIN = { idea: .4, facts: .6, watch: 1, trap: .3, drill: 1.2, quiz: .5, card: .25 };
+const MIN = { idea: .6, facts: .6, watch: 1, trap: .3, drill: 1.2, quiz: .5, card: .25 };
 const mins = l => Math.round((S.at[l.id] ? S.at[l.id].map(i => lesson(l)[i]).filter(Boolean) : lesson(l)).reduce((a, x) => a + MIN[x.k], 0)) || 1;
 
 // ---------- pages ----------
@@ -101,7 +103,7 @@ const PAGE = {
     return `<h1>Look up</h1><input id="find" type="search" placeholder="Search formulas and methods" aria-label="Search formulas and methods" autocomplete="off" enterkeyhint="search"><p id="none" class="sub" role="status"></p>${ORDER.map(t => `<section><h2>${TOP[t]}</h2><dl class="card">${CARDS.filter(c => c.t === t).map(c => `<div data-s="${esc(plain(TOP[t] + ' ' + c.f + ' ' + c.b))}"><dt>${c.f}</dt><dd>${c.b}</dd></div>`).join('')}</dl></section>`).join('')}`;
   },
 };
-const plain = h => h.replace(/<[^>]+>/g, ' ').replace(/&\w+;/g, ' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').toLowerCase();
+const plain = h => h.replace(/<[^>]+>/g, ' ').replace(/&\w+;/g, ' ').normalize('NFD').replace(/[\u0300-\u036f\u2060]/g, '').replace(/\s+/g, ' ').toLowerCase();
 function find(text) {
   const w = plain(text).split(' ').filter(Boolean); let n = 0;
   $$('#main [data-s]').forEach(e => { const hit = w.every(x => e.dataset.s.includes(x)); e.hidden = !hit; n += hit; });
@@ -116,7 +118,7 @@ function route() {
 }
 
 // ---------- formulas in a serif face: finds the runs of maths inside a sentence and wraps them in <span class="m"> ----------
-const ATOM = 'sup,sub,.fr,.pbsq,.pbar,.pbcv,.pbint,.pbl,.pbbin', SKIP = 'svg,button.key,.m,.mk,input,h1,h2,.row,.lname,.where,.btn';
+const ATOM = 'sup,sub,.fr,.pbsq,.pbar,.pbcv,.pbint,.pbl,.pbbin', SKIP = 'svg,.live,.src,button.key,.m,.mk,input,h1,h2,.row,.lname,.where,.btn';
 const SURE = /[=<>≤≥≠≈∈∩∪×·→⇔⊥±√∞∫Σ′″λμθσπℓℝ²³|~]|^[−+]$|^[(\[−]*\d[\d.]*[a-zA-Z(]|^[(\[−]*[b-zB-HJ-Z][)\]′]*$|^\(?(ln|log|cos|sin|dx|mx|ax|bx|kx|nd|np|ac|uv)$|[a-zA-Z]\(|^e$/, MAYBE = /^[(\[−]*(\d[\d.,]*|[aAx-z]|∅)[)\],%]*$/, NOT = /^\([a-d]\)$|^\d+(st|nd|rd|th)$|^\d+[A-Za-z]{2,}/;
 function maths(root) {
   for (const box of [root, ...$$('*', root)]) {
@@ -205,11 +207,11 @@ const steps = list => `<ol class="steps">${list.map(s => `<li>${s}</li>`).join('
 const facts = cs => `<dl class="card">${cs.map(c => `<div><dt>${c.f}</dt><dd>${c.b}</dd></div>`).join('')}</dl>`;
 
 const DRAW = {
-  idea() { const { l, h, i } = cur; show(`${where(l.t, `lesson ${lessonsOf(l.t).indexOf(l) + 1}`)}${i ? `<p class="lname">${l.n}</p>` : `<h1>${l.n}</h1>`}<div class="idea"><p>${h}</p></div>`, NEXT()); on('ok', cont); },
+  idea() { const { l, h, i } = cur; show(`${where(l.t, `lesson ${lessonsOf(l.t).indexOf(l) + 1}`)}${i ? `<p class="lname">${l.n}</p>` : `<h1>${l.n}</h1>`}<div class="idea">${h}</div>`, NEXT()); on('ok', cont); $$('[data-slider]', stage).forEach(slider); },
   facts() { const { l } = cur; show(`${where(l.t, 'learn these')}<h1>${l.n}</h1>${facts(l.c.map(c => CARD[c]))}`, NEXT()); on('ok', cont); },
   trap() { const { l } = cur; show(`${where(l.t, 'watch out')}<div class="trap"><h2>Common mistake</h2><p>${l.trap}</p></div>`, NEXT(l.d.length ? 'Now you try' : 'Test me')); on('ok', cont); },
   watch() {
-    const { g } = cur, o = g.make(); show(`${where(g.t, 'worked example')}<div class="sheet qtext">${o.q}</div><p class="sub">Think of the first move before you open each step.</p><ol class="steps" aria-live="polite"></ol>`, '');
+    const { g } = cur, o = cur.o || g.make(); show(`${where(g.t, 'worked example')}${o.src ? `<p class="src">${o.src}</p>` : ''}<div class="sheet qtext">${o.q}</div><p class="sub">Think of the first move before you open each step.</p><ol class="steps" aria-live="polite"></ol>`, '');
     let i = 0; const list = $('.steps', stage);
     const more = () => { list.insertAdjacentHTML('beforeend', `<li>${o.sol[i++]}</li>`); maths(list.lastElementChild); list.lastElementChild.scrollIntoView({ block: 'nearest' }); draw(); };
     const draw = () => { dock.innerHTML = i < o.sol.length ? `<button class="btn main" type="button" id="step">${i ? 'Next step' : 'First step'}</button>` : NEXT(); if (i < o.sol.length) on('step', more); else on('ok', cont); };
@@ -265,6 +267,21 @@ function typeset(src) {
     return die();
   };
   const h = expr(); if (i < t.length) die(); return h;
+}
+
+// ---------- the point of inflection you can move: f(x) = x³ − 3x² + 2 with its tangent, and f′ under it ----------
+function slider(box) {
+  const f = x => x ** 3 - 3 * x * x + 2, d = x => 3 * x * x - 6 * x, X = x => 12 + (x + 1.4) / 4.8 * 316, Y = y => 125 - y * 30, D = y => 285 - y * 7, r = x => (Math.round(x * 100) / 100 + 0).toString().replace('-', '−');
+  const path = (g, h) => Array.from({ length: 97 }, (_, i) => { const x = -1.4 + i * .05; return (i ? 'L' : 'M') + X(x).toFixed(1) + ' ' + h(g(x)).toFixed(1); }).join('');
+  box.innerHTML = `<svg class="fig" viewBox="0 0 340 320" aria-hidden="true"><path d="M3 125H337M3 285H337" class="ax"/><path d="${path(f, Y)}" class="c1"/><path d="${path(d, D)}" class="c2"/><path id="tan" class="c2"/><path id="up" class="ax"/><circle id="p1" r="7"/><circle id="p2" r="6"/><text x="6" y="20" class="t1">f</text><text x="42" y="222" class="t2">f′, the slope</text></svg>
+  <label for="sx">Move the point</label><input id="sx" type="range" min="-1" max="3" step="0.05" value="0"><div class="live" role="status"></div>`;
+  const draw = () => {
+    const x = +$('#sx').value, m = d(x), w = .75 / Math.hypot(1, m * .45), at = (id, k, v) => $(id, box).setAttribute(k, v), poi = Math.abs(x - 1) < .01, top = Math.abs(x) < .01, low = Math.abs(x - 2) < .01;
+    at('#tan', 'd', `M${X(x - w)} ${Y(f(x) - m * w)}L${X(x + w)} ${Y(f(x) + m * w)}`); at('#up', 'd', `M${X(x)} ${Y(f(x))}V${D(m)}`);
+    at('#p1', 'cx', X(x)); at('#p1', 'cy', Y(f(x))); at('#p2', 'cx', X(x)); at('#p2', 'cy', D(m));
+    $('.live', box).innerHTML = `<p><b>x = ${r(x)}</b>, slope f′ = <b>${r(m)}</b>, f″ = <b>${r(6 * x - 6)}</b></p><p>${poi ? '<b>Point of inflection.</b> f″ changes from − to +. The slope has its smallest value, −3.' : top ? '<b>Maximum.</b> The slope is 0, and it changes from + to −.' : low ? '<b>Minimum.</b> The slope is 0, and it changes from − to +.' : `The graph goes ${m > 0 ? 'up' : 'down'}. ${x < 1 ? 'Concave down: the slope is decreasing.' : 'Concave up: the slope is increasing.'}`}</p>`;
+  };
+  $('#sx').addEventListener('input', draw); draw();
 }
 
 // ---------- questions with typed answers ----------
@@ -325,7 +342,7 @@ function solution(head) { // the reason follows every answer, right or wrong, an
 // ---------- exam questions: open a line, say how many of its marks you had, and the score is saved ----------
 function drawQ() {
   const { q } = cur; let i = 0, got = 0, seen = 0;
-  show(`${where(q.t, `${s1(q.m, 'mark')}, ${q.calc ? 'calculator' : 'no calculator'}`)}<h1>${q.n}</h1><div class="sheet qtext">${q.q}</div><p class="sub">Work it out on paper first.</p><ol class="steps" aria-live="polite"></ol>`, '');
+  show(`${where(q.t, `${s1(q.m, 'mark')}, ${q.calc ? 'calculator' : 'no calculator'}`)}<h1>${q.n}</h1>${q.src ? `<p class="src">${q.src}</p>` : ''}<div class="sheet qtext">${q.q}</div><p class="sub">Work it out on paper first.</p><ol class="steps" aria-live="polite"></ol>`, '');
   const list = $('.steps', stage);
   const open = () => { list.insertAdjacentHTML('beforeend', `<li>${q.s[i][0]}</li>`); maths(list.lastElementChild); list.lastElementChild.scrollIntoView({ block: 'nearest' }); ask(); };
   const line = () => { if (i < q.s.length) { dock.innerHTML = `<button class="btn main" type="button" id="step">${i ? 'Next line' : 'I have an answer. Open the first line'}</button>`; on('step', open); } else done(); };
