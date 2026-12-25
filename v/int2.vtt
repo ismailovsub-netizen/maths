@@ -1,0 +1,133 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.155
+Definite integrals.
+
+00:00:01.495 --> 00:00:06.768
+You will learn what a definite integral measures, how to calculate it, and which rules it follows.
+
+00:00:07.938 --> 00:00:10.614
+We want the area under this curve from one to three.
+
+00:00:11.034 --> 00:00:14.268
+Divide the region into rectangles and add their areas.
+
+00:00:14.608 --> 00:00:17.363
+With two rectangles, the total is not exact.
+
+00:00:17.783 --> 00:00:22.416
+With more and thinner rectangles, the total gets closer and closer to one number.
+
+00:00:22.836 --> 00:00:26.190
+That number is the definite integral of f from a to b.
+
+00:00:26.610 --> 00:00:31.344
+If f is not negative on the interval, the integral is the area under the curve.
+
+00:00:32.514 --> 00:00:34.200
+Use a primitive capital F.
+
+00:00:34.540 --> 00:00:37.337
+The integral is F of b, minus F of a.
+
+00:00:37.757 --> 00:00:39.408
+For x squared from one to three:
+
+00:00:39.628 --> 00:00:41.720
+the primitive is x cubed over three.
+
+00:00:42.140 --> 00:00:43.204
+Upper limit first:
+
+00:00:43.424 --> 00:00:44.851
+twenty-seven over three.
+
+00:00:45.191 --> 00:00:46.846
+Then subtract the lower limit:
+
+00:00:47.066 --> 00:00:48.075
+one over three.
+
+00:00:48.415 --> 00:00:50.432
+The result is twenty-six over three.
+
+00:00:51.602 --> 00:00:55.739
+With plus c, c appears twice, once with each sign, and it cancels.
+
+00:00:56.079 --> 00:00:58.118
+So leave it out in a definite integral.
+
+00:00:59.288 --> 00:01:01.198
+Two neighbouring intervals can be added:
+
+00:01:01.418 --> 00:01:04.965
+from a to b, plus from b to c, equals from a to c.
+
+00:01:05.385 --> 00:01:07.760
+If you swap the limits, the sign changes.
+
+00:01:08.930 --> 00:01:14.523
+The mean value of f from a to b is the integral divided by the length of the interval.
+
+00:01:14.943 --> 00:01:18.980
+Here the area is six, and the length is three, so the mean value is two.
+
+00:01:19.320 --> 00:01:23.902
+The rectangle with height two has the same area as the region under the curve.
+
+00:01:25.072 --> 00:01:27.262
+Losing a minus sign at the lower limit.
+
+00:01:27.682 --> 00:01:29.753
+Put the whole lower value in brackets.
+
+00:01:30.093 --> 00:01:33.873
+Minus minus three is plus three, so the result is minus one.
+
+00:01:35.043 --> 00:01:36.094
+Exam question.
+
+00:01:36.434 --> 00:01:41.391
+Calculate the integral from zero to four of root two x plus one, minus one.
+
+00:01:41.811 --> 00:01:43.256
+Write the root as a power.
+
+00:01:43.676 --> 00:01:46.588
+Add one to the power, and divide by three halves.
+
+00:01:46.928 --> 00:01:50.550
+The inside is two x plus one, so also divide by two.
+
+00:01:50.890 --> 00:01:52.468
+Three halves times two is three.
+
+00:01:52.888 --> 00:01:53.665
+Upper limit:
+
+00:01:53.885 --> 00:01:56.082
+nine to the three halves is twenty-seven.
+
+00:01:56.422 --> 00:01:59.059
+A third of that is nine, minus four is five.
+
+00:01:59.479 --> 00:02:00.322
+Lower limit:
+
+00:02:00.542 --> 00:02:01.330
+one third.
+
+00:02:01.750 --> 00:02:04.273
+Five minus one third is fourteen thirds.
+
+00:02:05.443 --> 00:02:06.122
+Remember:
+
+00:02:06.342 --> 00:02:09.319
+F of the upper limit minus F of the lower limit.
+
+00:02:09.739 --> 00:02:11.517
+Put the lower value in brackets.
+
+00:02:11.936 --> 00:02:14.701
+It is an area only where f is not negative.

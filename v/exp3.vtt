@@ -1,7 +1,7 @@
 WEBVTT
 
 00:00:00.000 --> 00:00:03.602
-Quadratic equations in e to the x, or in l n x.
+Quadratic equations in e to the x, or in ln x.
 
 00:00:03.942 --> 00:00:08.317
 You will learn how to recognise them and how to solve them with a substitution.
@@ -22,7 +22,7 @@ So this is a quadratic equation.
 The unknown is not x, but e to the x.
 
 00:00:23.698 --> 00:00:29.908
-In the same way, an equation with l n x squared and l n x is a quadratic in l n x.
+In the same way, an equation with ln x squared and ln x is a quadratic in ln x.
 
 00:00:31.078 --> 00:00:31.932
 Three steps.
@@ -31,7 +31,7 @@ Three steps.
 One:
 
 00:00:33.075 --> 00:00:36.862
-substitute capital X for e to the x, or for l n x.
+substitute capital X for e to the x, or for ln x.
 
 00:00:37.202 --> 00:00:37.733
 Two:
@@ -52,7 +52,7 @@ With capital X equal to e to the x, you must check the sign.
 e to the x equals two has one solution:
 
 00:00:51.497 --> 00:00:54.156
-the line meets the curve at x equals l n two.
+the line meets the curve at x equals ln two.
 
 00:00:54.576 --> 00:00:58.053
 e to the x equals minus one half has no solution.
@@ -61,13 +61,13 @@ e to the x equals minus one half has no solution.
 The whole curve is above the x-axis, so the line never meets it.
 
 00:01:02.560 --> 00:01:08.228
-With capital X equal to l n x, every value is possible, also a negative one.
+With capital X equal to ln x, every value is possible, also a negative one.
 
 00:01:08.568 --> 00:01:10.518
 Then x is e to the capital X.
 
 00:01:11.688 --> 00:01:16.444
-Solve l n x squared, minus four l n x, plus three, equals zero.
+Solve ln x squared, minus four ln x, plus three, equals zero.
 
 00:01:16.864 --> 00:01:18.517
 Substitute, and factorise.
@@ -79,7 +79,7 @@ Capital X is one or three.
 Go back to x:
 
 00:01:22.229 --> 00:01:27.045
-l n x equals one gives e, and l n x equals three gives e cubed.
+ln x equals one gives e, and ln x equals three gives e cubed.
 
 00:01:28.215 --> 00:01:31.293
 Sometimes the equation contains e to the minus x.
@@ -94,7 +94,7 @@ On the right, e to the minus x times e to the x is one.
 Now it is a quadratic in e to the x.
 
 00:01:40.827 --> 00:01:45.189
-The solutions are two and five, so x is l n two or l n five.
+The solutions are two and five, so x is ln two or ln five.
 
 00:01:46.359 --> 00:01:48.039
 Do not stop at capital X.
@@ -106,7 +106,7 @@ Capital X equals two is not the answer to the question.
 The question asks for x, so finish:
 
 00:01:54.634 --> 00:01:57.631
-e to the x equals two, x equals l n two.
+e to the x equals two, x equals ln two.
 
 00:01:58.051 --> 00:02:00.828
 And do not simply leave out a negative capital X.
@@ -139,7 +139,7 @@ So capital X is minus one third, or two.
 e to the x cannot be minus one third, because an exponential is always positive.
 
 00:02:31.889 --> 00:02:34.961
-e to the x equals two gives x equals l n two.
+e to the x equals two gives x equals ln two.
 
 00:02:36.131 --> 00:02:36.810
 Remember:

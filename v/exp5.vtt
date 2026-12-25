@@ -10,34 +10,34 @@ You will learn how to find an unknown power in any base, and when the inequality
 Three to the power x equals seven.
 
 00:00:11.616 --> 00:00:15.222
-Three is not e, but you can still take l n of both sides.
+Three is not e, but you can still take ln of both sides.
 
 00:00:15.642 --> 00:00:18.273
 By the third law, the power x comes in front.
 
 00:00:18.694 --> 00:00:21.616
-l n three is just a number, so divide by it.
+ln three is just a number, so divide by it.
 
 00:00:21.957 --> 00:00:24.066
 x is about 1.77.
 
 00:00:24.486 --> 00:00:29.412
-In general, if a to the x equals b, then x is l n b over l n a.
+In general, if a to the x equals b, then x is ln b over ln a.
 
 00:00:30.582 --> 00:00:32.934
 An inequality is solved in the same way.
 
 00:00:33.274 --> 00:00:36.468
-But when you divide by l n of a, you must know its sign.
+But when you divide by ln of a, you must know its sign.
 
 00:00:36.888 --> 00:00:39.446
-For numbers above one, l n is positive.
+For numbers above one, ln is positive.
 
 00:00:39.786 --> 00:00:43.078
-For numbers between zero and one, l n is negative.
+For numbers between zero and one, ln is negative.
 
 00:00:43.498 --> 00:00:48.057
-For example l n of 0.8 is about minus 0.22.
+For example ln of 0.8 is about minus 0.22.
 
 00:00:48.477 --> 00:00:51.187
 Dividing by a positive number keeps the sign.
@@ -52,10 +52,10 @@ From which whole number n is 0.8 to the power n less than 0.1?
 Each value is 80 percent of the one before.
 
 00:01:03.989 --> 00:01:05.533
-Take l n of both sides.
+Take ln of both sides.
 
 00:01:05.874 --> 00:01:09.792
-l n of 0.8 is negative, so the sign reverses.
+ln of 0.8 is negative, so the sign reverses.
 
 00:01:10.132 --> 00:01:11.975
 n is greater than 10.3.
@@ -67,7 +67,7 @@ n is a whole number, so the first one is eleven.
 This is the usual mistake:
 
 00:01:18.189 --> 00:01:21.669
-dividing by l n of 0.8 and keeping the sign.
+dividing by ln of 0.8 and keeping the sign.
 
 00:01:22.089 --> 00:01:23.200
 Check it with a number.
@@ -106,10 +106,10 @@ The mass must be less than 0.5.
 Divide by 2.4.
 
 00:02:00.178 --> 00:02:01.062
-Take l n.
+Take ln.
 
 00:02:01.402 --> 00:02:05.642
-l n of 0.85 is negative, so the sign reverses.
+ln of 0.85 is negative, so the sign reverses.
 
 00:02:05.982 --> 00:02:08.316
 The result is about 9.65.
@@ -124,10 +124,10 @@ the mass is below half a gram after about 9.65 years, so during the tenth year.
 Remember:
 
 00:02:17.846 --> 00:02:20.645
-for an unknown power, take l n of both sides.
+for an unknown power, take ln of both sides.
 
 00:02:21.065 --> 00:02:26.286
-If the base is between zero and one, its l n is negative and the sign reverses.
+If the base is between zero and one, its ln is negative and the sign reverses.
 
 00:02:26.706 --> 00:02:29.202
 Test one value, and answer with a sentence.

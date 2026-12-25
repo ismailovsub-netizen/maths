@@ -1,0 +1,220 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.360
+The full function study.
+
+00:00:01.700 --> 00:00:07.284
+You will learn the fixed order of question B1, and do a complete study from the domain to the sketch.
+
+00:00:08.454 --> 00:00:09.536
+Study the function.
+
+00:00:09.876 --> 00:00:12.346
+This question is worth about twenty marks.
+
+00:00:12.686 --> 00:00:14.342
+Always work in the same order.
+
+00:00:14.682 --> 00:00:15.265
+One:
+
+00:00:15.485 --> 00:00:16.207
+the domain.
+
+00:00:16.547 --> 00:00:17.735
+Where does f exist?
+
+00:00:18.075 --> 00:00:18.606
+Two:
+
+00:00:18.826 --> 00:00:20.701
+the limits at the ends of the domain.
+
+00:00:21.041 --> 00:00:22.406
+They give the asymptotes.
+
+00:00:22.746 --> 00:00:23.339
+Three:
+
+00:00:23.559 --> 00:00:24.470
+the intercepts.
+
+00:00:24.890 --> 00:00:25.442
+Four:
+
+00:00:25.662 --> 00:00:29.414
+f prime and its sign, for increasing, decreasing and extrema.
+
+00:00:29.754 --> 00:00:30.373
+Five:
+
+00:00:30.593 --> 00:00:34.819
+f double prime and its sign, for the concavity and points of inflection.
+
+00:00:35.159 --> 00:00:35.775
+Six:
+
+00:00:35.995 --> 00:00:38.767
+the sketch, with every point and asymptote labelled.
+
+00:00:39.937 --> 00:00:40.988
+Exam question.
+
+00:00:41.328 --> 00:00:45.668
+Study f of x equals x plus one, times e to the minus x:
+
+00:00:45.888 --> 00:00:49.103
+intercepts, limits, maximum and point of inflection.
+
+00:00:49.443 --> 00:00:50.684
+Then sketch the graph.
+
+00:00:51.104 --> 00:00:52.414
+Step one, the domain.
+
+00:00:52.754 --> 00:00:56.466
+A polynomial times an exponential exists for every x.
+
+00:00:56.886 --> 00:00:57.797
+The intercepts.
+
+00:00:58.137 --> 00:01:02.361
+f of zero is one times one, so the graph passes through zero, one.
+
+00:01:02.701 --> 00:01:08.030
+f of x is zero when x plus one is zero, because the exponential is never zero.
+
+00:01:08.370 --> 00:01:09.866
+So minus one, zero.
+
+00:01:11.036 --> 00:01:12.292
+At minus infinity:
+
+00:01:12.512 --> 00:01:18.069
+x plus one tends to minus infinity, and e to the minus x tends to plus infinity.
+
+00:01:18.409 --> 00:01:20.493
+The product tends to minus infinity.
+
+00:01:20.913 --> 00:01:22.931
+At plus infinity, write a fraction.
+
+00:01:23.271 --> 00:01:27.378
+The exponential grows faster than x plus one, so the limit is zero.
+
+00:01:27.798 --> 00:01:32.459
+So y equals zero is a horizontal asymptote, on the right side only.
+
+00:01:33.629 --> 00:01:34.470
+Product rule.
+
+00:01:34.810 --> 00:01:38.381
+u prime is one, v prime is minus e to the minus x.
+
+00:01:38.801 --> 00:01:39.669
+Factorise:
+
+00:01:39.889 --> 00:01:42.503
+one minus x minus one is minus x.
+
+00:01:42.923 --> 00:01:44.893
+It is zero at x equals zero.
+
+00:01:45.233 --> 00:01:47.770
+Before zero, minus x is positive.
+
+00:01:48.110 --> 00:01:49.940
+After zero, it is negative.
+
+00:01:50.360 --> 00:01:51.588
+From plus to minus:
+
+00:01:51.808 --> 00:01:53.391
+a maximum at zero, one.
+
+00:01:54.561 --> 00:01:58.912
+Differentiate minus x e to the minus x, again with the product rule.
+
+00:01:59.252 --> 00:02:00.117
+Factorise.
+
+00:02:00.537 --> 00:02:05.114
+It is zero at x equals one, negative before and positive after.
+
+00:02:05.454 --> 00:02:06.639
+The sign changes.
+
+00:02:07.059 --> 00:02:10.558
+f of one is two over e, about 0.74.
+
+00:02:10.898 --> 00:02:13.339
+The point of inflection is one, two over e.
+
+00:02:14.509 --> 00:02:15.704
+Now draw what you know.
+
+00:02:16.044 --> 00:02:20.716
+The intercepts, the maximum, the point of inflection, and the asymptote on the right.
+
+00:02:21.136 --> 00:02:22.144
+Then connect them.
+
+00:02:22.484 --> 00:02:26.706
+Up from minus infinity, through minus one, zero, to the maximum.
+
+00:02:27.046 --> 00:02:32.041
+Then down, with a change of concavity at x equals one, towards the x-axis.
+
+00:02:32.460 --> 00:02:34.630
+Label every point and the asymptote.
+
+00:02:34.969 --> 00:02:36.274
+Labels earn marks.
+
+00:02:37.444 --> 00:02:38.816
+A typical last part:
+
+00:02:39.036 --> 00:02:44.008
+show that f of x equals k has exactly one solution between a and b.
+
+00:02:44.428 --> 00:02:47.365
+f of a is below k, and f of b is above it.
+
+00:02:47.704 --> 00:02:50.959
+f is continuous, so it takes every value in between:
+
+00:02:51.179 --> 00:02:52.444
+at least one solution.
+
+00:02:52.864 --> 00:02:56.671
+And f only increases, so it cannot come back to the same value:
+
+00:02:56.891 --> 00:02:57.718
+at most one.
+
+00:02:58.058 --> 00:02:58.715
+Together:
+
+00:02:58.935 --> 00:02:59.953
+exactly one.
+
+00:03:01.123 --> 00:03:03.094
+Do not write a result without the reason.
+
+00:03:03.514 --> 00:03:04.759
+Write the sign change:
+
+00:03:04.979 --> 00:03:10.732
+f prime changes from plus to minus at zero, so f has a local maximum at zero, one.
+
+00:03:11.902 --> 00:03:12.972
+Remember the order:
+
+00:03:13.192 --> 00:03:17.430
+domain, limits, intercepts, first derivative, second derivative, sketch.
+
+00:03:17.850 --> 00:03:20.917
+Factorise both derivatives, and use a sign table.
+
+00:03:21.337 --> 00:03:25.204
+Give points with both coordinates, and asymptotes as equations.

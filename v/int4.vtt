@@ -1,0 +1,160 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:00.871
+Two patterns:
+
+00:00:01.091 --> 00:00:03.722
+u prime over u, and u prime e to the u.
+
+00:00:04.062 --> 00:00:09.789
+You will learn to recognise them, to correct a missing number, and to use them in a definite integral.
+
+00:00:10.959 --> 00:00:13.463
+Differentiate ln of u with the chain rule.
+
+00:00:13.802 --> 00:00:15.265
+You get u prime over u.
+
+00:00:15.685 --> 00:00:17.178
+Differentiate e to the u.
+
+00:00:17.518 --> 00:00:19.426
+You get u prime times e to the u.
+
+00:00:19.846 --> 00:00:23.386
+Read these in the opposite direction, and you have two primitives.
+
+00:00:24.556 --> 00:00:28.486
+Look for a function u whose derivative is also in the expression.
+
+00:00:28.826 --> 00:00:31.611
+In a fraction, try u equals the denominator.
+
+00:00:31.951 --> 00:00:34.211
+With e, try u equals the exponent.
+
+00:00:34.631 --> 00:00:37.860
+Then calculate u prime, and compare it with what is there.
+
+00:00:38.280 --> 00:00:39.126
+For example:
+
+00:00:39.346 --> 00:00:41.284
+two x over x squared plus nine.
+
+00:00:41.624 --> 00:00:44.916
+u is x squared plus nine, and u prime is two x.
+
+00:00:45.256 --> 00:00:47.028
+That is exactly the numerator.
+
+00:00:47.448 --> 00:00:52.299
+No modulus is needed here, because x squared plus nine is always positive.
+
+00:00:53.469 --> 00:00:55.473
+Now x over x squared plus nine.
+
+00:00:55.813 --> 00:00:58.290
+u prime is two x, but there is only x.
+
+00:00:58.630 --> 00:01:00.013
+A factor two is missing.
+
+00:01:00.433 --> 00:01:03.617
+Multiply by two inside, and by one half outside.
+
+00:01:03.957 --> 00:01:05.355
+The value stays the same.
+
+00:01:05.775 --> 00:01:07.056
+Now the pattern fits.
+
+00:01:08.226 --> 00:01:09.880
+x times e to the x squared.
+
+00:01:10.220 --> 00:01:12.876
+u is x squared, and u prime is two x.
+
+00:01:13.216 --> 00:01:15.128
+Again, the factor two is missing.
+
+00:01:15.548 --> 00:01:17.797
+The primitive is one half e to the x squared.
+
+00:01:18.967 --> 00:01:20.333
+Correcting a missing x.
+
+00:01:20.673 --> 00:01:24.244
+You can move only numbers through the integral sign, never x.
+
+00:01:24.664 --> 00:01:27.685
+If a factor x is missing, the pattern does not work.
+
+00:01:28.025 --> 00:01:29.183
+Use another method.
+
+00:01:30.353 --> 00:01:31.404
+Exam question.
+
+00:01:31.744 --> 00:01:38.969
+Calculate exactly the integral from zero to ln four, of three e to the x, over e to the x plus two.
+
+00:01:39.389 --> 00:01:42.686
+Take u equals the denominator, e to the x plus two.
+
+00:01:43.026 --> 00:01:44.594
+u prime is e to the x.
+
+00:01:44.934 --> 00:01:47.241
+So the numerator is three times u prime.
+
+00:01:47.661 --> 00:01:49.582
+The primitive is three ln of u.
+
+00:01:50.002 --> 00:01:50.779
+Upper limit:
+
+00:01:50.999 --> 00:01:52.641
+e to the ln four is four.
+
+00:01:52.981 --> 00:01:54.382
+Four plus two is six.
+
+00:01:54.722 --> 00:01:55.565
+Lower limit:
+
+00:01:55.785 --> 00:01:57.144
+e to the zero is one.
+
+00:01:57.484 --> 00:01:58.795
+One plus two is three.
+
+00:01:59.215 --> 00:02:01.597
+Three ln six minus three ln three.
+
+00:02:01.937 --> 00:02:05.494
+A difference of logarithms is the logarithm of the quotient:
+
+00:02:05.714 --> 00:02:07.109
+six over three is two.
+
+00:02:07.529 --> 00:02:09.236
+The answer is three ln two.
+
+00:02:10.406 --> 00:02:13.155
+Three ln two is about 2.08.
+
+00:02:13.495 --> 00:02:16.372
+That is this area, between zero and ln four.
+
+00:02:17.542 --> 00:02:18.221
+Remember:
+
+00:02:18.441 --> 00:02:20.441
+u prime over u gives ln of u.
+
+00:02:20.861 --> 00:02:23.588
+u prime times e to the u gives e to the u.
+
+00:02:24.008 --> 00:02:26.986
+You can correct a missing number, but not a missing x.

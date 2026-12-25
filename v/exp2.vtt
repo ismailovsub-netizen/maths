@@ -16,7 +16,7 @@ log base two of eight is three, because two to the power three is eight.
 log base five of one over twenty-five is minus two, because five to the power minus two is one over twenty-five.
 
 00:00:25.434 --> 00:00:27.581
-l n is the logarithm with base e.
+ln is the logarithm with base e.
 
 00:00:27.921 --> 00:00:29.939
 log without a base means base ten.
@@ -28,10 +28,10 @@ A logarithm is a power, so the laws come from the rules for powers.
 When you multiply, the powers add.
 
 00:00:37.840 --> 00:00:43.114
-l n three is about 1.10, l n four is about 1.39.
+ln three is about 1.10, ln four is about 1.39.
 
 00:00:43.454 --> 00:00:48.948
-Together they are 2.48, which is l n of twelve, because three times four is twelve.
+Together they are 2.48, which is ln of twelve, because three times four is twelve.
 
 00:00:50.118 --> 00:00:50.874
 First law.
@@ -55,16 +55,16 @@ A number in front becomes a power.
 They work in every base, and in both directions.
 
 00:01:06.156 --> 00:01:07.703
-Your calculator has l n.
+Your calculator has ln.
 
 00:01:08.043 --> 00:01:10.126
 Use it for a logarithm in any base:
 
 00:01:10.346 --> 00:01:12.957
-divide l n of x by l n of the base.
+divide ln of x by ln of the base.
 
 00:01:13.377 --> 00:01:20.386
-For example, log base four of sixty-three is l n sixty-three over l n four, about 2.99.
+For example, log base four of sixty-three is ln sixty-three over ln four, about 2.99.
 
 00:01:20.806 --> 00:01:23.798
 That is reasonable, because four cubed is sixty-four.
@@ -76,13 +76,13 @@ There is no law for the logarithm of a sum.
 Test it with a equals one and b equals one.
 
 00:01:30.786 --> 00:01:34.123
-The left side is l n two, about 0.69.
+The left side is ln two, about 0.69.
 
 00:01:34.463 --> 00:01:35.788
 The right side is zero.
 
 00:01:36.208 --> 00:01:41.036
-Also, l n a divided by l n b is not l n of a over b.
+Also, ln a divided by ln b is not ln of a over b.
 
 00:01:42.206 --> 00:01:43.527
 Exam-style question.

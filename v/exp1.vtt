@@ -1,7 +1,7 @@
 WEBVTT
 
 00:00:00.000 --> 00:00:01.338
-What e and l n mean.
+What e and ln mean.
 
 00:00:01.678 --> 00:00:07.022
 You will learn what each one is, how their graphs are related, and how to solve an equation with e.
@@ -58,22 +58,22 @@ The answer is about 1.61.
 This power is called the natural logarithm of five.
 
 00:01:03.690 --> 00:01:08.564
-In general, l n of a is the power you must raise e to in order to get a.
+In general, ln of a is the power you must raise e to in order to get a.
 
 00:01:09.734 --> 00:01:11.544
-l n reverses e to the x.
+ln reverses e to the x.
 
 00:01:11.964 --> 00:01:16.322
-If one, e is on the first graph, then e, one is on the graph of l n.
+If one, e is on the first graph, then e, one is on the graph of ln.
 
 00:01:16.742 --> 00:01:22.285
-So the graph of l n is the reflection of e to the x in the line y equals x.
+So the graph of ln is the reflection of e to the x in the line y equals x.
 
 00:01:22.705 --> 00:01:25.146
 One function after the other gives x back.
 
 00:01:25.566 --> 00:01:32.022
-l n of a exists only when a is positive, because e to a power is never zero or negative.
+ln of a exists only when a is positive, because e to a power is never zero or negative.
 
 00:01:33.192 --> 00:01:35.594
 When x is in the power, there are three steps.
@@ -88,7 +88,7 @@ get the exponential alone.
 Two:
 
 00:01:39.296 --> 00:01:40.841
-take l n of both sides.
+take ln of both sides.
 
 00:01:41.181 --> 00:01:41.774
 Three:
@@ -100,7 +100,7 @@ solve for x.
 For example, e to the two x equals seven.
 
 00:01:46.356 --> 00:01:48.815
-Taking l n on the left leaves two x.
+Taking ln on the left leaves two x.
 
 00:01:49.155 --> 00:01:50.408
 Then divide by two.
@@ -109,7 +109,7 @@ Then divide by two.
 This is the exact answer.
 
 00:01:53.398 --> 00:01:55.685
-Do not take l n of each term separately.
+Do not take ln of each term separately.
 
 00:01:56.105 --> 00:01:57.220
 This line is wrong.
@@ -118,7 +118,7 @@ This line is wrong.
 The logarithm of a difference is not the difference of the logarithms.
 
 00:02:01.978 --> 00:02:05.267
-Move the five first, then take l n of the whole right side.
+Move the five first, then take ln of the whole right side.
 
 00:02:06.437 --> 00:02:08.209
 Here is an exam-style question.
@@ -136,7 +136,7 @@ First isolate the exponential.
 Add five, then divide by four.
 
 00:02:18.570 --> 00:02:20.114
-Take l n of both sides.
+Take ln of both sides.
 
 00:02:20.455 --> 00:02:22.480
 On the left, only the power remains.
@@ -160,7 +160,7 @@ Remember:
 e to the x is always positive.
 
 00:02:32.896 --> 00:02:35.470
-l n of a is the power of e that gives a.
+ln of a is the power of e that gives a.
 
 00:02:35.890 --> 00:02:39.189
-To solve, isolate the exponential, then take l n.
+To solve, isolate the exponential, then take ln.

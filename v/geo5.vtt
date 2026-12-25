@@ -1,0 +1,142 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.111
+Lines in space.
+
+00:00:01.451 --> 00:00:08.758
+You will learn how to write the equation of a line in three ways, how to test a point, and how to find the angle between two lines.
+
+00:00:09.927 --> 00:00:11.712
+A line is fixed by two things:
+
+00:00:11.931 --> 00:00:14.722
+one point A on it, and a direction vector d.
+
+00:00:15.142 --> 00:00:17.384
+Start at A, and add a multiple of d.
+
+00:00:17.724 --> 00:00:19.828
+The number lambda says how many times.
+
+00:00:20.248 --> 00:00:23.092
+Every value of lambda gives one point of the line.
+
+00:00:23.432 --> 00:00:26.636
+Negative values give the points on the other side of A.
+
+00:00:27.056 --> 00:00:29.361
+This is the vector equation of the line.
+
+00:00:29.781 --> 00:00:34.052
+For a line through two points A and B, the direction is the vector A B.
+
+00:00:35.222 --> 00:00:36.188
+Take this line.
+
+00:00:36.608 --> 00:00:38.072
+Read each row separately.
+
+00:00:38.412 --> 00:00:40.376
+These are the parametric equations.
+
+00:00:40.796 --> 00:00:42.337
+Solve each row for lambda.
+
+00:00:42.677 --> 00:00:44.221
+All three results are equal.
+
+00:00:44.561 --> 00:00:46.345
+This is the Cartesian form.
+
+00:00:46.765 --> 00:00:50.980
+The denominators are the direction, and the subtracted numbers are the point.
+
+00:00:52.150 --> 00:00:54.385
+Is seven, two, zero on this line?
+
+00:00:54.725 --> 00:00:56.415
+Find lambda from the first row:
+
+00:00:56.635 --> 00:00:59.506
+one plus three lambda is seven, so lambda is two.
+
+00:00:59.926 --> 00:01:02.083
+The same lambda must fit the other rows.
+
+00:01:02.423 --> 00:01:03.704
+y is two, correct.
+
+00:01:04.045 --> 00:01:06.422
+z is two minus two, zero, correct.
+
+00:01:06.762 --> 00:01:08.265
+So the point is on the line.
+
+00:01:08.685 --> 00:01:11.839
+If one row does not fit, the point is not on the line.
+
+00:01:13.009 --> 00:01:15.243
+The position of the lines does not matter.
+
+00:01:15.583 --> 00:01:17.470
+Use only the direction vectors.
+
+00:01:17.890 --> 00:01:21.208
+It is the formula of the dot product, with a modulus.
+
+00:01:21.548 --> 00:01:25.773
+The modulus gives the acute angle, between zero and ninety degrees.
+
+00:01:26.943 --> 00:01:30.753
+Using the two points of a line in the equation, without subtracting.
+
+00:01:31.173 --> 00:01:33.284
+The second vector must be a direction:
+
+00:01:33.504 --> 00:01:34.480
+b minus a.
+
+00:01:35.650 --> 00:01:36.701
+Exam question.
+
+00:01:37.041 --> 00:01:40.072
+A is three, one, zero, and T is two, three, five.
+
+00:01:40.412 --> 00:01:43.051
+Find a vector equation of the line A T.
+
+00:01:43.391 --> 00:01:45.430
+Is the point one, five, ten on it?
+
+00:01:45.850 --> 00:01:47.559
+The direction is T minus A.
+
+00:01:47.979 --> 00:01:48.955
+The point is A.
+
+00:01:49.479 --> 00:01:51.111
+For P, use the first row:
+
+00:01:51.331 --> 00:01:54.060
+three minus lambda is one, so lambda is two.
+
+00:01:54.480 --> 00:01:55.561
+Check the other rows:
+
+00:01:55.781 --> 00:01:58.974
+one plus four is five, and zero plus ten is ten.
+
+00:01:59.314 --> 00:02:01.253
+Both fit, so P is on the line.
+
+00:02:02.423 --> 00:02:03.102
+Remember:
+
+00:02:03.322 --> 00:02:05.784
+a line needs one point and one direction.
+
+00:02:06.204 --> 00:02:09.857
+To test a point, find lambda from one row and check the others.
+
+00:02:10.277 --> 00:02:14.235
+For the angle between lines, use the two directions and a modulus.

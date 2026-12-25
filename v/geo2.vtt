@@ -1,0 +1,133 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.042
+The dot product.
+
+00:00:01.382 --> 00:00:07.555
+You will learn how to calculate it, how it shows that two vectors are perpendicular, and how to find an angle.
+
+00:00:08.725 --> 00:00:12.642
+Multiply the components in the same row, and add the three results.
+
+00:00:13.062 --> 00:00:13.908
+For example:
+
+00:00:14.128 --> 00:00:18.229
+two times one, plus three times minus one, plus one times four.
+
+00:00:18.569 --> 00:00:20.668
+That is two minus three plus four, three.
+
+00:00:21.088 --> 00:00:23.123
+The result is a number, not a vector.
+
+00:00:24.293 --> 00:00:28.003
+The dot product depends on the angle theta between the vectors.
+
+00:00:28.343 --> 00:00:32.654
+It equals the length of u, times the length of v, times cosine theta.
+
+00:00:33.074 --> 00:00:35.529
+Watch the value while the angle increases.
+
+00:00:35.869 --> 00:00:38.088
+Below ninety degrees, it is positive.
+
+00:00:38.428 --> 00:00:40.826
+At ninety degrees it is exactly zero.
+
+00:00:41.166 --> 00:00:43.426
+Above ninety degrees, it is negative.
+
+00:00:43.846 --> 00:00:45.209
+The most important case:
+
+00:00:45.429 --> 00:00:49.547
+the dot product is zero exactly when the vectors are perpendicular.
+
+00:00:49.967 --> 00:00:53.135
+You use this test in almost every geometry question.
+
+00:00:54.305 --> 00:00:56.611
+Solve the formula for cosine theta.
+
+00:00:56.951 --> 00:00:59.114
+Divide the dot product by the two lengths.
+
+00:00:59.534 --> 00:01:04.597
+For the angle at A in a triangle A B C, use the vectors A B and A C.
+
+00:01:04.937 --> 00:01:06.365
+Both must start at A.
+
+00:01:07.535 --> 00:01:11.108
+Using one vector that starts at A and one that ends at A.
+
+00:01:11.528 --> 00:01:14.329
+Then you get 180 degrees minus the angle.
+
+00:01:14.669 --> 00:01:17.317
+Both vectors must start at the vertex of the angle.
+
+00:01:18.487 --> 00:01:19.538
+Exam question.
+
+00:01:19.878 --> 00:01:21.548
+A is one, zero, zero.
+
+00:01:21.888 --> 00:01:23.279
+B is one, four, zero.
+
+00:01:23.619 --> 00:01:24.926
+T is three, two, four.
+
+00:01:25.266 --> 00:01:28.501
+Find the angle B A T to one decimal place.
+
+00:01:28.921 --> 00:01:31.870
+The angle is at A, so both vectors start at A.
+
+00:01:32.290 --> 00:01:33.349
+The dot product:
+
+00:01:33.569 --> 00:01:35.606
+zero plus eight plus zero, eight.
+
+00:01:36.026 --> 00:01:36.733
+The lengths:
+
+00:01:36.953 --> 00:01:40.656
+four, and root of four plus four plus sixteen, root twenty-four.
+
+00:01:41.076 --> 00:01:41.753
+Divide:
+
+00:01:41.973 --> 00:01:46.207
+eight over four root twenty-four is about 0.408.
+
+00:01:46.627 --> 00:01:49.990
+Use the inverse cosine, with the calculator in degrees.
+
+00:01:50.330 --> 00:01:52.720
+Theta is 65.9 degrees.
+
+00:01:53.890 --> 00:01:56.173
+The angle is smaller than ninety degrees.
+
+00:01:56.513 --> 00:01:58.620
+That fits the positive dot product.
+
+00:01:59.790 --> 00:02:00.469
+Remember:
+
+00:02:00.689 --> 00:02:02.661
+multiply row by row, and add.
+
+00:02:03.001 --> 00:02:04.320
+The result is a number.
+
+00:02:04.740 --> 00:02:06.324
+Zero means perpendicular.
+
+00:02:06.744 --> 00:02:11.653
+For an angle, divide by both lengths, and let both vectors start at the vertex.

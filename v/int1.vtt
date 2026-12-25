@@ -1,0 +1,169 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:00.762
+Primitives.
+
+00:00:01.102 --> 00:00:08.602
+You will learn what a primitive is, how to find one, how to find the constant c, and how to prove that a function is a primitive.
+
+00:00:09.772 --> 00:00:12.417
+Differentiate x squared, and you get two x.
+
+00:00:12.837 --> 00:00:14.619
+Now go in the opposite direction.
+
+00:00:14.959 --> 00:00:17.357
+Which function has the derivative two x?
+
+00:00:17.697 --> 00:00:18.494
+x squared.
+
+00:00:18.834 --> 00:00:21.094
+So x squared is a primitive of two x.
+
+00:00:21.514 --> 00:00:22.299
+In general:
+
+00:00:22.519 --> 00:00:26.444
+capital F is a primitive of f if the derivative of F is f.
+
+00:00:26.864 --> 00:00:29.755
+Finding a primitive is also called integrating.
+
+00:00:30.095 --> 00:00:31.443
+This is the notation:
+
+00:00:31.663 --> 00:00:34.283
+the integral sign, the function, and d x.
+
+00:00:35.453 --> 00:00:41.767
+x squared plus five also has the derivative two x, because the derivative of a constant is zero.
+
+00:00:42.107 --> 00:00:43.919
+So two x has many primitives.
+
+00:00:44.339 --> 00:00:46.642
+They are the same curve, moved up or down.
+
+00:00:46.982 --> 00:00:49.593
+At the same x, all of them have the same slope.
+
+00:00:51.462 --> 00:00:54.146
+We write plus c, where c can be any constant.
+
+00:00:55.316 --> 00:00:56.465
+For a power of x:
+
+00:00:56.685 --> 00:00:59.714
+add one to the power, then divide by the new power.
+
+00:01:00.134 --> 00:01:03.496
+For example, x cubed gives x to the four, over four.
+
+00:01:03.916 --> 00:01:05.130
+There is one exception:
+
+00:01:05.350 --> 00:01:06.376
+one over x.
+
+00:01:06.716 --> 00:01:09.814
+Its primitive is ln of the modulus of x.
+
+00:01:10.984 --> 00:01:14.324
+Write roots and fractions as powers before you integrate.
+
+00:01:14.664 --> 00:01:16.397
+Root x is x to the one half.
+
+00:01:16.737 --> 00:01:17.395
+Add one:
+
+00:01:17.615 --> 00:01:18.414
+three halves.
+
+00:01:18.754 --> 00:01:22.006
+Divide by three halves, so multiply by two thirds.
+
+00:01:22.426 --> 00:01:25.749
+There is no product rule and no quotient rule for integrals.
+
+00:01:26.089 --> 00:01:27.463
+Split a fraction first.
+
+00:01:27.883 --> 00:01:29.438
+Then integrate each term.
+
+00:01:30.608 --> 00:01:32.567
+Sometimes you know one point of F.
+
+00:01:32.907 --> 00:01:34.411
+Here, F of one is four.
+
+00:01:34.831 --> 00:01:35.886
+Substitute one:
+
+00:01:36.106 --> 00:01:38.647
+one plus c equals four, so c is three.
+
+00:01:39.290 --> 00:01:40.934
+Then write the complete function.
+
+00:01:42.104 --> 00:01:44.331
+Integrating a product factor by factor.
+
+00:01:44.751 --> 00:01:47.719
+Expand first, and integrate the sum term by term.
+
+00:01:48.889 --> 00:01:49.940
+Exam question.
+
+00:01:50.280 --> 00:02:00.962
+Prove that F of x equals minus x plus one, times e to the three minus x, is a primitive of f of x equals x times e to the three minus x.
+
+00:02:01.382 --> 00:02:02.871
+You do not have to integrate.
+
+00:02:03.211 --> 00:02:05.570
+Differentiate F, and show that you get f.
+
+00:02:05.990 --> 00:02:07.246
+Use the product rule.
+
+00:02:07.586 --> 00:02:11.076
+u is minus x plus one, with derivative minus one.
+
+00:02:11.416 --> 00:02:16.877
+v is e to the three minus x, with derivative minus e to the three minus x.
+
+00:02:17.297 --> 00:02:20.384
+u prime v is minus e to the three minus x.
+
+00:02:20.724 --> 00:02:23.760
+u v prime has two minus signs, so it is plus.
+
+00:02:24.180 --> 00:02:25.045
+Factorise.
+
+00:02:25.385 --> 00:02:27.822
+Minus one plus x plus one is x.
+
+00:02:28.242 --> 00:02:29.491
+That is f of x.
+
+00:02:29.831 --> 00:02:31.634
+So F is a primitive of f.
+
+00:02:32.804 --> 00:02:33.483
+Remember:
+
+00:02:33.703 --> 00:02:36.872
+F is a primitive of f when F prime equals f.
+
+00:02:37.292 --> 00:02:38.029
+Power rule:
+
+00:02:38.249 --> 00:02:41.289
+add one, divide by the new power, and write plus c.
+
+00:02:41.709 --> 00:02:43.490
+To prove it, differentiate F.

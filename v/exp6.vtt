@@ -1,7 +1,7 @@
 WEBVTT
 
 00:00:00.000 --> 00:00:01.794
-Differentiating e and l n.
+Differentiating e and ln.
 
 00:00:02.134 --> 00:00:08.958
 You will learn both derivatives, what to do when there is another function inside, and how to use this in a Bac question.
@@ -37,10 +37,10 @@ For e to the x squared, u prime is two x.
 The power itself does not change.
 
 00:00:47.063 --> 00:00:50.426
-For another base a, also multiply by l n of a.
+For another base a, also multiply by ln of a.
 
 00:00:51.596 --> 00:00:53.249
-Now the graph of l n x.
+Now the graph of ln x.
 
 00:00:53.589 --> 00:00:55.698
 At x equals one half the slope is two.
@@ -55,13 +55,13 @@ At four, it is one quarter.
 The slope is always one over x.
 
 00:01:01.942 --> 00:01:05.061
-So the derivative of l n x is one over x.
+So the derivative of ln x is one over x.
 
 00:01:06.231 --> 00:01:11.049
 With a function u inside, write the derivative of the inside over the inside.
 
 00:01:11.469 --> 00:01:15.955
-For l n of x squared plus one, the inside has derivative two x.
+For ln of x squared plus one, the inside has derivative two x.
 
 00:01:16.375 --> 00:01:20.580
 If the inside is a product or a fraction, split the logarithm first.
@@ -100,7 +100,7 @@ It must be two x over x squared plus four.
 Exam question.
 
 00:01:45.549 --> 00:01:50.434
-Differentiate three l n of x squared plus four, plus e to the minus two x.
+Differentiate three ln of x squared plus four, plus e to the minus two x.
 
 00:01:50.854 --> 00:01:52.496
 Take the terms one at a time.
@@ -130,7 +130,7 @@ Remember:
 e to the u gives u prime times e to the u.
 
 00:02:18.275 --> 00:02:20.582
-l n of u gives u prime over u.
+ln of u gives u prime over u.
 
 00:02:21.001 --> 00:02:24.886
-Split l n of a product or a fraction before you differentiate.
+Split ln of a product or a fraction before you differentiate.

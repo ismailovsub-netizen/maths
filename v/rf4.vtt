@@ -1,0 +1,160 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.750
+Increasing, decreasing, maximum and minimum.
+
+00:00:03.090 --> 00:00:08.641
+You will learn how the sign of f prime describes the graph, and how to find and prove an extremum.
+
+00:00:10.219 --> 00:00:11.627
+Above is the graph of f.
+
+00:00:11.967 --> 00:00:15.818
+Below, its slope f prime is recorded while the tangent moves.
+
+00:00:16.239 --> 00:00:17.310
+From left to right:
+
+00:00:17.530 --> 00:00:20.964
+f increases, then it decreases, then it increases again.
+
+00:00:21.304 --> 00:00:22.766
+Compare with the lower graph.
+
+00:00:23.510 --> 00:00:26.130
+Where f increases, f prime is positive.
+
+00:00:26.470 --> 00:00:29.054
+Where f decreases, f prime is negative.
+
+00:00:30.224 --> 00:00:33.567
+A point where f prime is zero is a stationary point.
+
+00:00:33.907 --> 00:00:35.762
+The tangent there is horizontal.
+
+00:00:36.182 --> 00:00:40.797
+Here, at x equals zero, the graph changes from increasing to decreasing.
+
+00:00:41.137 --> 00:00:43.297
+f prime changes from plus to minus:
+
+00:00:43.517 --> 00:00:44.703
+a local maximum.
+
+00:00:45.123 --> 00:00:47.938
+At x equals two it changes from minus to plus:
+
+00:00:48.158 --> 00:00:49.213
+a local minimum.
+
+00:00:49.633 --> 00:00:50.611
+Local means:
+
+00:00:50.831 --> 00:00:52.456
+compared with the points close to it.
+
+00:00:52.796 --> 00:00:55.119
+Further away, the graph can still be higher.
+
+00:00:56.289 --> 00:00:57.961
+Take y equals x cubed.
+
+00:00:58.301 --> 00:01:00.170
+At the origin the slope is zero.
+
+00:01:00.590 --> 00:01:03.073
+But on both sides the slope is positive.
+
+00:01:03.413 --> 00:01:08.367
+The function keeps increasing, so the origin is not a maximum and not a minimum.
+
+00:01:08.787 --> 00:01:11.114
+So you must show that f prime changes sign.
+
+00:01:11.454 --> 00:01:12.974
+Or use f double prime:
+
+00:01:13.194 --> 00:01:16.319
+negative means maximum, positive means minimum.
+
+00:01:17.489 --> 00:01:18.360
+Four steps.
+
+00:01:18.700 --> 00:01:20.807
+Find f prime, and factorise it.
+
+00:01:21.147 --> 00:01:22.915
+Solve f prime equals zero.
+
+00:01:23.255 --> 00:01:26.442
+Find the sign of f prime before and after each solution.
+
+00:01:26.782 --> 00:01:30.665
+Put x into f, not into f prime, to get the y-coordinate.
+
+00:01:31.835 --> 00:01:34.220
+Putting x into f prime to find the point.
+
+00:01:34.560 --> 00:01:36.647
+f prime of a is always zero there.
+
+00:01:36.987 --> 00:01:38.263
+That is how you found a.
+
+00:01:38.683 --> 00:01:40.400
+The height of the graph is f of a.
+
+00:01:41.570 --> 00:01:42.621
+Exam question.
+
+00:01:42.961 --> 00:01:48.103
+Find the local extrema of x times e to the three minus x, and classify them.
+
+00:01:48.523 --> 00:01:49.382
+Product rule:
+
+00:01:49.602 --> 00:01:52.475
+u is x, and v is e to the three minus x.
+
+00:01:52.815 --> 00:01:56.917
+u prime is one, and v prime is minus e to the three minus x.
+
+00:01:57.337 --> 00:02:02.653
+So f prime is e to the three minus x, minus x times the same exponential.
+
+00:02:02.993 --> 00:02:03.858
+Factorise.
+
+00:02:04.278 --> 00:02:09.624
+The exponential is always positive, so f prime is zero only when x equals one.
+
+00:02:10.044 --> 00:02:13.773
+Before one, one minus x is positive, so f increases.
+
+00:02:14.113 --> 00:02:16.860
+After one it is negative, so f decreases.
+
+00:02:17.280 --> 00:02:20.865
+f prime changes from plus to minus, so it is a maximum.
+
+00:02:21.205 --> 00:02:22.568
+f of one is e squared.
+
+00:02:22.988 --> 00:02:25.685
+There is no other solution, so there is no minimum.
+
+00:02:26.855 --> 00:02:33.262
+The graph rises until x equals one, reaches e squared, about 7.39, and then falls.
+
+00:02:34.820 --> 00:02:35.499
+Remember:
+
+00:02:35.719 --> 00:02:39.709
+positive f prime means increasing, negative means decreasing.
+
+00:02:40.129 --> 00:02:44.239
+An extremum needs a change of sign, not only f prime equals zero.
+
+00:02:44.659 --> 00:02:46.411
+The y-coordinate comes from f.

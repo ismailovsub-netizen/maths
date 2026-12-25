@@ -1,0 +1,151 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.224
+Piecewise functions and matching graphs.
+
+00:00:02.564 --> 00:00:09.806
+You will learn how to test whether a function is continuous and differentiable at a join, and how to match a formula with its graph.
+
+00:00:10.976 --> 00:00:15.427
+A piecewise function uses different formulas on different parts of its domain.
+
+00:00:15.847 --> 00:00:19.367
+At the join, look at the left limit, the right limit, and the value.
+
+00:00:19.707 --> 00:00:22.047
+Here they are different, so the graph has a gap.
+
+00:00:22.387 --> 00:00:23.772
+It is not continuous.
+
+00:00:24.192 --> 00:00:26.241
+If they are equal, the gap closes.
+
+00:00:26.581 --> 00:00:28.002
+Now f is continuous.
+
+00:00:29.172 --> 00:00:30.948
+Continuous does not mean smooth.
+
+00:00:31.288 --> 00:00:35.883
+Here the slope on the left is 0.5, and on the right 1.6.
+
+00:00:36.223 --> 00:00:37.420
+The graph has a corner.
+
+00:00:37.840 --> 00:00:43.119
+f is differentiable at the join only if it is continuous, and the two slopes are equal.
+
+00:00:43.539 --> 00:00:45.180
+So always test in this order:
+
+00:00:45.400 --> 00:00:47.323
+first continuous, then the slopes.
+
+00:00:48.493 --> 00:00:51.535
+Two kinds of symmetry help you to recognise a graph.
+
+00:00:51.875 --> 00:00:55.786
+An even function has the same value at x and at minus x.
+
+00:00:56.126 --> 00:00:58.311
+The graph is symmetric in the y-axis.
+
+00:00:58.651 --> 00:00:59.832
+x squared is even.
+
+00:01:00.252 --> 00:01:03.702
+An odd function has the opposite value at minus x.
+
+00:01:04.042 --> 00:01:06.231
+The graph is symmetric about the origin.
+
+00:01:06.571 --> 00:01:07.740
+x cubed is odd.
+
+00:01:08.910 --> 00:01:11.667
+For each formula, look for facts that you can see:
+
+00:01:11.887 --> 00:01:15.854
+the domain, the value at zero, the asymptotes, and where it increases.
+
+00:01:16.274 --> 00:01:20.367
+One plus e to the one minus x tends to one at plus infinity.
+
+00:01:20.707 --> 00:01:24.037
+So it has the horizontal asymptote y equals one.
+
+00:01:24.457 --> 00:01:31.952
+Minus ln of x plus one exists only for x greater than minus one, and it is zero at x equals zero.
+
+00:01:32.372 --> 00:01:34.812
+One fact that fits only one graph is enough.
+
+00:01:35.152 --> 00:01:36.476
+Write it as your reason.
+
+00:01:37.646 --> 00:01:39.127
+Comparing only the slopes.
+
+00:01:39.467 --> 00:01:44.863
+If the function is not continuous, it is not differentiable, even when the slopes are equal.
+
+00:01:45.283 --> 00:01:47.750
+Here both slopes are one, but there is a gap.
+
+00:01:48.920 --> 00:01:49.971
+Exam question.
+
+00:01:50.311 --> 00:01:57.929
+g of x is three minus x for x at most zero, and e to the x times three minus x for x greater than zero.
+
+00:01:58.269 --> 00:01:59.952
+Is g continuous at zero?
+
+00:02:00.292 --> 00:02:01.904
+Is it differentiable at zero?
+
+00:02:02.324 --> 00:02:03.195
+Continuous?
+
+00:02:03.535 --> 00:02:05.397
+On the left, g of zero is three.
+
+00:02:05.737 --> 00:02:09.570
+On the right, the limit is e to the zero times three, also three.
+
+00:02:09.990 --> 00:02:12.712
+They are equal, so g is continuous at zero.
+
+00:02:13.132 --> 00:02:14.119
+Now the slopes.
+
+00:02:14.459 --> 00:02:17.188
+On the left, three minus x has slope minus one.
+
+00:02:17.608 --> 00:02:19.448
+On the right, use the product rule.
+
+00:02:19.788 --> 00:02:21.145
+At zero this gives two.
+
+00:02:21.565 --> 00:02:25.421
+Minus one is not two, so g is not differentiable at zero.
+
+00:02:26.590 --> 00:02:30.659
+The two parts meet at zero, three, but the direction changes suddenly.
+
+00:02:30.998 --> 00:02:31.928
+There is a corner.
+
+00:02:33.098 --> 00:02:33.777
+Remember:
+
+00:02:33.997 --> 00:02:37.902
+continuous means that left limit, right limit and value are equal.
+
+00:02:38.322 --> 00:02:41.297
+Differentiable means continuous, and equal slopes.
+
+00:02:41.717 --> 00:02:45.169
+To match graphs, find one fact that fits only one graph.

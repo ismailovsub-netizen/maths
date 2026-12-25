@@ -1,0 +1,178 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.738
+Integration by parts, and improper integrals.
+
+00:00:03.078 --> 00:00:09.574
+You will learn how to integrate a product such as x e to the x, and how to find an area that extends to infinity.
+
+00:00:10.744 --> 00:00:12.147
+Start with the product rule.
+
+00:00:12.567 --> 00:00:16.190
+Integrate both sides, and move one integral to the other side.
+
+00:00:16.610 --> 00:00:19.591
+This formula replaces one integral by another.
+
+00:00:19.931 --> 00:00:22.227
+It helps only if the new integral is easier.
+
+00:00:22.647 --> 00:00:28.245
+So choose u as the factor that becomes simpler when you differentiate it, usually the polynomial.
+
+00:00:28.585 --> 00:00:30.371
+v prime is the other factor.
+
+00:00:30.711 --> 00:00:33.417
+With ln x, take u equals ln x.
+
+00:00:34.587 --> 00:00:36.043
+x times e to the x.
+
+00:00:36.383 --> 00:00:38.278
+u is x, with derivative one.
+
+00:00:38.618 --> 00:00:41.804
+v prime is e to the x, so v is e to the x.
+
+00:00:42.224 --> 00:00:44.816
+u v minus the integral of u prime v.
+
+00:00:45.156 --> 00:00:47.399
+The new integral is only e to the x.
+
+00:00:47.739 --> 00:00:51.305
+So the result is x e to the x, minus e to the x.
+
+00:00:51.725 --> 00:00:53.205
+Check by differentiating:
+
+00:00:53.425 --> 00:00:57.118
+e to the x, plus x e to the x, minus e to the x.
+
+00:00:57.458 --> 00:00:58.926
+That is x e to the x.
+
+00:00:59.266 --> 00:00:59.916
+Correct.
+
+00:01:01.086 --> 00:01:03.879
+Can a region without an end have a finite area?
+
+00:01:04.219 --> 00:01:06.618
+Take one over x squared, from one to t.
+
+00:01:07.038 --> 00:01:10.020
+The area up to t is one minus one over t.
+
+00:01:10.360 --> 00:01:14.587
+When t increases, the area increases, but it always stays below one.
+
+00:01:15.340 --> 00:01:18.881
+When t tends to infinity, one over t tends to zero.
+
+00:01:19.221 --> 00:01:20.894
+The area is exactly one.
+
+00:01:22.064 --> 00:01:22.849
+In general:
+
+00:01:23.069 --> 00:01:26.686
+integrate from a to t, then let t tend to plus infinity.
+
+00:01:27.106 --> 00:01:31.385
+If the limit is a number, the integral converges, and the area is finite.
+
+00:01:31.725 --> 00:01:33.158
+If not, it diverges.
+
+00:01:33.578 --> 00:01:34.757
+For one over x:
+
+00:01:34.977 --> 00:01:38.374
+ln t tends to infinity, so this area is infinite.
+
+00:01:39.544 --> 00:01:40.688
+Choosing the wrong u.
+
+00:01:41.028 --> 00:01:47.018
+With u equals e to the x, the new integral contains x squared, and it is harder than the first one.
+
+00:01:47.438 --> 00:01:50.819
+If the new integral is harder, exchange u and v prime.
+
+00:01:51.989 --> 00:01:53.040
+Exam question.
+
+00:01:53.380 --> 00:01:59.326
+The concentration of a drug is t times e to the minus 0.5 t, with t in hours.
+
+00:01:59.666 --> 00:02:02.888
+Find the exact area under the curve from zero to four.
+
+00:02:03.308 --> 00:02:04.099
+A product:
+
+00:02:04.319 --> 00:02:05.590
+integrate by parts.
+
+00:02:05.930 --> 00:02:06.787
+u is t.
+
+00:02:07.127 --> 00:02:08.968
+v prime is the exponential.
+
+00:02:09.308 --> 00:02:14.245
+Divide by minus 0.5, so v is minus two times the exponential.
+
+00:02:14.665 --> 00:02:15.525
+Substitute.
+
+00:02:15.865 --> 00:02:17.498
+Minus minus gives plus.
+
+00:02:17.918 --> 00:02:18.862
+Integrate again:
+
+00:02:19.082 --> 00:02:22.637
+two divided by minus 0.5 is minus four.
+
+00:02:23.057 --> 00:02:23.742
+At four:
+
+00:02:23.962 --> 00:02:27.821
+minus eight e to the minus two, minus four e to the minus two.
+
+00:02:28.161 --> 00:02:28.921
+At zero:
+
+00:02:29.141 --> 00:02:30.018
+minus four.
+
+00:02:30.438 --> 00:02:31.237
+Subtract.
+
+00:02:31.577 --> 00:02:36.136
+The area is four minus twelve e to the minus two, about 2.38.
+
+00:02:37.306 --> 00:02:40.479
+This is the area up to four hours, 2.38.
+
+00:02:40.819 --> 00:02:46.671
+If t tends to infinity, the exponential terms tend to zero, and the total area is four.
+
+00:02:47.841 --> 00:02:48.520
+Remember:
+
+00:02:48.740 --> 00:02:53.346
+the integral of u v prime is u v, minus the integral of u prime v.
+
+00:02:53.766 --> 00:02:56.219
+Choose u as the factor that becomes simpler.
+
+00:02:56.639 --> 00:02:57.573
+For infinity:
+
+00:02:57.793 --> 00:03:00.065
+integrate up to t, then take the limit.

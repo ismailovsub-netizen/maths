@@ -1,0 +1,157 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.495
+Functions with a parameter.
+
+00:00:01.835 --> 00:00:08.608
+You will learn what a parameter does, how to find it from facts about the graph, and how to prove a result for every value.
+
+00:00:09.778 --> 00:00:11.805
+This function contains a letter a.
+
+00:00:12.145 --> 00:00:13.934
+a is a constant, a parameter.
+
+00:00:14.274 --> 00:00:16.195
+It does not change along one graph.
+
+00:00:16.615 --> 00:00:19.250
+But each value of a gives a different function.
+
+00:00:19.590 --> 00:00:23.859
+Watch the graph while a changes from one to three, and down to minus two.
+
+00:00:26.169 --> 00:00:29.161
+All of them together are called a family of functions.
+
+00:00:29.581 --> 00:00:31.055
+One point does not move:
+
+00:00:31.275 --> 00:00:35.242
+at x equals one, l n x is zero, so a has no effect.
+
+00:00:36.412 --> 00:00:39.563
+When you differentiate or integrate, treat a as a number.
+
+00:00:39.983 --> 00:00:46.430
+The derivative of a l n x is a over x, exactly as three l n x gives three over x.
+
+00:00:47.600 --> 00:00:50.130
+Each fact about the graph gives one equation.
+
+00:00:50.470 --> 00:00:52.144
+The curve passes through p, q:
+
+00:00:52.364 --> 00:00:53.754
+f of p equals q.
+
+00:00:54.094 --> 00:00:55.324
+The slope at p is m:
+
+00:00:55.544 --> 00:00:57.182
+f prime of p equals m.
+
+00:00:57.522 --> 00:00:59.199
+A maximum or minimum at p:
+
+00:00:59.419 --> 00:01:00.859
+f prime of p is zero.
+
+00:01:01.199 --> 00:01:02.725
+A point of inflection at p:
+
+00:01:02.945 --> 00:01:04.735
+f double prime of p is zero.
+
+00:01:05.155 --> 00:01:07.109
+Two unknown letters need two facts.
+
+00:01:08.279 --> 00:01:11.366
+For which a does the curve have a minimum at x equals two?
+
+00:01:11.786 --> 00:01:14.060
+A minimum means f prime of two is zero.
+
+00:01:14.480 --> 00:01:15.812
+So a is minus two.
+
+00:01:16.152 --> 00:01:18.484
+The tangent at two becomes horizontal.
+
+00:01:19.654 --> 00:01:22.538
+Some questions ask you to prove something for all a.
+
+00:01:22.878 --> 00:01:23.767
+Keep the letter.
+
+00:01:24.187 --> 00:01:26.946
+Find the x for which the part with a becomes zero.
+
+00:01:27.286 --> 00:01:29.634
+l n x is zero at x equals one.
+
+00:01:29.974 --> 00:01:31.798
+f of one is one, for every a.
+
+00:01:32.138 --> 00:01:33.560
+So the point is one, one.
+
+00:01:34.730 --> 00:01:37.846
+Do not test two or three values of a and call it a proof.
+
+00:01:38.266 --> 00:01:44.180
+Do the calculation with the letter a, and use what you know about it, for example that a is positive.
+
+00:01:45.350 --> 00:01:46.401
+Exam question.
+
+00:01:46.741 --> 00:01:50.287
+f of x equals e to the k x, times x minus a.
+
+00:01:50.627 --> 00:01:54.357
+f of one is minus two e, and f of four is e to the four.
+
+00:01:54.697 --> 00:01:57.071
+Find a and k, which are whole numbers.
+
+00:01:57.491 --> 00:01:58.910
+Two letters, two facts.
+
+00:01:59.250 --> 00:02:00.565
+Start with f of one.
+
+00:02:00.985 --> 00:02:02.201
+Compare the two sides:
+
+00:02:02.421 --> 00:02:04.852
+e to the k must be e, so k is one.
+
+00:02:05.192 --> 00:02:08.026
+One minus a must be minus two, so a is three.
+
+00:02:08.446 --> 00:02:10.121
+Check this with the second fact.
+
+00:02:10.461 --> 00:02:15.194
+f of four is e to the four, times four minus three, which is e to the four.
+
+00:02:15.534 --> 00:02:16.185
+Correct.
+
+00:02:16.605 --> 00:02:18.301
+So k is one and a is three.
+
+00:02:19.471 --> 00:02:20.150
+Remember:
+
+00:02:20.370 --> 00:02:21.917
+a parameter is a constant.
+
+00:02:22.257 --> 00:02:23.440
+Treat it as a number.
+
+00:02:23.860 --> 00:02:25.583
+Each fact gives one equation.
+
+00:02:26.003 --> 00:02:27.792
+A proof for all a keeps the letter.

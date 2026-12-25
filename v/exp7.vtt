@@ -1,7 +1,7 @@
 WEBVTT
 
 00:00:00.000 --> 00:00:02.336
-Limits with e to the x and l n x.
+Limits with e to the x and ln x.
 
 00:00:02.676 --> 00:00:07.695
 You will learn which function grows faster, and how to use this for fractions and products.
@@ -10,7 +10,7 @@ You will learn which function grows faster, and how to use this for fractions an
 Compare three functions:
 
 00:00:10.462 --> 00:00:12.928
-e to the x, x cubed, and l n x.
+e to the x, x cubed, and ln x.
 
 00:00:13.412 --> 00:00:17.163
 Near x equals two or three, x cubed is above e to the x.
@@ -28,7 +28,7 @@ This is true for every power of x.
 For large x the order is always:
 
 00:00:30.687 --> 00:00:33.623
-l n x, then powers of x, then e to the x.
+ln x, then powers of x, then e to the x.
 
 00:00:34.793 --> 00:00:37.585
 In a fraction, look at which function grows faster.
@@ -40,10 +40,10 @@ If the faster one is in the numerator, the limit is plus infinity, or minus infi
 If it is in the denominator, the limit is zero.
 
 00:00:46.999 --> 00:00:53.652
-So e to the x over x to the n tends to plus infinity, and l n x over x tends to zero.
+So e to the x over x to the n tends to plus infinity, and ln x over x tends to zero.
 
 00:00:54.572 --> 00:00:56.914
-This is the graph of l n x over x.
+This is the graph of ln x over x.
 
 00:00:57.254 --> 00:01:02.493
 It rises first, but then the denominator wins, and the values go down towards zero.
@@ -73,7 +73,7 @@ The exponential grows faster and it is in the denominator, so the limit is zero.
 Two more limits to know:
 
 00:01:28.911 --> 00:01:37.274
-x l n x tends to zero when x tends to zero from the right, and x e to the x tends to zero at minus infinity.
+x ln x tends to zero when x tends to zero from the right, and x e to the x tends to zero at minus infinity.
 
 00:01:38.444 --> 00:01:41.248
 Do not write infinity times zero equals zero.
@@ -127,7 +127,7 @@ On the graph, the curve goes down without limit on the left, and it approaches t
 Remember the order:
 
 00:02:44.919 --> 00:02:47.855
-l n x, then powers of x, then e to the x.
+ln x, then powers of x, then e to the x.
 
 00:02:48.275 --> 00:02:49.630
 Faster in the numerator:

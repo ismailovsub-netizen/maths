@@ -1,0 +1,148 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.679
+Functions of a x plus b.
+
+00:00:02.019 --> 00:00:09.999
+You will learn how to integrate a power, an exponential, a fraction, a sine or a cosine when the inside is a x plus b.
+
+00:00:11.169 --> 00:00:13.802
+Start with the derivative of e to the three x.
+
+00:00:14.142 --> 00:00:16.360
+The chain rule multiplies by three.
+
+00:00:16.780 --> 00:00:19.710
+So e to the three x is not a primitive of itself.
+
+00:00:20.050 --> 00:00:21.652
+There is a factor three too many.
+
+00:00:21.992 --> 00:00:23.630
+Divide by three to correct it.
+
+00:00:24.050 --> 00:00:25.213
+That is the whole rule.
+
+00:00:25.553 --> 00:00:30.896
+If the inside is a x plus b, integrate as usual, and then divide by a.
+
+00:00:32.066 --> 00:00:33.776
+You can see the factor in the area.
+
+00:00:34.116 --> 00:00:37.501
+This is e to the minus x, for x from zero to three.
+
+00:00:37.921 --> 00:00:39.765
+Now replace x by three x.
+
+00:00:40.105 --> 00:00:44.437
+The graph becomes three times narrower, so the area becomes three times smaller.
+
+00:00:45.607 --> 00:00:46.966
+The rule for each type.
+
+00:00:47.306 --> 00:00:47.992
+A power:
+
+00:00:48.212 --> 00:00:51.002
+add one, and divide by the new power and by a.
+
+00:00:51.422 --> 00:00:52.448
+An exponential.
+
+00:00:52.868 --> 00:00:55.031
+One over a x plus b gives ln.
+
+00:00:56.201 --> 00:00:57.473
+Cosine gives sine.
+
+00:00:57.813 --> 00:00:59.469
+Sine gives minus cosine.
+
+00:01:00.639 --> 00:01:02.974
+Two x minus five, to the power three.
+
+00:01:03.314 --> 00:01:05.358
+The new power is four, and a is two.
+
+00:01:05.698 --> 00:01:07.044
+Four times two is eight.
+
+00:01:07.464 --> 00:01:08.987
+e to the one minus x.
+
+00:01:09.327 --> 00:01:12.068
+Here a is minus one, so the sign changes.
+
+00:01:13.238 --> 00:01:16.417
+Using the rule when the inside is not a x plus b.
+
+00:01:16.837 --> 00:01:19.182
+The rule works only when a is a constant.
+
+00:01:19.521 --> 00:01:21.055
+Two x is not a constant.
+
+00:01:21.395 --> 00:01:23.142
+You can test every primitive:
+
+00:01:23.362 --> 00:01:24.993
+differentiate it, and compare.
+
+00:01:26.163 --> 00:01:27.484
+Exam-style question.
+
+00:01:27.824 --> 00:01:32.996
+Calculate exactly the integral from zero to two of six over three x plus one.
+
+00:01:33.416 --> 00:01:35.103
+The six is a constant factor.
+
+00:01:35.443 --> 00:01:36.487
+Take it in front.
+
+00:01:36.907 --> 00:01:38.990
+a is three, so divide by three.
+
+00:01:39.330 --> 00:01:40.725
+Six over three is two.
+
+00:01:41.145 --> 00:01:41.922
+Upper limit:
+
+00:01:42.142 --> 00:01:44.119
+three times two plus one is seven.
+
+00:01:44.459 --> 00:01:45.301
+Lower limit:
+
+00:01:45.521 --> 00:01:47.152
+ln one, which is zero.
+
+00:01:47.572 --> 00:01:49.725
+The exact answer is two ln seven.
+
+00:01:50.065 --> 00:01:51.084
+Leave it like this.
+
+00:01:51.424 --> 00:01:52.979
+A decimal is not exact.
+
+00:01:54.149 --> 00:01:56.868
+Two ln seven is about 3.89.
+
+00:01:57.208 --> 00:01:58.828
+On the graph, that is this area.
+
+00:01:59.998 --> 00:02:00.677
+Remember:
+
+00:02:00.897 --> 00:02:05.839
+if the inside is a x plus b, integrate as usual and divide by a.
+
+00:02:06.259 --> 00:02:08.198
+It works only if a is a constant.
+
+00:02:08.618 --> 00:02:10.073
+Check by differentiating.

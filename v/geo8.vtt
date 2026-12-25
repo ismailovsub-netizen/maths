@@ -1,0 +1,151 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.091
+Lines and planes.
+
+00:00:01.431 --> 00:00:09.914
+You will learn how to see from the direction and the normal if a line is parallel or perpendicular to a plane, and how to find the point where they meet.
+
+00:00:11.084 --> 00:00:12.568
+A plane has a normal n.
+
+00:00:12.908 --> 00:00:14.486
+A line has a direction d.
+
+00:00:14.826 --> 00:00:16.291
+Compare these two vectors.
+
+00:00:16.711 --> 00:00:17.449
+Case one:
+
+00:00:17.669 --> 00:00:19.304
+d is perpendicular to n.
+
+00:00:19.644 --> 00:00:21.088
+The dot product is zero.
+
+00:00:21.428 --> 00:00:23.430
+Then the line is parallel to the plane.
+
+00:00:23.850 --> 00:00:27.752
+If one point of the line is in the plane, the whole line is in the plane.
+
+00:00:28.172 --> 00:00:28.963
+Case two:
+
+00:00:29.183 --> 00:00:30.668
+d is a multiple of n.
+
+00:00:31.008 --> 00:00:33.450
+Then the line is perpendicular to the plane.
+
+00:00:33.870 --> 00:00:40.013
+In every other case, the dot product is not zero, and the line meets the plane at exactly one point.
+
+00:00:41.183 --> 00:00:42.037
+Three steps.
+
+00:00:42.377 --> 00:00:44.801
+Write a general point of the line, with lambda.
+
+00:00:45.141 --> 00:00:48.908
+Substitute it into the equation of the plane, and solve for lambda.
+
+00:00:49.248 --> 00:00:50.816
+Put lambda back into the line.
+
+00:00:51.236 --> 00:00:51.940
+Example:
+
+00:00:52.160 --> 00:00:55.969
+this line, and the plane x plus two y minus z equals six.
+
+00:00:56.389 --> 00:00:57.388
+Substitute:
+
+00:00:57.608 --> 00:01:01.069
+one plus lambda, plus two lambda, minus two plus lambda.
+
+00:01:01.409 --> 00:01:05.066
+Four lambda minus one is six, so lambda is seven quarters.
+
+00:01:05.486 --> 00:01:06.513
+Back into the line:
+
+00:01:06.733 --> 00:01:09.493
+eleven quarters, seven quarters, one quarter.
+
+00:01:10.663 --> 00:01:13.218
+Two planes that are not parallel meet in a line.
+
+00:01:13.558 --> 00:01:18.803
+The direction of this line is perpendicular to both normals, so it is their cross product.
+
+00:01:19.223 --> 00:01:24.952
+For a point of the line, set one coordinate to zero, and solve the two equations for the other two.
+
+00:01:26.122 --> 00:01:27.644
+Mixing up the two cases.
+
+00:01:28.064 --> 00:01:32.200
+A dot product of zero means that d is perpendicular to the normal.
+
+00:01:32.540 --> 00:01:34.547
+So the line is parallel to the plane.
+
+00:01:35.717 --> 00:01:36.768
+Exam question.
+
+00:01:37.108 --> 00:01:40.910
+A line goes through two, one, one, with direction p, one, three.
+
+00:01:41.250 --> 00:01:46.180
+It is parallel to the plane two x plus four y minus three z equals one.
+
+00:01:46.520 --> 00:01:47.403
+Find p.
+
+00:01:47.743 --> 00:01:49.317
+Does the line lie in the plane?
+
+00:01:49.737 --> 00:01:51.600
+Write down the direction and the normal.
+
+00:01:52.020 --> 00:01:52.990
+Parallel means:
+
+00:01:53.210 --> 00:01:54.653
+the dot product is zero.
+
+00:01:55.073 --> 00:01:57.416
+Two p plus four minus nine is zero.
+
+00:01:57.756 --> 00:01:58.933
+p is five halves.
+
+00:01:59.353 --> 00:02:02.764
+Now substitute the point two, one, one into the plane.
+
+00:02:03.104 --> 00:02:05.667
+Four plus four minus three is five, not one.
+
+00:02:06.087 --> 00:02:09.403
+The point is not in the plane, so the line does not lie in it.
+
+00:02:10.573 --> 00:02:11.252
+Remember:
+
+00:02:11.472 --> 00:02:15.748
+d dot n equals zero means that the line is parallel to the plane.
+
+00:02:16.168 --> 00:02:17.561
+d is a multiple of n:
+
+00:02:17.781 --> 00:02:18.746
+perpendicular.
+
+00:02:19.166 --> 00:02:20.309
+For the common point:
+
+00:02:20.529 --> 00:02:23.695
+substitute, solve for lambda, and go back to the line.

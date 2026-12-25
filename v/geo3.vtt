@@ -1,0 +1,160 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.068
+The cross product.
+
+00:00:01.408 --> 00:00:07.638
+You will learn what it is, how to calculate it without sign mistakes, and how it gives the area of a triangle.
+
+00:00:09.138 --> 00:00:10.777
+Take two vectors u and v.
+
+00:00:11.117 --> 00:00:13.814
+The cross product, u times v, is a new vector.
+
+00:00:14.154 --> 00:00:16.326
+It is perpendicular to both u and v.
+
+00:00:16.747 --> 00:00:18.276
+Look at it from different sides:
+
+00:00:18.496 --> 00:00:19.886
+the two right angles stay.
+
+00:00:21.847 --> 00:00:25.886
+Its length is the area of the parallelogram with the sides u and v.
+
+00:00:26.306 --> 00:00:31.432
+When v turns towards u, the area becomes smaller, and the cross product becomes shorter.
+
+00:00:31.852 --> 00:00:35.647
+If the vectors are parallel, the cross product is the zero vector.
+
+00:00:36.817 --> 00:00:39.725
+For each row of the result, use the two other rows.
+
+00:00:40.145 --> 00:00:40.945
+First row:
+
+00:00:41.165 --> 00:00:42.512
+use rows two and three.
+
+00:00:42.852 --> 00:00:43.677
+Second row:
+
+00:00:43.897 --> 00:00:45.989
+use rows three and one, in this order.
+
+00:00:46.329 --> 00:00:47.092
+Third row:
+
+00:00:47.312 --> 00:00:48.622
+use rows one and two.
+
+00:00:49.042 --> 00:00:50.423
+Always check the result:
+
+00:00:50.643 --> 00:00:53.667
+its dot product with u and with v must be zero.
+
+00:00:54.837 --> 00:00:57.450
+The length gives the area of the parallelogram.
+
+00:00:57.790 --> 00:00:59.976
+The triangle is exactly half of it.
+
+00:01:01.146 --> 00:01:05.750
+A is the origin, B is two, zero, zero, and C is one, three, zero.
+
+00:01:06.170 --> 00:01:08.717
+The cross product is zero, zero, six.
+
+00:01:09.057 --> 00:01:12.303
+Its length is six, so the area of the triangle is three.
+
+00:01:13.473 --> 00:01:15.588
+Writing the second row in the wrong order.
+
+00:01:15.928 --> 00:01:17.177
+That changes the sign.
+
+00:01:17.597 --> 00:01:19.543
+The second row starts with row three:
+
+00:01:19.763 --> 00:01:22.295
+a three b one, minus a one b three.
+
+00:01:22.635 --> 00:01:25.342
+The check with the dot product finds this mistake.
+
+00:01:26.512 --> 00:01:27.563
+Exam question.
+
+00:01:27.903 --> 00:01:33.558
+Find a vector that is perpendicular to both one, two, zero, and three, one, minus one.
+
+00:01:33.978 --> 00:01:35.631
+Perpendicular to both means:
+
+00:01:35.851 --> 00:01:37.416
+calculate the cross product.
+
+00:01:37.836 --> 00:01:38.543
+Row one:
+
+00:01:38.763 --> 00:01:41.739
+two times minus one, minus zero times one.
+
+00:01:42.079 --> 00:01:42.986
+Minus two.
+
+00:01:43.406 --> 00:01:44.135
+Row two:
+
+00:01:44.355 --> 00:01:47.401
+zero times three, minus one times minus one.
+
+00:01:47.741 --> 00:01:48.449
+Plus one.
+
+00:01:48.869 --> 00:01:49.640
+Row three:
+
+00:01:49.860 --> 00:01:52.242
+one times one, minus two times three.
+
+00:01:52.582 --> 00:01:53.553
+Minus five.
+
+00:01:53.973 --> 00:01:56.451
+So n is minus two, one, minus five.
+
+00:01:57.621 --> 00:01:58.996
+The dot product with u:
+
+00:01:59.216 --> 00:02:01.576
+minus two plus two plus zero is zero.
+
+00:02:01.916 --> 00:02:02.612
+With v:
+
+00:02:02.832 --> 00:02:05.137
+minus six plus one plus five is zero.
+
+00:02:05.477 --> 00:02:07.479
+So n is perpendicular to both.
+
+00:02:07.899 --> 00:02:12.757
+Every multiple of n is also correct, for example two, minus one, five.
+
+00:02:13.927 --> 00:02:14.606
+Remember:
+
+00:02:14.826 --> 00:02:18.009
+the cross product is a vector perpendicular to both.
+
+00:02:18.429 --> 00:02:21.186
+Row two uses rows three and one, in this order.
+
+00:02:21.606 --> 00:02:24.113
+The area of a triangle is half of the length.

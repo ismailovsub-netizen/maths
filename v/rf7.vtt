@@ -1,0 +1,157 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.789
+Composite, inverse and modulus functions.
+
+00:00:03.129 --> 00:00:09.021
+You will learn how to combine two functions, how to reverse one, and how to work with absolute values.
+
+00:00:10.191 --> 00:00:11.640
+f of g of x means:
+
+00:00:11.860 --> 00:00:14.649
+apply g first, then apply f to the result.
+
+00:00:15.069 --> 00:00:19.523
+Take g of x equals x squared, and f of x equals x plus one.
+
+00:00:19.863 --> 00:00:20.820
+Start with three.
+
+00:00:21.160 --> 00:00:23.246
+g gives nine, then f gives ten.
+
+00:00:26.490 --> 00:00:29.659
+In the other order, f gives four, and g gives sixteen.
+
+00:00:29.999 --> 00:00:31.201
+So the order matters.
+
+00:00:32.993 --> 00:00:33.958
+As formulas:
+
+00:00:34.178 --> 00:00:39.714
+f of g of x is x squared plus one, g of f of x is x plus one, squared.
+
+00:00:40.884 --> 00:00:44.614
+The inverse function takes each output of f back to its input.
+
+00:00:45.034 --> 00:00:47.983
+f of one is three, so the inverse of three is one.
+
+00:00:48.323 --> 00:00:49.671
+The coordinates are swapped.
+
+00:00:50.091 --> 00:00:54.884
+So the graph of the inverse is the reflection of f in the line y equals x.
+
+00:00:55.304 --> 00:01:00.017
+f has an inverse only if each y-value comes from exactly one x-value.
+
+00:01:00.357 --> 00:01:02.963
+The domain of the inverse is the range of f.
+
+00:01:04.133 --> 00:01:04.987
+Three steps.
+
+00:01:05.327 --> 00:01:07.097
+Write y equals f of x.
+
+00:01:07.437 --> 00:01:08.627
+Swap x and y.
+
+00:01:08.967 --> 00:01:09.951
+Solve for y.
+
+00:01:10.371 --> 00:01:11.684
+For two x plus one:
+
+00:01:11.904 --> 00:01:14.491
+swap, subtract one, and divide by two.
+
+00:01:15.661 --> 00:01:18.658
+The modulus of x is x without its minus sign.
+
+00:01:18.998 --> 00:01:20.465
+So it is never negative.
+
+00:01:20.885 --> 00:01:27.594
+For the graph of the modulus of f, keep the part above the x-axis, and reflect the part below it upwards.
+
+00:01:28.014 --> 00:01:34.401
+The modulus of two x minus three equals one at two points, x equals one and x equals two.
+
+00:01:35.571 --> 00:01:38.235
+There are three rules, for a positive number k.
+
+00:01:38.575 --> 00:01:39.502
+Equal to k:
+
+00:01:39.722 --> 00:01:41.682
+two cases, k or minus k.
+
+00:01:42.022 --> 00:01:43.059
+Smaller than k:
+
+00:01:43.279 --> 00:01:44.724
+between minus k and k.
+
+00:01:45.064 --> 00:01:46.084
+Larger than k:
+
+00:01:46.304 --> 00:01:47.058
+outside.
+
+00:01:47.478 --> 00:01:48.324
+For example:
+
+00:01:48.544 --> 00:01:52.476
+two x minus three is one or minus one, so x is two or one.
+
+00:01:53.646 --> 00:01:56.725
+The minus one in the name of the inverse is not a power.
+
+00:01:57.145 --> 00:01:59.903
+f to the minus one means the inverse function.
+
+00:02:00.243 --> 00:02:05.709
+For two x plus one, it is x minus one over two, not one over two x plus one.
+
+00:02:06.879 --> 00:02:08.200
+Exam-style question.
+
+00:02:08.540 --> 00:02:13.887
+f of x equals l n of two x minus five, for x greater than five over two.
+
+00:02:14.227 --> 00:02:16.064
+Find the inverse and its domain.
+
+00:02:16.484 --> 00:02:20.962
+Write y equals l n of two x minus five, and swap x and y.
+
+00:02:21.382 --> 00:02:22.485
+Remove the l n:
+
+00:02:22.705 --> 00:02:24.157
+raise e to both sides.
+
+00:02:24.497 --> 00:02:26.301
+Add five, and divide by two.
+
+00:02:26.721 --> 00:02:28.924
+For the domain, use the range of f.
+
+00:02:29.264 --> 00:02:34.850
+A logarithm takes all real values, so the domain of the inverse is all real numbers.
+
+00:02:36.020 --> 00:02:36.699
+Remember:
+
+00:02:36.919 --> 00:02:39.223
+in f of g of x, g comes first.
+
+00:02:39.643 --> 00:02:42.935
+For the inverse, swap x and y, then solve for y.
+
+00:02:43.355 --> 00:02:45.707
+A modulus equation has two cases.

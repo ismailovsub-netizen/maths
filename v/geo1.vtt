@@ -1,0 +1,163 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:00.765
+Vectors.
+
+00:00:01.105 --> 00:00:08.085
+You will learn how to find the vector between two points, its length, the midpoint, and how to test if vectors are parallel.
+
+00:00:09.255 --> 00:00:10.660
+A point has a position.
+
+00:00:11.000 --> 00:00:13.394
+A has the coordinates two, zero, one.
+
+00:00:13.734 --> 00:00:15.893
+B has the coordinates one, two, three.
+
+00:00:16.313 --> 00:00:18.379
+A vector describes a displacement.
+
+00:00:18.719 --> 00:00:21.772
+It has a length and a direction, but no fixed position.
+
+00:00:22.112 --> 00:00:23.888
+This is the vector from A to B.
+
+00:00:24.308 --> 00:00:28.410
+Its components are the coordinates of B minus the coordinates of A.
+
+00:00:28.750 --> 00:00:29.910
+End minus start.
+
+00:00:30.330 --> 00:00:32.044
+Move the arrow to another place:
+
+00:00:32.264 --> 00:00:35.521
+the components do not change, so it is still the same vector.
+
+00:00:35.941 --> 00:00:38.729
+The vector from B to A has the opposite sign.
+
+00:00:39.899 --> 00:00:42.566
+For the length, look at one component after the other:
+
+00:00:42.786 --> 00:00:46.811
+one in the x-direction, two in the y-direction, two in the z-direction.
+
+00:00:47.231 --> 00:00:49.865
+Use Pythagoras in the horizontal triangle:
+
+00:00:50.085 --> 00:00:51.919
+root one squared plus two squared.
+
+00:00:52.259 --> 00:00:54.347
+Then again in the vertical triangle.
+
+00:00:54.767 --> 00:00:57.757
+So the length is the root of the sum of the three squares.
+
+00:00:58.097 --> 00:00:58.599
+Here:
+
+00:00:58.819 --> 00:01:00.240
+root nine, which is three.
+
+00:01:01.410 --> 00:01:04.929
+The distance from A to B is the length of the vector A B.
+
+00:01:05.349 --> 00:01:07.922
+The midpoint is the average of the coordinates.
+
+00:01:08.262 --> 00:01:10.458
+For two, zero, one and one, two, three:
+
+00:01:10.678 --> 00:01:12.212
+1.5, one, two.
+
+00:01:13.382 --> 00:01:16.938
+Two vectors are parallel if one is a multiple of the other.
+
+00:01:17.358 --> 00:01:18.860
+Here u is two times v.
+
+00:01:19.200 --> 00:01:22.232
+If one component does not fit, they are not parallel.
+
+00:01:23.402 --> 00:01:25.945
+Three points on one line are called collinear.
+
+00:01:26.285 --> 00:01:26.863
+Test:
+
+00:01:27.083 --> 00:01:29.879
+the vectors A B and A C must be parallel.
+
+00:01:30.219 --> 00:01:31.389
+They share the point A.
+
+00:01:31.809 --> 00:01:35.386
+Here A C is three times A B, so the points are collinear.
+
+00:01:35.806 --> 00:01:39.179
+In some questions, vectors are written with i, j and k.
+
+00:01:39.519 --> 00:01:45.319
+They are the unit vectors along the axes, so three i minus j plus two k is this column.
+
+00:01:46.489 --> 00:01:48.076
+Subtracting in the wrong order.
+
+00:01:48.496 --> 00:01:51.515
+The vector from A to B is always B minus A.
+
+00:01:51.855 --> 00:01:53.945
+And use brackets with negative numbers.
+
+00:01:55.115 --> 00:01:56.436
+Exam-style question.
+
+00:01:56.776 --> 00:02:01.552
+A is the point minus two, one, four, and B is the point four, minus one, one.
+
+00:02:01.892 --> 00:02:03.997
+Find the vector A B and its length.
+
+00:02:04.417 --> 00:02:06.068
+B minus A, in each row.
+
+00:02:06.408 --> 00:02:08.328
+Four minus minus two is six.
+
+00:02:08.668 --> 00:02:10.828
+Minus one minus one is minus two.
+
+00:02:11.168 --> 00:02:13.018
+One minus four is minus three.
+
+00:02:13.438 --> 00:02:14.286
+Now the length:
+
+00:02:14.506 --> 00:02:16.108
+square the components and add.
+
+00:02:16.448 --> 00:02:18.133
+The squares are all positive.
+
+00:02:18.473 --> 00:02:21.242
+Thirty-six plus four plus nine is forty-nine.
+
+00:02:21.582 --> 00:02:22.688
+The length is seven.
+
+00:02:23.858 --> 00:02:24.537
+Remember:
+
+00:02:24.757 --> 00:02:27.154
+the vector from A to B is B minus A.
+
+00:02:27.573 --> 00:02:30.114
+Its length is the root of the sum of the squares.
+
+00:02:30.534 --> 00:02:33.126
+Parallel vectors are multiples of each other.
