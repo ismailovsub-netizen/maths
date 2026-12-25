@@ -62,6 +62,7 @@ const mins = l => Math.round((S.at[l.id] ? S.at[l.id].map(i => lesson(l)[i]).fil
 const svg = (d, c = 'go') => `<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const GO = svg('M9 5l7 7-7 7'), LOCK = svg('M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3'), TICK = svg('M5 12.5l4.5 4.5L19 7.5', 'go tick');
 const row = (act, b, small, end = GO, lead = '') => `<li><button class="row" type="button" data-act="${act}">${lead}<span class="tx"><b>${b}</b>${small ? `<small>${small}</small>` : ''}</span>${end}</button></li>`;
+const film = (l, name = 'Watch the video', lead) => row('video:' + l.id, name, l.v.replace(':', ' min ') + ' s', svg('M8 5.5v13l10.5-6.5z'), lead);
 const ring = (d, n) => `<svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18"/><circle cx="22" cy="22" r="18" pathLength="100" stroke-dasharray="${100 * d / n} 100" transform="rotate(-90 22 22)"${d ? '' : ' opacity="0"'}/>${d === n ? '<path d="M14 22.5l5.5 5.5L30 17"/>' : ''}</svg>`;
 function curve(p) { // f(x) = eˣ/(1 + eˣ): the point climbs towards the asymptote as lessons are done
   const X = x => 180 + x * 34, Y = y => 124 - y * 96, f = x => 1 / (1 + Math.exp(-x)), q = Math.min(.985, Math.max(.015, p)), x0 = Math.log(q / (1 - q));
@@ -86,6 +87,7 @@ const PAGE = {
   topic(t) {
     const n = nextLesson(), q = qsOf(t);
     return `<a class="back" href="#learn">${svg('M15 5l-7 7 7 7')}Learn</a><h1>${TOP[t]}</h1><ol class="list">${lessonsOf(t).map((l, i) => row('lesson:' + l.id, l.n, isDone(l) ? 'Done. Tap to repeat' : S.at[l.id] ? 'Started' : l === n ? 'Next lesson' : '', isDone(l) ? TICK : l === n ? GO : LOCK, `<span class="num${l === n ? ' now' : ''}" aria-hidden="true">${i + 1}</span>`)).join('')}</ol>
+    ${lessonsOf(t).some(l => l.v) ? `<h2>Videos</h2><ul class="list">${lessonsOf(t).map((l, i) => l.v && film(l, l.n, `<span class="num" aria-hidden="true">${i + 1}</span>`)).join('')}</ul>` : ''}
     ${q.length ? `<h2>Then</h2><ul class="list">${row('qs:' + t, s1(q.length, 'exam question'), examOpen(t) ? 'Open now' : 'Unlocks when the lessons are done', examOpen(t) ? GO : LOCK)}</ul>` : ''}`;
   },
   practise() {
@@ -166,7 +168,8 @@ function blocked(a, id) { // what has to be finished first, or null when it is o
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
-  const [a, id] = b.dataset.act.split(':'), why = b.closest('dialog') ? null : blocked(a, id), dlg = $('#ask');
+  const [a, id] = b.dataset.act.split(':'); if (a === 'video') return watchVideo(LS(id));
+  const why = b.closest('dialog') ? null : blocked(a, id), dlg = $('#ask');
   if (why) {
     const n = nextLesson();
     dlg.innerHTML = `<h2>${why}</h2><p>Your next lesson is <b>${n.n}</b>.${a === 'paper' ? '' : ' If you already know this, you can open it now.'}</p><button class="btn main" type="button" data-act="lesson:${n.id}">Go to my next lesson</button>${a === 'paper' ? '' : `<button class="btn" type="button" data-act="${b.dataset.act}">Open it anyway</button>`}<button class="btn clear" type="button" id="no">Cancel</button>`;
@@ -175,6 +178,12 @@ document.addEventListener('click', e => {
   if (dlg.open) dlg.close();
   const items = ACT[a](id); if (items.length) play(items, a === 'lesson' ? id : null);
 });
+function watchVideo(l) {
+  const d = $('#video'), f = 'v/' + l.id;
+  d.innerHTML = `<header><h2>${l.n}</h2><button class="btn" type="button">Close</button></header><video controls autoplay playsinline poster="${f}.jpg" src="${f}.mp4"><track kind="captions" srclang="en" label="English" src="${f}.vtt"></video><p role="status"></p><a class="btn" href="${f}.mp4" download="${l.id}.mp4">Save to watch offline</a>`;
+  $('button', d).addEventListener('click', () => d.close()); $('video', d).addEventListener('error', () => { $('[role=status]', d).textContent = 'The video did not load. It needs internet.'; }); d.showModal();
+}
+$('#video').addEventListener('close', e => { e.target.innerHTML = ''; });   // stops the sound
 $('#ask').addEventListener('click', e => { if (e.target.id === 'ask') e.target.close(); });
 $('#main').addEventListener('change', e => { if (e.target.id === 'day') { if (/^\d{4}-\d\d-\d\d$/.test(e.target.value)) save('exam', 'day', isoDay(e.target.value)); else save('exam', 'day'); route(); } });
 $('#main').addEventListener('input', e => { if (e.target.id === 'find') find(e.target.value); });
@@ -207,7 +216,7 @@ const steps = list => `<ol class="steps">${list.map(s => `<li>${s}</li>`).join('
 const facts = cs => `<dl class="card">${cs.map(c => `<div><dt>${c.f}</dt><dd>${c.b}</dd></div>`).join('')}</dl>`;
 
 const DRAW = {
-  idea() { const { l, h, i } = cur; show(`${where(l.t, `lesson ${lessonsOf(l.t).indexOf(l) + 1}`)}${i ? `<p class="lname">${l.n}</p>` : `<h1>${l.n}</h1>`}<div class="idea">${h}</div>`, NEXT()); on('ok', cont); $$('[data-slider]', stage).forEach(slider); },
+  idea() { const { l, h, i } = cur; show(`${where(l.t, `lesson ${lessonsOf(l.t).indexOf(l) + 1}`)}${i ? `<p class="lname">${l.n}</p>` : `<h1>${l.n}</h1>${l.v ? `<ul class="list film">${film(l)}</ul>` : ''}`}<div class="idea">${h}</div>`, NEXT()); on('ok', cont); $$('[data-slider]', stage).forEach(slider); },
   facts() { const { l } = cur; show(`${where(l.t, 'learn these')}<h1>${l.n}</h1>${facts(l.c.map(c => CARD[c]))}`, NEXT()); on('ok', cont); },
   trap() { const { l } = cur; show(`${where(l.t, 'watch out')}<div class="trap"><h2>Common mistake</h2><p>${l.trap}</p></div>`, NEXT(l.d.length ? 'Now you try' : 'Test me')); on('ok', cont); },
   watch() {

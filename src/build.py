@@ -70,6 +70,7 @@ def blocks(ls): # the lines of one screen: numbered steps, bullets, formulas, dr
         elif l.startswith('= '): out += f'<p class="fx">{inline(l[2:])}</p>'
         else: out += f'<p>{inline(l)}</p>'
     return out + (f'</{tag}>' if tag else '')
+video = dict(l.split() for l in rows('videos.txt'))   # lesson id and length; the files are v/<id>.mp4, .vtt and .jpg on gh-pages
 lessons, used, drawn = [], [], set()
 for l in rows('lessons.txt'):
     if l.startswith('## '): topic = l[3:]
@@ -84,11 +85,12 @@ for l in rows('lessons.txt'):
         cs = [f'{topic}{x}' for x in cs.split(',')]; ds = [] if ds == '-' else ds.split(',')
         used += cs + ds
         assert ds or len(quiz[lid]['q']) == 3, lid
-        lessons.append({'id': lid, 't': topic, 'n': inline(name), 'c': cs, 'd': ds, 'x': [], **quiz.pop(lid)})
+        lessons.append({'id': lid, 't': topic, 'n': inline(name), 'c': cs, 'd': ds, 'v': video.pop(lid, ''), 'x': [], **quiz.pop(lid)})
 for l in lessons:
     l['x'] = [f'<h2>{h}</h2>{blocks(b)}' for h, b in l['x']]
     l['w']['q'] = blocks(l['w']['q'])
     assert l['x'] and len(l['w']['sol']) > 1, l['id']
+assert not video, video
 assert drawn == set(FIG), drawn ^ set(FIG)
 assert not quiz and set(used) == ids | set(gens) and sum(x in ids for x in used) == len(ids), set(used) ^ (ids | set(gens))
 
