@@ -1,5 +1,5 @@
 // Offline copy of the whole app. The cache name changes when any file changes, so a new version is fetched whole and then replaces the old one.
-const NAME = 'maths-18256b4c3cc8', FILES = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
+const NAME = 'maths-6b656753e2e2', FILES = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 self.addEventListener('install', e => e.waitUntil(caches.open(NAME).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 // other subjects live on the same site: delete only this app's old caches
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('maths-') && k !== NAME).map(k => caches.delete(k)))).then(() => self.clients.claim())));

@@ -1,0 +1,136 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.302
+Geometric series.
+
+00:00:01.642 --> 00:00:07.255
+You will learn the formula for the sum of n terms, and when infinitely many terms have a finite sum.
+
+00:00:08.425 --> 00:00:10.641
+Take the sum of a geometric sequence.
+
+00:00:10.981 --> 00:00:12.355
+Multiply it by r:
+
+00:00:12.575 --> 00:00:14.166
+every term moves one place.
+
+00:00:14.586 --> 00:00:15.385
+Subtract.
+
+00:00:15.725 --> 00:00:17.969
+The green parts are equal, so they cancel.
+
+00:00:18.309 --> 00:00:20.621
+Only the first and the last term remain.
+
+00:00:21.041 --> 00:00:23.682
+Factorise and divide by one minus r.
+
+00:00:24.022 --> 00:00:25.297
+This is the formula.
+
+00:00:25.637 --> 00:00:26.879
+r must not be one.
+
+00:00:27.299 --> 00:00:30.780
+For example, three plus six plus twelve, with ten terms:
+
+00:00:31.000 --> 00:00:34.608
+three times one minus two to the ten, over one minus two.
+
+00:00:34.948 --> 00:00:36.928
+That is three thousand and sixty-nine.
+
+00:00:38.098 --> 00:00:39.750
+Start with a square of area one.
+
+00:00:40.090 --> 00:00:43.286
+Fill one half, then one quarter, then one eighth, and so on.
+
+00:00:44.827 --> 00:00:46.950
+Each part is half of the previous one.
+
+00:00:47.290 --> 00:00:51.950
+The total gets as close to one as you want, but it never becomes larger than one.
+
+00:00:52.370 --> 00:00:55.217
+So infinitely many terms can have a finite sum.
+
+00:00:56.387 --> 00:00:58.497
+In the formula, look at r to the n.
+
+00:00:58.837 --> 00:01:02.899
+If r is between minus one and one, r to the n tends to zero.
+
+00:01:03.319 --> 00:01:06.015
+So the sum tends to u one over one minus r.
+
+00:01:06.355 --> 00:01:08.124
+It is called the sum to infinity.
+
+00:01:08.544 --> 00:01:11.908
+On this graph, S n is drawn for r equals one half.
+
+00:01:12.248 --> 00:01:13.822
+The points approach the limit one.
+
+00:01:14.992 --> 00:01:18.835
+Using this formula when r is not between minus one and one.
+
+00:01:19.255 --> 00:01:21.942
+The terms grow, so there is no sum to infinity.
+
+00:01:22.282 --> 00:01:25.197
+Always write the condition before you use the formula.
+
+00:01:26.367 --> 00:01:27.418
+Exam question.
+
+00:01:27.758 --> 00:01:34.997
+Find b if one plus three b plus nine b squared plus twenty-seven b cubed, and so on, equals four sevenths.
+
+00:01:35.417 --> 00:01:37.364
+Divide the second term by the first:
+
+00:01:37.584 --> 00:01:39.056
+the ratio is three b.
+
+00:01:39.396 --> 00:01:42.531
+Nine b squared over three b is also three b.
+
+00:01:42.871 --> 00:01:44.575
+So the series is geometric.
+
+00:01:44.995 --> 00:01:48.269
+The sum to infinity is one over one minus three b.
+
+00:01:48.689 --> 00:01:50.064
+Multiply crosswise:
+
+00:01:50.284 --> 00:01:52.415
+seven equals four minus twelve b.
+
+00:01:52.755 --> 00:01:56.008
+So b is minus three over twelve, minus one quarter.
+
+00:01:56.428 --> 00:01:57.771
+Now check the condition.
+
+00:01:58.111 --> 00:02:02.150
+r is minus three quarters, and its modulus is smaller than one.
+
+00:02:02.490 --> 00:02:03.919
+So the solution is valid.
+
+00:02:05.089 --> 00:02:06.635
+Remember the sum of n terms.
+
+00:02:07.055 --> 00:02:10.280
+The sum to infinity is u one over one minus r.
+
+00:02:10.700 --> 00:02:14.299
+It exists only if the modulus of r is smaller than one.
+
+00:02:14.639 --> 00:02:15.647
+Write this down.

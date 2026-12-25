@@ -1,0 +1,118 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.762
+The mean and the standard deviation of a binomial variable.
+
+00:00:04.102 --> 00:00:09.524
+You will learn the formulas, what they mean, how p changes the shape, and how to find n and p.
+
+00:00:10.693 --> 00:00:12.645
+X is binomial with n and p.
+
+00:00:12.985 --> 00:00:15.256
+The expected value is n times p.
+
+00:00:15.676 --> 00:00:16.522
+For example:
+
+00:00:16.743 --> 00:00:20.836
+twenty trials, and the probability of a success is 0.3.
+
+00:00:21.177 --> 00:00:25.290
+Then on average there are twenty times 0.3, six successes.
+
+00:00:25.711 --> 00:00:26.851
+This is an average.
+
+00:00:27.192 --> 00:00:30.862
+In one experiment you can get four, or seven, or another number.
+
+00:00:32.031 --> 00:00:34.910
+The variance is n times p times one minus p.
+
+00:00:35.250 --> 00:00:38.126
+The standard deviation, sigma, is its square root.
+
+00:00:38.547 --> 00:00:41.986
+Sigma measures how far the values usually are from the mean.
+
+00:00:42.327 --> 00:00:45.433
+Take n equals forty and p equals 0.9.
+
+00:00:45.772 --> 00:00:47.162
+The mean is thirty-six.
+
+00:00:47.582 --> 00:00:51.172
+Sigma is the root of 3.6, about 1.9.
+
+00:00:51.512 --> 00:00:54.396
+So most values are between thirty-four and thirty-eight.
+
+00:00:55.566 --> 00:00:59.113
+If p is 0.5, the distribution is symmetric.
+
+00:00:59.533 --> 00:01:05.530
+If p is smaller than 0.5, most values are small, and the longer tail is on the right.
+
+00:01:05.950 --> 00:01:10.110
+If p is larger than 0.5, the longer tail is on the left.
+
+00:01:11.280 --> 00:01:15.050
+Giving the variance when the question asks for the standard deviation.
+
+00:01:15.470 --> 00:01:16.914
+Sigma is the square root.
+
+00:01:17.254 --> 00:01:19.249
+On the way back, square sigma first:
+
+00:01:19.469 --> 00:01:21.908
+if sigma is three, the variance is nine.
+
+00:01:23.079 --> 00:01:24.399
+Exam-style question.
+
+00:01:24.740 --> 00:01:26.690
+X is binomial with n and p.
+
+00:01:27.030 --> 00:01:29.585
+It has mean twelve and variance 4.8.
+
+00:01:29.925 --> 00:01:31.106
+Find n and p.
+
+00:01:31.526 --> 00:01:33.869
+Write both formulas with the given numbers.
+
+00:01:34.289 --> 00:01:36.423
+Divide the second equation by the first.
+
+00:01:36.763 --> 00:01:39.627
+n p cancels, and one minus p remains.
+
+00:01:40.047 --> 00:01:41.699
+So p is 0.6.
+
+00:01:42.119 --> 00:01:42.780
+Now n:
+
+00:01:43.000 --> 00:01:45.693
+twelve divided by 0.6 is twenty.
+
+00:01:46.113 --> 00:01:46.670
+Check:
+
+00:01:46.890 --> 00:01:51.173
+twenty times 0.6 times 0.4 is 4.8.
+
+00:01:52.343 --> 00:01:53.022
+Remember:
+
+00:01:53.242 --> 00:01:54.396
+the mean is n p.
+
+00:01:54.816 --> 00:01:58.097
+Sigma is the square root of n p times one minus p.
+
+00:01:58.517 --> 00:02:01.963
+If n and p are unknown, divide the variance by the mean.

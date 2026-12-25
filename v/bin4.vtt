@@ -1,0 +1,139 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.041
+At least, at most, more than, fewer than.
+
+00:00:02.382 --> 00:00:06.255
+You will learn how to translate each of these into the calculator command.
+
+00:00:07.425 --> 00:00:10.479
+Take n equals ten and p equals 0.5.
+
+00:00:10.818 --> 00:00:12.769
+binom p d f gives one bar:
+
+00:00:12.989 --> 00:00:14.916
+the probability of exactly k.
+
+00:00:15.336 --> 00:00:19.112
+binom c d f gives the sum of the bars from zero to k:
+
+00:00:19.332 --> 00:00:21.050
+the probability of at most k.
+
+00:00:21.470 --> 00:00:23.642
+So c d f always starts at zero.
+
+00:00:23.982 --> 00:00:26.580
+Every other question must be written with at most.
+
+00:00:27.750 --> 00:00:28.678
+Fewer than four:
+
+00:00:28.898 --> 00:00:30.493
+the values zero to three.
+
+00:00:30.833 --> 00:00:32.003
+That is at most three.
+
+00:00:32.423 --> 00:00:33.352
+At least five:
+
+00:00:33.572 --> 00:00:34.989
+the values five to ten.
+
+00:00:35.329 --> 00:00:38.187
+Take everything, one, and remove zero to four.
+
+00:00:38.607 --> 00:00:39.575
+More than five:
+
+00:00:39.795 --> 00:00:41.188
+the values six to ten.
+
+00:00:41.528 --> 00:00:42.946
+Remove zero to five.
+
+00:00:43.366 --> 00:00:44.513
+From three to six:
+
+00:00:44.733 --> 00:00:47.511
+take zero to six, and remove zero to two.
+
+00:00:48.681 --> 00:00:50.529
+If you are not sure, write two lists.
+
+00:00:50.869 --> 00:00:52.561
+First the values that you want.
+
+00:00:52.901 --> 00:00:54.729
+Then the values that you must remove.
+
+00:00:55.149 --> 00:00:56.660
+For at least five, out of ten:
+
+00:00:56.880 --> 00:00:58.620
+you want five, six, up to ten.
+
+00:00:58.960 --> 00:01:00.466
+You remove zero to four.
+
+00:01:00.806 --> 00:01:03.751
+The last number that you remove goes into the command.
+
+00:01:04.921 --> 00:01:06.585
+Removing one value too many.
+
+00:01:07.005 --> 00:01:10.583
+This also removes five, but five belongs to at least five.
+
+00:01:10.923 --> 00:01:13.383
+So for at least k, use k minus one.
+
+00:01:14.553 --> 00:01:15.874
+Exam-style question.
+
+00:01:16.214 --> 00:01:19.436
+X is binomial with twenty and 0.85.
+
+00:01:19.776 --> 00:01:22.485
+Find the probability that X is at least eighteen.
+
+00:01:22.905 --> 00:01:24.992
+We want eighteen, nineteen and twenty.
+
+00:01:25.331 --> 00:01:27.369
+So we remove zero to seventeen.
+
+00:01:27.789 --> 00:01:30.595
+One minus the probability of at most seventeen.
+
+00:01:31.015 --> 00:01:36.179
+On the calculator, use c d f with twenty, 0.85, and seventeen.
+
+00:01:36.519 --> 00:01:38.593
+It gives 0.595.
+
+00:01:39.013 --> 00:01:42.622
+So the probability is about 0.405.
+
+00:01:43.792 --> 00:01:45.729
+The three orange bars are the answer:
+
+00:01:45.949 --> 00:01:54.563
+0.229, plus 0.137, plus 0.039, is 0.405.
+
+00:01:55.733 --> 00:01:56.412
+Remember:
+
+00:01:56.632 --> 00:01:58.339
+c d f means at most k.
+
+00:01:58.759 --> 00:01:59.577
+At least k:
+
+00:01:59.797 --> 00:02:01.945
+one minus at most k minus one.
+
+00:02:02.365 --> 00:02:07.070
+If you are not sure, write the values that you want and the values that you remove.

@@ -1,0 +1,145 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.559
+Geometric sequences.
+
+00:00:01.899 --> 00:00:08.195
+You will learn what they are, how to use them for percentages, and how to prove that a sequence is geometric.
+
+00:00:09.365 --> 00:00:13.519
+In a geometric sequence, you multiply by the same number each time.
+
+00:00:13.859 --> 00:00:16.274
+Three, six, twelve, twenty-four, forty-eight.
+
+00:00:16.695 --> 00:00:19.112
+This number is called the common ratio, r.
+
+00:00:19.452 --> 00:00:20.474
+Here r is two.
+
+00:00:20.814 --> 00:00:23.562
+To find it, divide a term by the term before it.
+
+00:00:23.982 --> 00:00:27.419
+The points do not lie on a line, but on an exponential curve.
+
+00:00:27.759 --> 00:00:29.902
+The differences also double each time.
+
+00:00:31.072 --> 00:00:36.289
+From the first term to the term n, you multiply by r exactly n minus one times.
+
+00:00:36.709 --> 00:00:41.137
+If the sequence starts with u zero, it is u zero times r to the n.
+
+00:00:41.557 --> 00:00:47.633
+For example, the tenth term here is three times two to the nine, one thousand five hundred and thirty-six.
+
+00:00:48.053 --> 00:00:54.257
+For three consecutive terms a, b, c, the ratio is the same, so b squared equals a c.
+
+00:00:55.427 --> 00:00:58.915
+A constant percentage always gives a geometric sequence.
+
+00:00:59.255 --> 00:01:00.844
+An increase of five percent:
+
+00:01:01.064 --> 00:01:05.651
+multiply by one plus 0.05, 1.05.
+
+00:01:06.071 --> 00:01:07.657
+A decrease of twelve percent:
+
+00:01:07.877 --> 00:01:12.015
+multiply by one minus 0.12, 0.88.
+
+00:01:12.435 --> 00:01:14.562
+One thousand euros after ten years:
+
+00:01:14.782 --> 00:01:22.480
+with plus five percent about one thousand six hundred and twenty-nine, with minus twelve percent about two hundred and seventy-nine.
+
+00:01:22.900 --> 00:01:29.710
+If interest is added several times a year, divide the yearly rate by that number of periods, and count the periods.
+
+00:01:30.880 --> 00:01:32.831
+Checking three terms is not a proof.
+
+00:01:33.171 --> 00:01:36.817
+Show for every n that the next term is a constant times the term.
+
+00:01:37.237 --> 00:01:37.941
+Example:
+
+00:01:38.161 --> 00:01:40.565
+v n equals five times three to the n.
+
+00:01:40.905 --> 00:01:46.287
+v n plus one is five times three to the n plus one, which is three times v n.
+
+00:01:46.627 --> 00:01:48.996
+So it is geometric with ratio three.
+
+00:01:50.166 --> 00:01:51.477
+Adding the percentages.
+
+00:01:51.897 --> 00:01:54.627
+Each increase is calculated from the new value.
+
+00:01:54.967 --> 00:01:56.001
+So multiply:
+
+00:01:56.221 --> 00:02:03.298
+1.05 to the three is about 1.158, an increase of 15.8 percent.
+
+00:02:04.468 --> 00:02:05.519
+Exam question.
+
+00:02:05.859 --> 00:02:11.822
+Three, k, and k squared minus eighteen are consecutive terms of a geometric sequence.
+
+00:02:12.162 --> 00:02:12.992
+Find k.
+
+00:02:13.412 --> 00:02:16.403
+The ratio between consecutive terms is constant.
+
+00:02:16.823 --> 00:02:18.334
+Multiply by three k.
+
+00:02:18.674 --> 00:02:19.420
+Expand.
+
+00:02:19.760 --> 00:02:23.322
+Two k squared is fifty-four, so k squared is twenty-seven.
+
+00:02:23.742 --> 00:02:25.853
+Root twenty-seven is three root three.
+
+00:02:26.194 --> 00:02:29.031
+There are two solutions, positive and negative.
+
+00:02:29.451 --> 00:02:30.008
+Check:
+
+00:02:30.228 --> 00:02:34.390
+the terms are three, three root three, and nine, with ratio root three.
+
+00:02:34.730 --> 00:02:38.062
+With the negative value, the ratio is minus root three.
+
+00:02:38.402 --> 00:02:39.513
+Both are possible.
+
+00:02:40.683 --> 00:02:41.362
+Remember:
+
+00:02:41.582 --> 00:02:45.810
+geometric means that you always multiply by the same number r.
+
+00:02:46.230 --> 00:02:50.027
+The n-th term is u one times r to the n minus one.
+
+00:02:50.447 --> 00:02:55.245
+A percentage change gives a ratio of one plus or minus the percentage.

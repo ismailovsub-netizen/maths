@@ -1,0 +1,175 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.178
+A Bac question that comes back often.
+
+00:00:02.518 --> 00:00:05.627
+A sequence is neither arithmetic nor geometric.
+
+00:00:05.967 --> 00:00:11.600
+You will learn how to change it into a geometric one, how to write the proof, and how to find the limit.
+
+00:00:12.770 --> 00:00:15.264
+Each term is calculated from the one before it:
+
+00:00:15.484 --> 00:00:17.514
+multiply by a, then add b.
+
+00:00:17.934 --> 00:00:22.662
+For example a equals one half, b equals four, and u zero equals two.
+
+00:00:23.002 --> 00:00:26.037
+Two, five, 6.5, 7.25.
+
+00:00:26.457 --> 00:00:32.323
+The differences are three, 1.5 and 0.75, so it is not arithmetic.
+
+00:00:32.663 --> 00:00:38.104
+Five over two is not equal to 6.5 over five, so it is not geometric.
+
+00:00:39.274 --> 00:00:41.607
+On the graph, the terms approach a fixed number.
+
+00:00:42.027 --> 00:00:42.842
+Call it l.
+
+00:00:43.182 --> 00:00:46.452
+If a term were equal to l, the next term would also be l.
+
+00:00:46.791 --> 00:00:48.410
+So l solves this equation.
+
+00:00:48.830 --> 00:00:49.333
+Here:
+
+00:00:49.553 --> 00:00:51.485
+l equals one half l plus four.
+
+00:00:51.825 --> 00:00:52.823
+So l is eight.
+
+00:00:53.243 --> 00:00:55.888
+Now look at the differences u n minus eight:
+
+00:00:56.108 --> 00:00:59.001
+minus six, minus three, minus 1.5.
+
+00:00:59.341 --> 00:01:01.292
+Each one is half of the previous one.
+
+00:01:01.632 --> 00:01:04.376
+These differences form a geometric sequence.
+
+00:01:05.546 --> 00:01:07.840
+Define v n as u n minus l.
+
+00:01:08.180 --> 00:01:11.374
+You must show that v n plus one is a times v n.
+
+00:01:11.794 --> 00:01:12.558
+Step one:
+
+00:01:12.778 --> 00:01:15.273
+write v n plus one with the definition.
+
+00:01:15.693 --> 00:01:16.485
+Step two:
+
+00:01:16.705 --> 00:01:19.775
+replace u n plus one with the rule of the sequence.
+
+00:01:20.195 --> 00:01:20.997
+Step three:
+
+00:01:21.217 --> 00:01:23.594
+simplify, and take a out as a factor.
+
+00:01:24.014 --> 00:01:24.812
+Step four:
+
+00:01:25.032 --> 00:01:26.318
+the bracket is v n.
+
+00:01:26.658 --> 00:01:27.783
+Write the conclusion.
+
+00:01:28.203 --> 00:01:30.991
+So v is geometric with ratio one half.
+
+00:01:32.161 --> 00:01:34.006
+Now you can write v n directly:
+
+00:01:34.226 --> 00:01:36.768
+the first term times the ratio to the n.
+
+00:01:37.108 --> 00:01:39.559
+v zero is two minus eight, minus six.
+
+00:01:39.979 --> 00:01:40.687
+Go back:
+
+00:01:40.907 --> 00:01:42.589
+u n is v n plus eight.
+
+00:01:43.009 --> 00:01:46.540
+One half to the n tends to zero, so u n tends to eight.
+
+00:01:47.710 --> 00:01:52.465
+Calculating v zero, v one and v two, and concluding from these numbers.
+
+00:01:52.885 --> 00:01:54.771
+That is only a check for three terms.
+
+00:01:55.111 --> 00:01:57.126
+The proof must work with the letter n.
+
+00:01:58.296 --> 00:01:59.347
+Exam question.
+
+00:01:59.687 --> 00:02:04.127
+u one is three, and u n plus one is three quarters u n plus five.
+
+00:02:04.467 --> 00:02:06.323
+Let v n be u n minus twenty.
+
+00:02:06.663 --> 00:02:09.534
+Prove that v is geometric, and find u n.
+
+00:02:09.954 --> 00:02:13.284
+Start with the definition, and use the rule of the sequence.
+
+00:02:13.704 --> 00:02:15.368
+Simplify, and factorise.
+
+00:02:15.708 --> 00:02:18.365
+Fifteen divided by three quarters is twenty.
+
+00:02:18.785 --> 00:02:21.839
+So v is geometric with ratio three quarters.
+
+00:02:22.259 --> 00:02:25.269
+v one is three minus twenty, minus seventeen.
+
+00:02:25.609 --> 00:02:28.858
+The index starts at one, so the power is n minus one.
+
+00:02:29.278 --> 00:02:30.086
+Add twenty.
+
+00:02:30.426 --> 00:02:33.831
+And because the power tends to zero, u n tends to twenty.
+
+00:02:35.001 --> 00:02:35.680
+Remember:
+
+00:02:35.900 --> 00:02:38.399
+find l from l equals a l plus b.
+
+00:02:38.819 --> 00:02:39.557
+The proof:
+
+00:02:39.777 --> 00:02:42.559
+definition, rule, factorise, conclusion.
+
+00:02:42.979 --> 00:02:48.857
+Then u n is v n plus l, and the limit is l if the modulus of a is smaller than one.

@@ -1,0 +1,130 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.191
+At least one success, and how to find the number of trials.
+
+00:00:03.530 --> 00:00:07.775
+You will learn the formula, the method with logarithms, and when to round up.
+
+00:00:08.945 --> 00:00:10.794
+The opposite of at least one is none.
+
+00:00:11.214 --> 00:00:13.783
+None means n failures, one after the other.
+
+00:00:14.123 --> 00:00:16.392
+Each has the probability one minus p.
+
+00:00:16.732 --> 00:00:20.014
+So the probability of none is one minus p, to the n.
+
+00:00:20.434 --> 00:00:22.430
+And at least one is one minus this.
+
+00:00:22.850 --> 00:00:26.693
+For example, p is 0.1 and you try five times:
+
+00:00:26.913 --> 00:00:31.206
+one minus 0.9 to the five is about 0.41.
+
+00:00:32.376 --> 00:00:37.913
+This graph shows the probability of at least one success, for p equals 0.1.
+
+00:00:38.253 --> 00:00:41.100
+With each trial it increases, and it tends to one.
+
+00:00:41.520 --> 00:00:44.408
+From which n is it at least 0.95?
+
+00:00:44.748 --> 00:00:47.318
+The points reach the line at n equals twenty-nine.
+
+00:00:48.488 --> 00:00:49.847
+Now by calculation.
+
+00:00:50.187 --> 00:00:51.476
+Write the inequality.
+
+00:00:51.896 --> 00:00:53.032
+Isolate the power.
+
+00:00:53.372 --> 00:00:56.116
+Subtract one, and multiply by minus one:
+
+00:00:56.336 --> 00:00:57.521
+the sign reverses.
+
+00:00:57.941 --> 00:01:00.495
+Take the natural logarithm of both sides.
+
+00:01:00.835 --> 00:01:02.669
+The exponent n comes to the front.
+
+00:01:03.089 --> 00:01:05.480
+Divide by ln of 0.9.
+
+00:01:05.820 --> 00:01:08.558
+It is negative, so the sign reverses again.
+
+00:01:08.978 --> 00:01:10.958
+n is a whole number, so round up:
+
+00:01:11.178 --> 00:01:11.991
+twenty-nine.
+
+00:01:13.161 --> 00:01:14.711
+Rounding to the nearest number.
+
+00:01:15.131 --> 00:01:19.733
+With twenty-eight trials the probability is only 0.948.
+
+00:01:20.073 --> 00:01:23.800
+n must be larger than 28.4, so always round up.
+
+00:01:24.970 --> 00:01:26.291
+Exam-style question.
+
+00:01:26.631 --> 00:01:29.574
+Four percent of the lamps from a factory are faulty.
+
+00:01:29.914 --> 00:01:36.207
+How many must be tested, so that the probability of at least one faulty lamp is at least 0.5?
+
+00:01:36.627 --> 00:01:41.530
+p is 0.04, so one minus p is 0.96.
+
+00:01:41.950 --> 00:01:44.547
+Write the inequality, and isolate the power.
+
+00:01:44.967 --> 00:01:45.851
+Take ln.
+
+00:01:46.271 --> 00:01:50.148
+Divide by ln of 0.96, which is negative.
+
+00:01:50.488 --> 00:01:51.674
+The sign reverses:
+
+00:01:51.894 --> 00:01:53.850
+n is at least 16.98.
+
+00:01:54.270 --> 00:01:55.672
+So at least seventeen lamps.
+
+00:01:56.842 --> 00:01:57.521
+Remember:
+
+00:01:57.741 --> 00:02:00.569
+at least one is one minus one minus p to the n.
+
+00:02:00.989 --> 00:02:01.796
+To find n:
+
+00:02:02.016 --> 00:02:04.045
+isolate the power, and take ln.
+
+00:02:04.465 --> 00:02:07.945
+Dividing by the negative logarithm reverses the sign.
+
+00:02:08.285 --> 00:02:09.002
+Round up.

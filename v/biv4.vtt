@@ -1,0 +1,142 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.046
+Non-linear data.
+
+00:00:01.386 --> 00:00:09.231
+You will learn how to see that a line does not fit, how ln of y makes an exponential trend linear, and how to read the percentage growth.
+
+00:00:10.401 --> 00:00:11.924
+These points follow a curve.
+
+00:00:12.264 --> 00:00:16.297
+With a line, the points are above it at both ends, and below it in the middle.
+
+00:00:16.717 --> 00:00:19.063
+Then compare other models on the calculator.
+
+00:00:19.403 --> 00:00:23.718
+Choose the one with the largest r squared that also fits the situation.
+
+00:00:24.138 --> 00:00:26.665
+Here an exponential model fits much better.
+
+00:00:27.835 --> 00:00:30.597
+Take y equals a times e to the b x.
+
+00:00:30.937 --> 00:00:32.586
+Apply ln to both sides.
+
+00:00:33.006 --> 00:00:34.184
+Use the log laws:
+
+00:00:34.404 --> 00:00:36.827
+ln y is ln a, plus b x.
+
+00:00:37.247 --> 00:00:39.027
+This is the equation of a line.
+
+00:00:39.367 --> 00:00:42.151
+The slope is b, and the intercept is ln a.
+
+00:00:43.321 --> 00:00:44.755
+Here are the points with y.
+
+00:00:45.095 --> 00:00:47.216
+Now replace each y by ln y.
+
+00:00:47.636 --> 00:00:49.473
+The points now lie close to a line.
+
+00:00:49.813 --> 00:00:51.875
+So the exponential model is suitable.
+
+00:00:53.045 --> 00:00:56.486
+First, calculate z equals ln y for each point.
+
+00:00:56.826 --> 00:00:59.185
+Second, find the regression line for z.
+
+00:00:59.525 --> 00:01:00.859
+Third, go back with e.
+
+00:01:01.279 --> 00:01:01.983
+Example:
+
+00:01:02.203 --> 00:01:05.510
+ln y is 0.3 x plus 1.2.
+
+00:01:05.850 --> 00:01:10.379
+Then y is e to the 1.2, times e to the 0.3 x.
+
+00:01:10.719 --> 00:01:13.710
+e to the 1.2 is about 3.32.
+
+00:01:14.880 --> 00:01:21.277
+In y equals a times b to the x, y is multiplied by b each time x increases by one.
+
+00:01:21.697 --> 00:01:24.487
+So the growth is b minus one, as a percentage.
+
+00:01:24.827 --> 00:01:28.201
+With 1.14, y grows by 14 percent.
+
+00:01:28.621 --> 00:01:31.155
+With base e, use b equals e to the k.
+
+00:01:31.495 --> 00:01:37.273
+For k equals 0.3, that is 1.35, so plus 35 percent.
+
+00:01:38.443 --> 00:01:41.644
+Reading 0.3 in the exponent as 30 percent.
+
+00:01:42.064 --> 00:01:44.459
+First calculate e to the 0.3.
+
+00:01:44.799 --> 00:01:48.571
+It is 1.35, so the growth is 35 percent.
+
+00:01:49.741 --> 00:01:50.792
+Exam question.
+
+00:01:51.132 --> 00:01:59.060
+The output of a solar park is 85 times 1.12 to the x megawatts, x years after 2015.
+
+00:01:59.400 --> 00:02:03.559
+Give the yearly growth, and the first year with more than three hundred megawatts.
+
+00:02:03.979 --> 00:02:08.696
+The factor is 1.12, so the output grows by twelve percent per year.
+
+00:02:09.116 --> 00:02:10.332
+Now the inequality.
+
+00:02:10.672 --> 00:02:12.012
+Divide by 85.
+
+00:02:12.432 --> 00:02:15.892
+Take ln, and divide by ln of 1.12.
+
+00:02:16.232 --> 00:02:18.267
+It is positive, so the sign stays.
+
+00:02:18.607 --> 00:02:21.059
+x is larger than 11.13.
+
+00:02:21.479 --> 00:02:23.722
+The first whole year is x equals twelve.
+
+00:02:24.062 --> 00:02:27.792
+2015 plus twelve is 2027.
+
+00:02:28.962 --> 00:02:29.641
+Remember:
+
+00:02:29.861 --> 00:02:33.450
+if ln y is linear in x, the model is exponential.
+
+00:02:33.869 --> 00:02:35.344
+Go back with e to the power.
+
+00:02:35.764 --> 00:02:37.727
+The growth is the factor minus one.

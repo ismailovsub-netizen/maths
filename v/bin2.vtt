@@ -1,0 +1,157 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.235
+The binomial model.
+
+00:00:01.575 --> 00:00:07.226
+You will learn when you may use it, where its formula comes from, and how to calculate one probability.
+
+00:00:08.396 --> 00:00:10.667
+X counts the successes in n trials.
+
+00:00:11.007 --> 00:00:13.442
+The model is allowed under four conditions.
+
+00:00:13.782 --> 00:00:15.593
+The number of trials n is fixed.
+
+00:00:15.933 --> 00:00:17.592
+Each trial has two results:
+
+00:00:17.812 --> 00:00:19.015
+success or failure.
+
+00:00:19.355 --> 00:00:22.440
+The probability p of a success is always the same.
+
+00:00:22.780 --> 00:00:24.284
+The trials are independent.
+
+00:00:24.704 --> 00:00:25.601
+Then you write:
+
+00:00:25.821 --> 00:00:27.772
+X is binomial with n and p.
+
+00:00:28.192 --> 00:00:31.929
+In the exam, write these conditions with the words of the question.
+
+00:00:33.099 --> 00:00:34.641
+You roll a die three times.
+
+00:00:34.981 --> 00:00:37.798
+What is the probability of exactly two sixes?
+
+00:00:38.218 --> 00:00:39.436
+One possible order:
+
+00:00:39.656 --> 00:00:41.056
+six, six, no six.
+
+00:00:41.396 --> 00:00:45.842
+Its probability is one sixth, times one sixth, times five sixths.
+
+00:00:46.262 --> 00:00:50.081
+But there are two other orders, and each one has the same probability.
+
+00:00:50.501 --> 00:00:53.138
+So multiply by three, the number of orders.
+
+00:00:54.308 --> 00:00:56.249
+For k successes in n trials:
+
+00:00:56.469 --> 00:01:03.930
+p to the k, for the successes, one minus p to the n minus k, for the failures, and the number of orders, n over k.
+
+00:01:04.350 --> 00:01:08.916
+n over k is the number of ways to choose the k places for the successes.
+
+00:01:09.256 --> 00:01:11.324
+On the calculator it is n C r.
+
+00:01:11.744 --> 00:01:16.735
+This is the whole distribution for n equals ten and p equals 0.3.
+
+00:01:17.075 --> 00:01:18.737
+The most likely value is three.
+
+00:01:19.907 --> 00:01:24.238
+If you choose people without replacement, p changes a little after each choice.
+
+00:01:24.658 --> 00:01:28.537
+In a very large group the change is so small that you can ignore it.
+
+00:01:28.877 --> 00:01:33.671
+So for a small sample from a large population, you may use the binomial model.
+
+00:01:34.841 --> 00:01:36.382
+Forgetting the number of orders.
+
+00:01:36.802 --> 00:01:39.271
+This is the probability of one order only.
+
+00:01:39.611 --> 00:01:41.223
+The powers must add up to n:
+
+00:01:41.443 --> 00:01:42.825
+two plus four is six.
+
+00:01:43.165 --> 00:01:44.279
+That is a good check.
+
+00:01:45.449 --> 00:01:46.770
+Exam-style question.
+
+00:01:47.110 --> 00:01:50.469
+Thirty percent of the students at a large school walk to school.
+
+00:01:50.809 --> 00:01:52.761
+Six students are chosen at random.
+
+00:01:53.101 --> 00:01:56.097
+Find the probability that exactly two of them walk.
+
+00:01:56.517 --> 00:01:57.566
+Name the variable.
+
+00:01:57.906 --> 00:02:00.664
+X is the number of students, out of six, who walk.
+
+00:02:01.084 --> 00:02:05.511
+There are six independent trials with the same p, because the school is large.
+
+00:02:05.851 --> 00:02:09.008
+So X is binomial with six and 0.3.
+
+00:02:09.428 --> 00:02:11.112
+Substitute into the formula:
+
+00:02:11.332 --> 00:02:12.160
+k is two.
+
+00:02:12.580 --> 00:02:14.113
+Six over two is fifteen.
+
+00:02:14.453 --> 00:02:21.748
+Fifteen times 0.09 times 0.2401 is about 0.324.
+
+00:02:22.918 --> 00:02:24.500
+This is the distribution.
+
+00:02:24.840 --> 00:02:26.549
+The bar for two is the highest.
+
+00:02:27.719 --> 00:02:29.310
+Remember the four conditions:
+
+00:02:29.530 --> 00:02:33.709
+fixed n, success or failure, the same p, independent trials.
+
+00:02:34.129 --> 00:02:34.962
+The formula:
+
+00:02:35.182 --> 00:02:37.750
+orders, times successes, times failures.
+
+00:02:38.170 --> 00:02:39.539
+The powers add up to n.

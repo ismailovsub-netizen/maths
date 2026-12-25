@@ -1,0 +1,136 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.297
+Scatter diagrams, and the correlation coefficient r.
+
+00:00:03.637 --> 00:00:10.231
+You will learn how to read r, how to describe a correlation, and why a correlation is not a proof of a cause.
+
+00:00:11.401 --> 00:00:14.413
+Two values are measured for each person or object.
+
+00:00:14.753 --> 00:00:16.146
+Each pair is one point.
+
+00:00:16.566 --> 00:00:19.425
+x is the variable that may explain the other one.
+
+00:00:19.765 --> 00:00:24.065
+For example, x is the years of experience, and y is the salary.
+
+00:00:24.485 --> 00:00:26.644
+Here y increases when x increases:
+
+00:00:26.864 --> 00:00:28.282
+positive correlation.
+
+00:00:28.702 --> 00:00:30.909
+Here y decreases when x increases:
+
+00:00:31.129 --> 00:00:32.517
+negative correlation.
+
+00:00:32.937 --> 00:00:34.363
+And here there is no trend:
+
+00:00:34.583 --> 00:00:35.714
+no correlation.
+
+00:00:36.884 --> 00:00:40.389
+The calculator gives a number r between minus one and one.
+
+00:00:40.729 --> 00:00:43.451
+It measures how close the points are to a straight line.
+
+00:00:43.871 --> 00:00:47.454
+When the points move away from the line, r gets closer to zero.
+
+00:00:47.874 --> 00:00:49.385
+The sign gives the direction.
+
+00:00:49.725 --> 00:00:52.514
+Here r is negative, because y decreases.
+
+00:00:52.934 --> 00:00:55.256
+The size, without the sign, gives the strength.
+
+00:00:56.426 --> 00:00:57.765
+These are the words to use.
+
+00:00:58.105 --> 00:01:00.476
+From 0.95, very strong.
+
+00:01:00.816 --> 00:01:02.892
+From 0.87, strong.
+
+00:01:03.232 --> 00:01:05.298
+From 0.7, moderate.
+
+00:01:05.638 --> 00:01:08.629
+From 0.5, weak, and below, very weak.
+
+00:01:09.799 --> 00:01:10.811
+Give four things:
+
+00:01:11.031 --> 00:01:14.353
+the strength, the direction, linear or not, and outliers.
+
+00:01:14.693 --> 00:01:16.374
+Use the names of the variables.
+
+00:01:16.794 --> 00:01:19.119
+An outlier is a point far from the trend.
+
+00:01:19.459 --> 00:01:21.443
+One such point changes r a lot.
+
+00:01:22.613 --> 00:01:24.364
+Concluding that x causes y.
+
+00:01:24.784 --> 00:01:27.336
+A strong correlation does not prove a cause.
+
+00:01:27.676 --> 00:01:29.700
+A third variable may influence both.
+
+00:01:30.120 --> 00:01:33.446
+For example, towns with more shops have more accidents.
+
+00:01:33.786 --> 00:01:36.683
+Both numbers depend on the number of people in the town.
+
+00:01:37.853 --> 00:01:38.904
+Exam question.
+
+00:01:39.244 --> 00:01:45.481
+For twelve employees, the correlation between years of experience and salary is 0.94.
+
+00:01:45.821 --> 00:01:46.653
+Describe it.
+
+00:01:47.073 --> 00:01:53.199
+0.94 is between 0.87 and 0.95, so it is strong.
+
+00:01:53.619 --> 00:01:56.707
+r is positive, so the correlation is positive.
+
+00:01:57.127 --> 00:01:59.933
+Write one sentence with the names of the variables.
+
+00:02:00.353 --> 00:02:02.046
+And one sentence in context.
+
+00:02:03.216 --> 00:02:03.895
+Remember:
+
+00:02:04.115 --> 00:02:06.010
+r is between minus one and one.
+
+00:02:06.350 --> 00:02:09.221
+The sign is the direction, the size is the strength.
+
+00:02:09.641 --> 00:02:13.177
+Describe strength, direction, linear or not, and outliers.
+
+00:02:13.597 --> 00:02:15.658
+A correlation does not prove a cause.

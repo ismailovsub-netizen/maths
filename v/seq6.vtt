@@ -1,0 +1,145 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.159
+Increasing sequences, and the question:
+
+00:00:02.379 --> 00:00:03.243
+from which n?
+
+00:00:03.583 --> 00:00:09.847
+You will learn how to prove that a sequence increases, and how to find the first term that passes a given value.
+
+00:00:11.017 --> 00:00:15.241
+A sequence is increasing if every term is larger than the one before it.
+
+00:00:15.661 --> 00:00:18.329
+So look at the difference of two consecutive terms.
+
+00:00:18.669 --> 00:00:20.483
+It must be positive for every n.
+
+00:00:20.903 --> 00:00:24.905
+If the difference is negative for every n, the sequence is decreasing.
+
+00:00:26.075 --> 00:00:30.036
+u n equals nine minus five times 0.6 to the n.
+
+00:00:30.376 --> 00:00:31.432
+Write the difference.
+
+00:00:31.852 --> 00:00:35.164
+Take five times 0.6 to the n as a factor.
+
+00:00:35.504 --> 00:00:38.451
+One minus 0.6 is 0.4.
+
+00:00:38.871 --> 00:00:41.943
+A power of 0.6 is always positive.
+
+00:00:42.283 --> 00:00:44.499
+So the difference is positive for every n:
+
+00:00:44.719 --> 00:00:46.310
+the sequence is increasing.
+
+00:00:47.480 --> 00:00:48.397
+Three cases.
+
+00:00:48.737 --> 00:00:53.163
+If the modulus of r is smaller than one, r to the n tends to zero.
+
+00:00:53.583 --> 00:00:56.867
+If r is larger than one, it tends to plus infinity.
+
+00:00:57.287 --> 00:01:02.613
+If r is minus one or smaller, the sign changes at every term, and there is no limit.
+
+00:01:03.783 --> 00:01:09.369
+From which n is five times 0.7 to the n smaller than 0.01?
+
+00:01:09.789 --> 00:01:10.924
+Isolate the power:
+
+00:01:11.144 --> 00:01:12.328
+divide by five.
+
+00:01:12.668 --> 00:01:14.212
+Take ln of both sides.
+
+00:01:14.552 --> 00:01:16.227
+The exponent comes to the front.
+
+00:01:16.647 --> 00:01:19.246
+Now divide by ln 0.7.
+
+00:01:19.586 --> 00:01:26.401
+This number is negative, because 0.7 is smaller than one, so the sign of the inequality reverses.
+
+00:01:26.821 --> 00:01:29.624
+n is a whole number, so the first one is eighteen.
+
+00:01:30.794 --> 00:01:35.021
+Dividing by ln 0.7 without reversing the sign.
+
+00:01:35.441 --> 00:01:36.473
+Check with a value:
+
+00:01:36.693 --> 00:01:42.254
+for n equals one, 0.7 is not smaller than 0.002.
+
+00:01:42.594 --> 00:01:45.346
+So the small values of n are not the solution.
+
+00:01:46.516 --> 00:01:47.567
+Exam question.
+
+00:01:47.907 --> 00:01:51.868
+u n equals nine minus five times 0.6 to the n.
+
+00:01:52.208 --> 00:01:55.246
+From which n is u n greater than 8.99?
+
+00:01:55.666 --> 00:01:56.955
+Write the inequality.
+
+00:01:57.295 --> 00:02:01.560
+Subtract nine, and change all signs, so the inequality reverses.
+
+00:02:01.980 --> 00:02:03.163
+Divide by five.
+
+00:02:03.583 --> 00:02:04.467
+Take ln.
+
+00:02:04.887 --> 00:02:07.020
+ln 0.6 is negative:
+
+00:02:07.240 --> 00:02:08.958
+divide, and reverse the sign.
+
+00:02:09.298 --> 00:02:11.353
+The quotient is about 12.2.
+
+00:02:11.773 --> 00:02:12.482
+Round up:
+
+00:02:12.702 --> 00:02:14.188
+from n equals thirteen.
+
+00:02:15.358 --> 00:02:16.037
+Remember:
+
+00:02:16.257 --> 00:02:21.280
+increasing means that u n plus one minus u n is positive for every n.
+
+00:02:21.700 --> 00:02:23.695
+For an unknown exponent, take ln.
+
+00:02:24.115 --> 00:02:26.688
+ln of a number below one is negative:
+
+00:02:26.908 --> 00:02:27.988
+reverse the sign.
+
+00:02:28.328 --> 00:02:30.144
+Then round to the next whole number.

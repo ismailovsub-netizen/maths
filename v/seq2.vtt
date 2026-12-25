@@ -1,0 +1,142 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.166
+Arithmetic series.
+
+00:00:01.506 --> 00:00:09.218
+You will learn how to add the terms of an arithmetic sequence with one formula, why it works, and how to read the sigma notation.
+
+00:00:10.388 --> 00:00:11.737
+A sequence is a list.
+
+00:00:12.077 --> 00:00:14.033
+A series is the sum of its terms.
+
+00:00:14.453 --> 00:00:17.061
+S n means the sum of the first n terms.
+
+00:00:17.402 --> 00:00:18.994
+Here S five is fifty-five.
+
+00:00:20.164 --> 00:00:21.698
+Draw each term as a column.
+
+00:00:22.038 --> 00:00:23.547
+The total area is the sum.
+
+00:00:23.967 --> 00:00:27.259
+Now put the same columns on top, in the opposite order.
+
+00:00:27.599 --> 00:00:30.382
+Nineteen on three, fifteen on seven, and so on.
+
+00:00:30.802 --> 00:00:32.655
+Every column has the same height:
+
+00:00:32.875 --> 00:00:35.416
+the first term plus the last term, twenty-two.
+
+00:00:35.836 --> 00:00:38.866
+Five columns of twenty-two is one hundred and ten.
+
+00:00:39.206 --> 00:00:42.327
+That is the sum taken twice, so divide by two:
+
+00:00:42.547 --> 00:00:43.478
+fifty-five.
+
+00:00:44.648 --> 00:00:45.433
+In general:
+
+00:00:45.653 --> 00:00:48.847
+n over two, times the first term plus the last term.
+
+00:00:49.267 --> 00:00:54.384
+If you do not know the last term, replace it by u one plus n minus one times d.
+
+00:00:54.804 --> 00:00:57.278
+Use the first one if you know the last term.
+
+00:00:57.618 --> 00:00:59.507
+Use the second one if you know d.
+
+00:00:59.927 --> 00:01:02.661
+For example, one plus two, up to one hundred:
+
+00:01:02.881 --> 00:01:06.410
+fifty times one hundred and one, five thousand and fifty.
+
+00:01:07.580 --> 00:01:09.377
+This symbol, sigma, means sum.
+
+00:01:09.797 --> 00:01:13.126
+k starts at the number below, and ends at the number above.
+
+00:01:13.466 --> 00:01:16.193
+Calculate the expression for each k, and add.
+
+00:01:16.613 --> 00:01:19.008
+You can also get one term back from the sums:
+
+00:01:19.228 --> 00:01:21.782
+u n is S n minus S n minus one.
+
+00:01:22.952 --> 00:01:24.359
+Counting the terms wrongly.
+
+00:01:24.700 --> 00:01:27.349
+How many terms are there from u five to u twenty?
+
+00:01:27.769 --> 00:01:29.515
+Both ends count, so add one:
+
+00:01:29.735 --> 00:01:30.785
+sixteen terms.
+
+00:01:31.955 --> 00:01:33.006
+Exam question.
+
+00:01:33.346 --> 00:01:38.044
+A fine is sixty euros on day one, and rises by fifteen euros each day.
+
+00:01:38.384 --> 00:01:40.239
+Find the total for thirty days.
+
+00:01:40.659 --> 00:01:45.242
+The fine rises by the same amount each day, so the sequence is arithmetic.
+
+00:01:45.582 --> 00:01:48.558
+u one is sixty, d is fifteen, and n is thirty.
+
+00:01:48.978 --> 00:01:51.216
+We know d, so use the second formula.
+
+00:01:51.556 --> 00:01:52.416
+Substitute.
+
+00:01:52.836 --> 00:01:58.484
+One hundred and twenty plus four hundred and thirty-five is five hundred and fifty-five.
+
+00:01:58.904 --> 00:02:02.517
+The total is eight thousand three hundred and twenty-five euros.
+
+00:02:02.937 --> 00:02:04.407
+Read the question carefully.
+
+00:02:04.747 --> 00:02:06.900
+The fine on day thirty is u thirty.
+
+00:02:07.240 --> 00:02:09.488
+The total for thirty days is S thirty.
+
+00:02:10.658 --> 00:02:11.337
+Remember:
+
+00:02:11.557 --> 00:02:13.905
+n over two, times first plus last.
+
+00:02:14.325 --> 00:02:18.334
+The number of terms is last index minus first index, plus one.
+
+00:02:18.754 --> 00:02:21.097
+u n is one term, S n is a sum.

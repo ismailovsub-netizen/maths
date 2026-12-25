@@ -1,0 +1,145 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.661
+Random variables, and the expected value.
+
+00:00:03.001 --> 00:00:09.015
+You will learn what a distribution is, how to calculate the mean and the variance, and when a game is fair.
+
+00:00:10.185 --> 00:00:14.447
+A random variable X gives a number to each outcome of an experiment.
+
+00:00:14.787 --> 00:00:17.699
+For example, the number of goals of a team in a match.
+
+00:00:18.119 --> 00:00:21.958
+Its distribution is the list of its values with their probabilities.
+
+00:00:22.378 --> 00:00:24.958
+All the probabilities together are always one.
+
+00:00:25.298 --> 00:00:27.259
+With this you can find a missing one.
+
+00:00:27.679 --> 00:00:31.122
+P of X at most one adds the bars for zero and one:
+
+00:00:31.342 --> 00:00:32.510
+0.3.
+
+00:00:33.680 --> 00:00:40.406
+The expected value E of X is the average value of X if you repeat the experiment very many times.
+
+00:00:40.826 --> 00:00:44.065
+Multiply each value by its probability, and add.
+
+00:00:44.485 --> 00:00:52.760
+Zero times 0.1, plus one times 0.2, plus two times 0.4, plus three times 0.3.
+
+00:00:53.100 --> 00:00:54.371
+That is 1.9.
+
+00:00:54.791 --> 00:00:57.024
+A team cannot score 1.9 goals.
+
+00:00:57.364 --> 00:01:01.846
+The expected value is an average, so it does not have to be a possible value.
+
+00:01:03.016 --> 00:01:06.472
+Two distributions can have the same mean, but a different spread.
+
+00:01:06.812 --> 00:01:08.724
+Here most values are close to two.
+
+00:01:09.064 --> 00:01:10.363
+Here they are far from it.
+
+00:01:10.783 --> 00:01:12.420
+The variance measures this spread.
+
+00:01:12.760 --> 00:01:15.925
+It is the mean of the squares, minus the square of the mean.
+
+00:01:16.345 --> 00:01:19.979
+For E of X squared, square the values, not the probabilities.
+
+00:01:20.399 --> 00:01:24.117
+The standard deviation sigma is the square root of the variance.
+
+00:01:24.457 --> 00:01:26.107
+It has the same unit as X.
+
+00:01:27.277 --> 00:01:28.149
+For the goals:
+
+00:01:28.369 --> 00:01:36.000
+zero, plus 0.2, plus four times 0.4, plus nine times 0.3 is 4.5.
+
+00:01:36.420 --> 00:01:39.392
+Minus 1.9 squared, 3.61:
+
+00:01:39.612 --> 00:01:44.415
+the variance is 0.89, and sigma is about 0.94.
+
+00:01:45.585 --> 00:01:47.163
+Forgetting the price in a game.
+
+00:01:47.583 --> 00:01:50.677
+The gain is the prize minus the price that you paid.
+
+00:01:51.017 --> 00:01:53.667
+A game is fair if the expected gain is zero.
+
+00:01:54.837 --> 00:01:56.158
+Exam-style question.
+
+00:01:56.498 --> 00:01:58.071
+A game costs four euros.
+
+00:01:58.411 --> 00:02:06.024
+You win ten euros with probability 0.3, five euros with probability 0.2, and nothing otherwise.
+
+00:02:06.364 --> 00:02:07.101
+Is it fair?
+
+00:02:07.521 --> 00:02:08.709
+Let X be the gain.
+
+00:02:09.049 --> 00:02:10.524
+Ten minus four is six.
+
+00:02:10.864 --> 00:02:12.348
+Five minus four is one.
+
+00:02:12.688 --> 00:02:14.708
+Nothing minus four is minus four.
+
+00:02:15.128 --> 00:02:16.401
+Write the distribution.
+
+00:02:16.741 --> 00:02:22.507
+The last probability is one minus 0.3 minus 0.2, 0.5.
+
+00:02:22.927 --> 00:02:24.412
+Now the expected value:
+
+00:02:24.632 --> 00:02:27.884
+1.8 plus 0.2 minus two is zero.
+
+00:02:28.303 --> 00:02:31.143
+The expected gain is zero, so the game is fair.
+
+00:02:32.313 --> 00:02:32.992
+Remember:
+
+00:02:33.212 --> 00:02:35.139
+all the probabilities add up to one.
+
+00:02:35.559 --> 00:02:36.311
+E of X:
+
+00:02:36.531 --> 00:02:39.208
+each value times its probability, then add.
+
+00:02:39.628 --> 00:02:42.279
+A game is fair if the expected gain is zero.

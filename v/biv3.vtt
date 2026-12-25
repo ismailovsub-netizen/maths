@@ -1,0 +1,121 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.113
+The regression line.
+
+00:00:01.453 --> 00:00:07.737
+You will learn how it is chosen, how to interpret its slope and its intercept, and when a prediction is reliable.
+
+00:00:08.907 --> 00:00:10.480
+Take any line through the points.
+
+00:00:10.820 --> 00:00:14.801
+The red segments are the vertical distances from the points to the line.
+
+00:00:15.221 --> 00:00:16.889
+Square them, and add the squares.
+
+00:00:17.309 --> 00:00:18.387
+Now move the line.
+
+00:00:18.727 --> 00:00:21.170
+The sum becomes smaller, and larger again.
+
+00:00:22.161 --> 00:00:25.385
+The regression line is the line with the smallest sum of squares.
+
+00:00:25.725 --> 00:00:27.081
+The calculator finds it.
+
+00:00:28.251 --> 00:00:31.195
+The regression line always passes through the mean point:
+
+00:00:31.415 --> 00:00:33.275
+the mean of x, and the mean of y.
+
+00:00:33.695 --> 00:00:37.649
+So you can put the two means into the equation, for example to find b.
+
+00:00:38.819 --> 00:00:39.733
+a is the slope.
+
+00:00:40.073 --> 00:00:44.060
+For each extra unit of x, y changes by about a units.
+
+00:00:44.480 --> 00:00:47.249
+b is the value of y for x equals zero.
+
+00:00:47.589 --> 00:00:51.561
+It has a meaning only if x equals zero makes sense in the question.
+
+00:00:52.731 --> 00:00:56.693
+Put a value of x into the equation, and you get a prediction for y.
+
+00:00:57.113 --> 00:01:00.947
+If x is inside the range of the data, this is interpolation.
+
+00:01:01.287 --> 00:01:03.876
+It is reliable if the correlation is strong.
+
+00:01:04.296 --> 00:01:06.898
+Outside the range, it is extrapolation.
+
+00:01:07.238 --> 00:01:10.542
+It is not reliable, because the trend may not continue.
+
+00:01:11.712 --> 00:01:15.009
+An interpretation without units and without the word about.
+
+00:01:15.429 --> 00:01:17.955
+Use the names and the units of the question.
+
+00:01:18.295 --> 00:01:21.503
+And keep all the decimals of a and b in the calculator.
+
+00:01:21.843 --> 00:01:23.225
+Round only the answer.
+
+00:01:24.395 --> 00:01:25.446
+Exam question.
+
+00:01:25.786 --> 00:01:33.041
+The salary y in euros after x years is 1150 x plus 24300.
+
+00:01:33.381 --> 00:01:37.525
+The data go from one to fifteen years, and r is 0.94.
+
+00:01:37.865 --> 00:01:42.716
+Interpret 1150, and predict the salary after eight years.
+
+00:01:43.136 --> 00:01:45.727
+1150 is the slope.
+
+00:01:46.067 --> 00:01:47.081
+Write its meaning.
+
+00:01:47.501 --> 00:01:50.014
+For eight years, substitute x equals eight.
+
+00:01:50.354 --> 00:01:53.135
+That gives 33500 euros.
+
+00:01:53.555 --> 00:01:56.801
+Eight is inside the data, and the correlation is strong.
+
+00:01:57.141 --> 00:01:58.847
+So the prediction is reliable.
+
+00:02:00.017 --> 00:02:00.696
+Remember:
+
+00:02:00.916 --> 00:02:02.822
+the line passes through the mean point.
+
+00:02:03.242 --> 00:02:03.975
+The slope:
+
+00:02:04.195 --> 00:02:07.666
+the change of y for one extra unit of x, with units.
+
+00:02:08.086 --> 00:02:10.433
+Predict inside the data, not outside.

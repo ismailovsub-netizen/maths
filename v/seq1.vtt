@@ -1,0 +1,142 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.414
+Arithmetic sequences.
+
+00:00:01.754 --> 00:00:07.627
+You will learn what they are, how to find any term, and how to decide if a number is a term of the sequence.
+
+00:00:08.797 --> 00:00:11.682
+A sequence is a list of numbers in a fixed order.
+
+00:00:12.022 --> 00:00:14.393
+Three, seven, eleven, fifteen, nineteen.
+
+00:00:14.813 --> 00:00:17.485
+The index n gives the position of the term.
+
+00:00:17.825 --> 00:00:19.752
+u one is three, u two is seven.
+
+00:00:20.172 --> 00:00:22.584
+From each term to the next one, you add four.
+
+00:00:22.924 --> 00:00:24.623
+That is what arithmetic means:
+
+00:00:24.843 --> 00:00:26.329
+always the same difference.
+
+00:00:26.749 --> 00:00:28.461
+d is called the common difference.
+
+00:00:28.801 --> 00:00:31.659
+The points lie on a straight line, and d is its slope.
+
+00:00:32.829 --> 00:00:34.619
+How do you reach the term with number n?
+
+00:00:35.039 --> 00:00:36.784
+To u two, you add d once.
+
+00:00:37.124 --> 00:00:38.378
+To u three, twice.
+
+00:00:38.718 --> 00:00:41.287
+To u n, you add it n minus one times.
+
+00:00:41.707 --> 00:00:46.084
+For our sequence, the tenth term is three plus nine times four, thirty-nine.
+
+00:00:46.504 --> 00:00:49.877
+If the first term is called u zero, there is one more step:
+
+00:00:50.097 --> 00:00:52.120
+u n is u zero plus n d.
+
+00:00:53.290 --> 00:00:56.000
+Suppose u three is ten, and u eight is thirty.
+
+00:00:56.420 --> 00:00:58.815
+From three to eight, there are five differences.
+
+00:00:59.235 --> 00:01:00.811
+The total change is twenty.
+
+00:01:01.151 --> 00:01:03.420
+So five d is twenty, and d is four.
+
+00:01:03.840 --> 00:01:05.223
+Then go back to u one:
+
+00:01:05.443 --> 00:01:07.353
+ten minus two times four is two.
+
+00:01:07.773 --> 00:01:11.976
+For three consecutive terms a, b, c, the middle one is the average.
+
+00:01:13.146 --> 00:01:16.300
+Multiplying d by n instead of n minus one.
+
+00:01:16.720 --> 00:01:20.676
+If the sequence starts with u one, there are only nine steps to u ten.
+
+00:01:21.016 --> 00:01:23.148
+Test your formula with n equals one:
+
+00:01:23.368 --> 00:01:24.809
+it must give the first term.
+
+00:01:25.979 --> 00:01:27.300
+Exam-style question.
+
+00:01:27.640 --> 00:01:31.877
+In an arithmetic sequence, u three is fourteen, and u nine is fifty.
+
+00:01:32.217 --> 00:01:35.166
+Is one hundred and twenty-eight a term of the sequence?
+
+00:01:35.586 --> 00:01:37.932
+From three to nine there are six differences.
+
+00:01:38.272 --> 00:01:41.510
+Fifty minus fourteen is thirty-six, so d is six.
+
+00:01:41.930 --> 00:01:44.062
+u one is two steps before u three:
+
+00:01:44.282 --> 00:01:46.027
+fourteen minus twelve is two.
+
+00:01:46.447 --> 00:01:48.740
+Write the n-th term, and simplify:
+
+00:01:48.960 --> 00:01:50.301
+six n minus four.
+
+00:01:50.721 --> 00:01:54.028
+Is there an n for which this is one hundred and twenty-eight?
+
+00:01:54.368 --> 00:01:58.002
+Six n is one hundred and thirty-two, so n is twenty-two.
+
+00:01:58.422 --> 00:02:00.842
+n is a positive whole number, so yes:
+
+00:02:01.062 --> 00:02:02.700
+it is the twenty-second term.
+
+00:02:03.040 --> 00:02:05.982
+If n were not a whole number, the answer would be no.
+
+00:02:07.152 --> 00:02:07.831
+Remember:
+
+00:02:08.051 --> 00:02:11.261
+arithmetic means that you always add the same number d.
+
+00:02:11.681 --> 00:02:15.475
+The n-th term is u one plus n minus one times d.
+
+00:02:15.895 --> 00:02:19.356
+A number is a term only if n is a positive whole number.

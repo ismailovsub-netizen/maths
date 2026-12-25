@@ -1,0 +1,142 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.964
+Angles and distances with planes.
+
+00:00:02.304 --> 00:00:09.319
+You will learn the angle between two planes, the angle between a line and a plane, and the distance from a point to a plane.
+
+00:00:10.489 --> 00:00:12.677
+Two planes meet at an angle theta.
+
+00:00:13.097 --> 00:00:15.756
+The angle between the normals is the same angle.
+
+00:00:16.096 --> 00:00:19.692
+If one plane turns, its normal turns by the same amount.
+
+00:00:20.112 --> 00:00:22.282
+So use the dot product of the normals.
+
+00:00:22.622 --> 00:00:24.766
+The modulus gives the acute angle.
+
+00:00:25.186 --> 00:00:28.596
+If the dot product is zero, the planes are perpendicular.
+
+00:00:28.936 --> 00:00:31.805
+If the normals are multiples, the planes are parallel.
+
+00:00:32.975 --> 00:00:39.597
+The angle between a line and a plane is the angle between d and its perpendicular projection onto the plane.
+
+00:00:40.017 --> 00:00:44.421
+But the dot product with the normal gives the other angle, between d and n.
+
+00:00:44.761 --> 00:00:47.232
+Together, the two angles are ninety degrees.
+
+00:00:47.652 --> 00:00:50.620
+The cosine of the other angle is the sine of theta.
+
+00:00:50.960 --> 00:00:53.412
+So this formula has sine, not cosine.
+
+00:00:54.582 --> 00:00:58.551
+The distance from a point to a plane is the length of the shortest segment.
+
+00:00:58.891 --> 00:01:00.684
+It is perpendicular to the plane.
+
+00:01:01.104 --> 00:01:07.615
+Substitute the point into the equation of the plane, take the modulus, and divide by the length of the normal.
+
+00:01:08.035 --> 00:01:14.372
+For example, the point one, two, three, and the plane two x minus y plus two z equals zero:
+
+00:01:14.592 --> 00:01:16.750
+six over three, a distance of two.
+
+00:01:17.920 --> 00:01:21.256
+Using cosine for the angle between a line and a plane.
+
+00:01:21.676 --> 00:01:23.343
+That is the angle with the normal.
+
+00:01:23.683 --> 00:01:25.522
+For a line and a plane, use sine.
+
+00:01:25.942 --> 00:01:26.739
+Two lines:
+
+00:01:26.959 --> 00:01:27.698
+cosine.
+
+00:01:28.038 --> 00:01:28.868
+Two planes:
+
+00:01:29.088 --> 00:01:29.827
+cosine.
+
+00:01:30.167 --> 00:01:31.317
+A line and a plane:
+
+00:01:31.537 --> 00:01:32.127
+sine.
+
+00:01:33.297 --> 00:01:34.348
+Exam question.
+
+00:01:34.688 --> 00:01:41.250
+The distance from A, one, zero, two, to the plane two x plus k y plus z equals one, is one.
+
+00:01:41.590 --> 00:01:42.734
+k is positive.
+
+00:01:43.074 --> 00:01:43.903
+Find k.
+
+00:01:44.323 --> 00:01:45.097
+Numerator:
+
+00:01:45.317 --> 00:01:46.295
+substitute A.
+
+00:01:46.635 --> 00:01:49.137
+Two plus zero plus two minus one is three.
+
+00:01:49.557 --> 00:01:50.460
+Denominator:
+
+00:01:50.680 --> 00:01:52.786
+the length of the normal two, k, one.
+
+00:01:53.206 --> 00:01:54.365
+The distance is one.
+
+00:01:54.785 --> 00:01:55.927
+So the root is three.
+
+00:01:56.267 --> 00:01:57.482
+Square both sides:
+
+00:01:57.702 --> 00:01:58.860
+k squared is four.
+
+00:01:59.280 --> 00:02:00.734
+k is two or minus two.
+
+00:02:01.074 --> 00:02:04.271
+The question says that k is positive, so k is two.
+
+00:02:05.441 --> 00:02:06.120
+Remember:
+
+00:02:06.340 --> 00:02:09.043
+for two planes, use the normals and cosine.
+
+00:02:09.463 --> 00:02:11.303
+For a line and a plane, use sine.
+
+00:02:11.722 --> 00:02:15.917
+For the distance, substitute the point and divide by the length of the normal.

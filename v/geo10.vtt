@@ -1,0 +1,121 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.233
+Moving points, circles and spheres.
+
+00:00:02.573 --> 00:00:10.511
+You will learn how to describe a movement with a vector equation, how to find a speed, and how to read the equation of a circle or a sphere.
+
+00:00:11.681 --> 00:00:15.283
+A point starts at A, and moves with a constant velocity v.
+
+00:00:15.703 --> 00:00:19.987
+After one second it has moved by v, after two seconds by two v.
+
+00:00:20.327 --> 00:00:22.618
+After t seconds, by t times v.
+
+00:00:23.038 --> 00:00:25.117
+So its position is a plus t v.
+
+00:00:25.457 --> 00:00:28.848
+It is the equation of a line, and the parameter is the time.
+
+00:00:29.268 --> 00:00:31.890
+The speed is the length of the velocity vector.
+
+00:00:33.060 --> 00:00:34.897
+Two points move along two lines.
+
+00:00:35.237 --> 00:00:36.251
+The lines cross.
+
+00:00:36.590 --> 00:00:40.557
+But the points meet only if they are at the crossing point at the same time.
+
+00:00:40.977 --> 00:00:43.449
+Here one point arrives there before the other.
+
+00:00:43.789 --> 00:00:44.763
+They do not meet.
+
+00:00:45.577 --> 00:00:49.847
+So to test if they meet, set the positions equal with the same t in both.
+
+00:00:51.017 --> 00:00:55.186
+A circle is the set of all points at the same distance r from a centre.
+
+00:00:55.606 --> 00:00:57.462
+Pythagoras gives its equation.
+
+00:00:57.802 --> 00:01:00.765
+Here the centre is two, one, and the radius is three.
+
+00:01:01.185 --> 00:01:05.312
+Read the centre with the opposite signs, and take the root of the right side.
+
+00:01:06.482 --> 00:01:10.313
+In space, all points at distance r from a centre form a sphere.
+
+00:01:10.653 --> 00:01:12.974
+The equation has one more square, for z.
+
+00:01:14.582 --> 00:01:18.891
+A plane touches the sphere if its distance from the centre is equal to r.
+
+00:01:19.231 --> 00:01:22.997
+If the distance is smaller than r, it cuts the sphere in a circle.
+
+00:01:24.167 --> 00:01:25.920
+Reading the radius without the root.
+
+00:01:26.340 --> 00:01:27.878
+The right side is r squared.
+
+00:01:28.218 --> 00:01:29.252
+So r is three.
+
+00:01:29.672 --> 00:01:33.494
+And with x plus four, the coordinate of the centre is minus four.
+
+00:01:34.664 --> 00:01:35.715
+Exam question.
+
+00:01:36.055 --> 00:01:42.752
+The position of a drone is two, zero, one, plus t times three, six, two, in metres, with t in seconds.
+
+00:01:43.092 --> 00:01:46.410
+Find its speed, and the time when it is fifteen metres high.
+
+00:01:46.830 --> 00:01:48.999
+The velocity vector is three, six, two.
+
+00:01:49.339 --> 00:01:50.663
+The speed is its length.
+
+00:01:51.083 --> 00:01:53.077
+The speed is seven metres per second.
+
+00:01:53.497 --> 00:01:55.333
+The height is the z-coordinate:
+
+00:01:55.553 --> 00:01:56.783
+one plus two t.
+
+00:01:57.203 --> 00:01:59.077
+One plus two t equals fifteen.
+
+00:01:59.417 --> 00:02:00.706
+t is seven seconds.
+
+00:02:01.876 --> 00:02:02.555
+Remember:
+
+00:02:02.775 --> 00:02:05.971
+the position is the start plus t times the velocity.
+
+00:02:06.391 --> 00:02:09.771
+Two points meet only at the same place and at the same time.
+
+00:02:10.191 --> 00:02:13.176
+In a circle or sphere, the right side is r squared.
