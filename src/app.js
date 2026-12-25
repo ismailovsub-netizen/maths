@@ -17,8 +17,8 @@ const lessonsOf = t => LESSONS.filter(l => l.t === t), qsOf = t => EXAM.filter(q
 
 // ---------- saved progress: lists of whole numbers, so anything damaged is easy to spot and drop ----------
 const KEY = 'maths-course';
-const S = { lessons: {}, at: {}, cards: {}, drills: {}, qs: {}, exam: {} };   // lessons [1]  at [screens still to do]  cards [box, due day]  drills [tries, right]  qs [marks, out of, retry day or 0]  exam.day [day]
-const SIZE = { lessons: 1, cards: 2, drills: 2, qs: 3, exam: 1 };
+const S = { lessons: {}, at: {}, cards: {}, drills: {}, qs: {}, videos: {}, exam: {} };   // lessons [1]  at [screens still to do]  cards [box, due day]  drills [tries, right]  qs [marks, out of, retry day or 0]  videos [1] when watched  exam.day [day]
+const SIZE = { lessons: 1, videos: 1, cards: 2, drills: 2, qs: 3, exam: 1 };
 try {
   const old = JSON.parse(localStorage.getItem(KEY)) || {};
   for (const p in S) for (const [k, v] of Object.entries(old[p] || {})) if (Array.isArray(v) && v.length && v.every(Number.isInteger) && (!SIZE[p] || v.length === SIZE[p])) S[p][k] = v;
@@ -62,7 +62,8 @@ const mins = l => Math.round((S.at[l.id] ? S.at[l.id].map(i => lesson(l)[i]).fil
 const svg = (d, c = 'go') => `<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const GO = svg('M9 5l7 7-7 7'), LOCK = svg('M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3'), TICK = svg('M5 12.5l4.5 4.5L19 7.5', 'go tick');
 const row = (act, b, small, end = GO, lead = '') => `<li><button class="row" type="button" data-act="${act}">${lead}<span class="tx"><b>${b}</b>${small ? `<small>${small}</small>` : ''}</span>${end}</button></li>`;
-const film = (l, name = 'Watch the video', lead) => row('video:' + l.id, name, l.v.replace(':', ' min ') + ' s', svg('M8 5.5v13l10.5-6.5z'), lead);
+const film = (l, name = 'Watch the video', lead) => row('video:' + l.id, name, l.v.replace(':', ' min ') + ' s' + (S.videos[l.id] ? ', watched' : ''), S.videos[l.id] ? TICK : svg('M8 5.5v13l10.5-6.5z'), lead);
+const films = t => `<ul class="list">${lessonsOf(t).map((l, i) => l.v && film(l, l.n, `<span class="num" aria-hidden="true">${i + 1}</span>`)).join('')}</ul>`;
 const ring = (d, n) => `<svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18"/><circle cx="22" cy="22" r="18" pathLength="100" stroke-dasharray="${100 * d / n} 100" transform="rotate(-90 22 22)"${d ? '' : ' opacity="0"'}/>${d === n ? '<path d="M14 22.5l5.5 5.5L30 17"/>' : ''}</svg>`;
 function curve(p) { // f(x) = eˣ/(1 + eˣ): the point climbs towards the asymptote as lessons are done
   const X = x => 180 + x * 34, Y = y => 124 - y * 96, f = x => 1 / (1 + Math.exp(-x)), q = Math.min(.985, Math.max(.015, p)), x0 = Math.log(q / (1 - q));
@@ -87,8 +88,12 @@ const PAGE = {
   topic(t) {
     const n = nextLesson(), q = qsOf(t);
     return `<a class="back" href="#learn">${svg('M15 5l-7 7 7 7')}Learn</a><h1>${TOP[t]}</h1><ol class="list">${lessonsOf(t).map((l, i) => row('lesson:' + l.id, l.n, isDone(l) ? 'Done. Tap to repeat' : S.at[l.id] ? 'Started' : l === n ? 'Next lesson' : '', isDone(l) ? TICK : l === n ? GO : LOCK, `<span class="num${l === n ? ' now' : ''}" aria-hidden="true">${i + 1}</span>`)).join('')}</ol>
-    ${lessonsOf(t).some(l => l.v) ? `<h2>Videos</h2><ul class="list">${lessonsOf(t).map((l, i) => l.v && film(l, l.n, `<span class="num" aria-hidden="true">${i + 1}</span>`)).join('')}</ul>` : ''}
+    <h2>Videos</h2>${films(t)}
     ${q.length ? `<h2>Then</h2><ul class="list">${row('qs:' + t, s1(q.length, 'exam question'), examOpen(t) ? 'Open now' : 'Unlocks when the lessons are done', examOpen(t) ? GO : LOCK)}</ul>` : ''}`;
+  },
+  videos() {
+    const all = LESSONS.filter(l => l.v), seen = all.filter(l => S.videos[l.id]).length;
+    return `<h1>Video lessons</h1><p>One video for each lesson, with a worked exam question. ${seen} of ${all.length} watched.</p>${ORDER.map(t => `<h2>${TOP[t]}</h2>${films(t)}`).join('')}`;
   },
   practise() {
     const due = CARDS.filter(isDue).length, qd = lostDue().length, miss = met().filter(c => !S.cards[c.id][0]).length, ql = lost().length, some = met().length || LESSONS.some(isDone);
@@ -182,8 +187,12 @@ function watchVideo(l) {
   const d = $('#video'), f = 'v/' + l.id;
   d.innerHTML = `<header><h2>${l.n}</h2><button class="btn" type="button">Close</button></header><video controls autoplay playsinline poster="${f}.jpg" src="${f}.mp4"><track kind="captions" srclang="en" label="English" src="${f}.vtt"></video><p role="status"></p><a class="btn" href="${f}.mp4" download="${l.id}.mp4">Save to watch offline</a>`;
   $('button', d).addEventListener('click', () => d.close()); $('video', d).addEventListener('error', () => { $('[role=status]', d).textContent = 'The video did not load. It needs internet.'; }); d.showModal();
+  $('video', d).addEventListener('timeupdate', e => { const v = e.target; if (v.currentTime > .9 * v.duration && !S.videos[l.id]) save('videos', l.id, 1); });
 }
-$('#video').addEventListener('close', e => { e.target.innerHTML = ''; });   // stops the sound
+$('#video').addEventListener('close', e => {
+  e.target.innerHTML = '';   // stops the sound
+  if ($('#player').hidden) { const m = $('#main'), y = m.scrollTop; route(); m.scrollTop = y; }   // shows the new tick
+});
 $('#ask').addEventListener('click', e => { if (e.target.id === 'ask') e.target.close(); });
 $('#main').addEventListener('change', e => { if (e.target.id === 'day') { if (/^\d{4}-\d\d-\d\d$/.test(e.target.value)) save('exam', 'day', isoDay(e.target.value)); else save('exam', 'day'); route(); } });
 $('#main').addEventListener('input', e => { if (e.target.id === 'find') find(e.target.value); });

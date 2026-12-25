@@ -25,7 +25,7 @@ let bad = 0; const fail = (...a) => { bad++; console.log('FAIL', ...a); if (bad 
 
   for (const [w, h] of [[360, 640], [390, 844]].filter(x => run(String(x[0])))) {
     const p = await open(w, h); await shot(p, `home-${w}`);
-    for (const v of ['learn', 'practise', 'exam', 'lookup', 't-exp', 't-geo', 't-exam']) { await p.evaluate(v => { location.hash = v; }, v); await p.waitForTimeout(40); await wide(p, v); await shot(p, `${v}-${w}`); }
+    for (const v of ['learn', 'videos', 'practise', 'exam', 'lookup', 't-exp', 't-geo', 't-exam']) { await p.evaluate(v => { location.hash = v; }, v); await p.waitForTimeout(40); await wide(p, v); await shot(p, `${v}-${w}`); }
     await p.evaluate(() => { location.hash = 't-geo'; }); await p.waitForTimeout(40); await p.click('.list .row >> nth=2'); if (!await p.isVisible('#ask')) fail('lock sheet'); await shot(p, `lock-${w}`); await p.click('#no');
     const n = await p.evaluate(() => T.LESSONS.length), first = {};
     await p.evaluate(() => { location.hash = 'learn'; }); await p.waitForTimeout(40); await p.click('#hero button');
@@ -96,10 +96,13 @@ let bad = 0; const fail = (...a) => { bad++; console.log('FAIL', ...a); if (bad 
     await p.evaluate(() => localStorage.setItem('maths-course', '{broken')); await p.reload(); if (!await p.isVisible('#hero')) fail('broken storage breaks the app');
     for (const [q, want] of [['tangent', 'f′(a)(x'], ['bayes', 'P(A|B)'], ['L hopital', ''], ["l'hôpital", ''], ['zzz', null]]) { await p.evaluate(() => { location.hash = 'lookup'; }); await p.waitForTimeout(40); await p.fill('#find', q); const r = await p.$$eval('[data-s]', e => e.filter(x => !x.hidden).map(x => x.textContent.replace(/\u2060/g, ""))); if (want === null ? r.length : !r.length || !r.some(x => x.includes(want))) fail('search', q, r.length); }
     await p.fill('#find', 'tangent'); await shot(p, 'search');
+    // the video tab lists every lesson, and a video watched to the end gets its tick
+    await p.evaluate(() => { location.hash = 'videos'; }); await p.waitForTimeout(40); if (await p.$$eval('#main [data-act^="video:"]', e => e.length) !== 60) fail('video list');
+    await p.click('[data-act="video:exp2"]'); await p.evaluate(() => { const v = document.querySelector('#video video'); Object.defineProperties(v, { currentTime: { value: 95 }, duration: { value: 100 } }); v.dispatchEvent(new Event('timeupdate')); }); await p.click('#video header button'); if (!await p.waitForSelector('[data-act="video:exp2"] .tick', { timeout: 3000 }).catch(() => 0)) fail('watched tick');
     // formulas: what the serif wrapper picks
     for (const [html, want] of [['So if e<sup>x</sup> = 5, then x = ln 5.', 'ex = 5,|x = ln 5.'], ['A coin does not remember a toss.', ''], ['(a) Find f(x) when x = 10 for a train', 'f(x)|x = 10'], ['the 10th term in 1999 is 3 cm', ''], ['A is P(A|B) = 0.3 and more', 'P(A|B) = 0.3']]) { const got = await p.evaluate(h => { const d = document.createElement('div'); d.innerHTML = h; document.querySelector('#stage').replaceChildren(d); return d; }, html).then(() => p.evaluate(() => { const d = document.querySelector('#stage>div'); window.M(d); return [...d.querySelectorAll('.m')].map(x => x.textContent).join('|') + (d.textContent.length ? '' : 'EMPTY'); })).catch(e => e.message); if (got !== want) fail('serif', html, 'gives', got); }
     for (const scheme of ['light', 'dark']) { const q = await open(390, 844, scheme); await q.evaluate(() => { T.LESSONS.slice(0, 9).forEach(l => T.save('lessons', l.id, 1)); T.save('cards', 'exp0', 0, 1); T.save('qs', 'exp-1', 4, 4, 0); T.save('qs', 'exp-2', 2, 5, 1); T.route(); });
-      for (const v of ['learn', 't-rf', 'practise', 'exam', 'lookup', 'idea', 'trap', 'quiz', 'drill', 'card', 'q', 'ask']) {
+      for (const v of ['learn', 'videos', 't-rf', 'practise', 'exam', 'lookup', 'idea', 'trap', 'quiz', 'drill', 'card', 'q', 'ask']) {
         if (/^(idea|trap|quiz|drill|card)$/.test(v)) await q.evaluate(k => { const l = T.LESSONS.map(T.lesson).flat().filter(x => x.k === k); T.play(l.slice(0, 1)); }, v); else if (v === 'q') await q.evaluate(() => T.play([{ k: 'q', q: T.EXAM[0] }]));
         else if (v === 'ask') { await q.click('#close'); await q.evaluate(() => { location.hash = 't-geo'; }); await q.waitForTimeout(40); await q.click('.list .row >> nth=3'); } else { await q.evaluate(v => { location.hash = v; }, v); await q.waitForTimeout(40); }
         if (v === 'quiz') await q.click('[data-o="1"]'); if (v === 'drill') { await q.click('[data-k="7"]'); await q.click('#check'); } if (v === 'card') await q.click('#ok'); if (v === 'q') { await q.click('#step'); while (await q.$('[data-m="0"]')) await q.click('[data-m="0"]').catch(() => {}); }
