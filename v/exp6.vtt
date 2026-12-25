@@ -1,0 +1,136 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.794
+Differentiating e and l n.
+
+00:00:02.134 --> 00:00:08.958
+You will learn both derivatives, what to do when there is another function inside, and how to use this in a Bac question.
+
+00:00:10.128 --> 00:00:13.860
+Draw the graph of e to the x, and measure the slope of the tangent.
+
+00:00:14.280 --> 00:00:16.015
+At height one, the slope is one.
+
+00:00:16.436 --> 00:00:21.392
+At height e, about 2.72, the slope is also 2.72.
+
+00:00:21.732 --> 00:00:24.425
+At every point, the slope is equal to the height.
+
+00:00:24.845 --> 00:00:28.301
+So the derivative of e to the x is e to the x itself.
+
+00:00:28.641 --> 00:00:30.829
+e is the only base with this property.
+
+00:00:31.999 --> 00:00:37.756
+If the power is a function u, copy the exponential, and multiply by the derivative of u.
+
+00:00:38.176 --> 00:00:41.579
+For e to the three x, u is three x, and u prime is three.
+
+00:00:41.999 --> 00:00:44.581
+For e to the x squared, u prime is two x.
+
+00:00:45.001 --> 00:00:46.723
+The power itself does not change.
+
+00:00:47.063 --> 00:00:50.426
+For another base a, also multiply by l n of a.
+
+00:00:51.596 --> 00:00:53.249
+Now the graph of l n x.
+
+00:00:53.589 --> 00:00:55.698
+At x equals one half the slope is two.
+
+00:00:56.118 --> 00:00:57.252
+At one, it is one.
+
+00:00:57.592 --> 00:00:59.186
+At four, it is one quarter.
+
+00:00:59.526 --> 00:01:01.522
+The slope is always one over x.
+
+00:01:01.942 --> 00:01:05.061
+So the derivative of l n x is one over x.
+
+00:01:06.231 --> 00:01:11.049
+With a function u inside, write the derivative of the inside over the inside.
+
+00:01:11.469 --> 00:01:15.955
+For l n of x squared plus one, the inside has derivative two x.
+
+00:01:16.375 --> 00:01:20.580
+If the inside is a product or a fraction, split the logarithm first.
+
+00:01:20.920 --> 00:01:22.338
+Then each part is easy.
+
+00:01:23.508 --> 00:01:24.935
+Two mistakes cost marks.
+
+00:01:25.275 --> 00:01:25.878
+First:
+
+00:01:26.098 --> 00:01:28.442
+treating e to the x as a power of x.
+
+00:01:28.782 --> 00:01:31.142
+The power rule is only for x to the n.
+
+00:01:31.562 --> 00:01:34.036
+The correct derivative is two e to the two x.
+
+00:01:34.456 --> 00:01:35.094
+Second:
+
+00:01:35.314 --> 00:01:36.513
+forgetting u prime.
+
+00:01:36.853 --> 00:01:40.191
+The numerator is the derivative of the inside, not one.
+
+00:01:40.611 --> 00:01:42.988
+It must be two x over x squared plus four.
+
+00:01:44.158 --> 00:01:45.209
+Exam question.
+
+00:01:45.549 --> 00:01:50.434
+Differentiate three l n of x squared plus four, plus e to the minus two x.
+
+00:01:50.854 --> 00:01:52.496
+Take the terms one at a time.
+
+00:01:52.836 --> 00:01:56.901
+In the first, u is x squared plus four, and u prime is two x.
+
+00:01:57.321 --> 00:02:00.949
+So the derivative is three times two x over x squared plus four.
+
+00:02:01.289 --> 00:02:03.635
+That is six x over x squared plus four.
+
+00:02:04.055 --> 00:02:08.159
+In the second term, u is minus two x, and u prime is minus two.
+
+00:02:08.499 --> 00:02:11.491
+The derivative is minus two e to the minus two x.
+
+00:02:11.911 --> 00:02:13.035
+Add the two parts.
+
+00:02:14.204 --> 00:02:14.884
+Remember:
+
+00:02:15.103 --> 00:02:17.856
+e to the u gives u prime times e to the u.
+
+00:02:18.275 --> 00:02:20.582
+l n of u gives u prime over u.
+
+00:02:21.001 --> 00:02:24.886
+Split l n of a product or a fraction before you differentiate.

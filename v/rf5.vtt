@@ -1,0 +1,274 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.228
+Points of inflection.
+
+00:00:01.568 --> 00:00:05.819
+You will learn what they are, how to find them, and how to write a full-mark answer.
+
+00:00:06.989 --> 00:00:08.850
+This is the graph of a function f.
+
+00:00:09.270 --> 00:00:11.491
+At each point, the tangent has a slope.
+
+00:00:11.831 --> 00:00:14.665
+The first derivative, f prime, gives that slope.
+
+00:00:15.084 --> 00:00:17.503
+Move along the curve and the slope changes.
+
+00:00:17.843 --> 00:00:21.997
+The second derivative, f double prime, tells you how the slope changes.
+
+00:00:22.418 --> 00:00:24.194
+It is the derivative of f prime.
+
+00:00:24.614 --> 00:00:28.174
+If f double prime is positive, the slope is increasing.
+
+00:00:28.514 --> 00:00:31.023
+If it is negative, the slope is decreasing.
+
+00:00:32.192 --> 00:00:33.022
+First case:
+
+00:00:33.242 --> 00:00:35.044
+f double prime is positive.
+
+00:00:35.464 --> 00:00:39.644
+From left to right, the slope goes from negative, to zero, to positive.
+
+00:00:39.985 --> 00:00:41.413
+So the slope increases.
+
+00:00:41.833 --> 00:00:44.178
+This is called concave up, or convex.
+
+00:00:44.518 --> 00:00:46.384
+The curve lies above its tangents.
+
+00:00:47.304 --> 00:00:48.183
+Second case:
+
+00:00:48.403 --> 00:00:50.107
+f double prime is negative.
+
+00:00:50.527 --> 00:00:54.089
+Now the slope goes from positive, to zero, to negative.
+
+00:00:54.429 --> 00:00:55.733
+The slope decreases.
+
+00:00:56.153 --> 00:00:57.821
+This is called concave down.
+
+00:00:58.161 --> 00:01:00.013
+The curve lies below its tangents.
+
+00:01:01.183 --> 00:01:02.481
+Look at the cubic again.
+
+00:01:02.821 --> 00:01:06.171
+On the left, up to x equals one, it is concave down.
+
+00:01:06.511 --> 00:01:08.366
+On the right, it is concave up.
+
+00:01:08.786 --> 00:01:12.367
+The point where the concavity changes is the point of inflection.
+
+00:01:12.787 --> 00:01:14.735
+The coordinates here are one, zero.
+
+00:01:15.905 --> 00:01:17.838
+Now follow the slope through this point.
+
+00:01:18.178 --> 00:01:20.674
+The lower graph records the slope, f prime.
+
+00:01:21.094 --> 00:01:23.115
+Before the point the slope decreases.
+
+00:01:23.455 --> 00:01:26.458
+At the point it reaches its smallest value, minus three.
+
+00:01:26.798 --> 00:01:28.829
+After the point it increases again.
+
+00:01:29.378 --> 00:01:35.307
+If the change is from concave up to concave down, the slope has its largest value there instead.
+
+00:01:36.477 --> 00:01:38.807
+Draw the tangent at the point of inflection.
+
+00:01:39.227 --> 00:01:41.475
+On the left, the curve is below the tangent.
+
+00:01:41.814 --> 00:01:43.894
+On the right, it is above the tangent.
+
+00:01:44.314 --> 00:01:47.725
+So at a point of inflection, the tangent crosses the curve.
+
+00:01:48.895 --> 00:01:50.078
+There are three steps.
+
+00:01:50.418 --> 00:01:55.636
+First, calculate f double prime and solve f double prime of x equals zero.
+
+00:01:56.056 --> 00:01:59.085
+Second, check that f double prime changes sign there.
+
+00:01:59.425 --> 00:02:00.988
+Test one value on each side.
+
+00:02:01.408 --> 00:02:05.834
+Third, put x into f, the original function, to get the y-coordinate.
+
+00:02:07.004 --> 00:02:08.263
+Do this for the cubic.
+
+00:02:08.603 --> 00:02:10.549
+Differentiate once, and once more.
+
+00:02:10.969 --> 00:02:14.370
+Six x minus six is zero when x equals one.
+
+00:02:14.790 --> 00:02:16.353
+Test one value on each side.
+
+00:02:16.693 --> 00:02:19.252
+At zero, f double prime is minus six:
+
+00:02:19.472 --> 00:02:20.244
+negative.
+
+00:02:20.584 --> 00:02:21.987
+At two, it is plus six:
+
+00:02:22.207 --> 00:02:23.015
+positive.
+
+00:02:23.355 --> 00:02:26.295
+The sign changes, so this is a point of inflection.
+
+00:02:26.715 --> 00:02:28.544
+Finally, f of one is zero.
+
+00:02:28.884 --> 00:02:30.307
+The point is one, zero.
+
+00:02:31.477 --> 00:02:35.021
+f double prime equals zero is not enough on its own.
+
+00:02:35.441 --> 00:02:36.915
+Take x to the power four.
+
+00:02:37.255 --> 00:02:41.914
+Its second derivative is twelve x squared, which is zero at x equals zero.
+
+00:02:42.334 --> 00:02:45.030
+But twelve x squared is positive on both sides.
+
+00:02:45.370 --> 00:02:48.108
+The curve is concave up on the left and on the right.
+
+00:02:48.448 --> 00:02:52.082
+The concavity does not change, so there is no point of inflection.
+
+00:02:53.251 --> 00:02:54.963
+Do not confuse the two tests.
+
+00:02:55.302 --> 00:02:58.328
+At a maximum or minimum, f prime changes sign.
+
+00:02:58.668 --> 00:03:01.950
+At a point of inflection, f double prime changes sign.
+
+00:03:02.369 --> 00:03:05.249
+The slope at a point of inflection can be any number.
+
+00:03:05.589 --> 00:03:11.575
+If it is zero, as for x cubed at the origin, it is called a stationary point of inflection.
+
+00:03:12.745 --> 00:03:16.021
+Now an exam question, at the level of question B one.
+
+00:03:16.361 --> 00:03:22.314
+Find the point of inflection of f of x equals x times e to the power three minus x.
+
+00:03:22.654 --> 00:03:24.295
+The first derivative is given.
+
+00:03:24.715 --> 00:03:27.389
+f prime is a product, so use the product rule.
+
+00:03:27.729 --> 00:03:31.448
+u is e to the three minus x, and v is one minus x.
+
+00:03:31.868 --> 00:03:35.134
+u prime v plus u v prime gives this expression.
+
+00:03:35.554 --> 00:03:38.646
+Take out the common factor, e to the three minus x.
+
+00:03:38.986 --> 00:03:42.204
+Minus one plus x minus one is x minus two.
+
+00:03:43.124 --> 00:03:48.469
+An exponential is never zero, so f double prime is zero only when x equals two.
+
+00:03:48.889 --> 00:03:52.861
+The exponential is positive, so the sign comes from x minus two.
+
+00:03:53.201 --> 00:03:54.759
+Before two it is negative.
+
+00:03:55.099 --> 00:03:56.677
+After two it is positive.
+
+00:03:57.097 --> 00:04:00.062
+The sign changes, so there is a point of inflection.
+
+00:04:00.402 --> 00:04:01.508
+Write this sentence:
+
+00:04:01.728 --> 00:04:02.800
+it earns a mark.
+
+00:04:03.220 --> 00:04:07.130
+For the y-coordinate, f of two is two times e to the power one.
+
+00:04:07.470 --> 00:04:09.696
+The point of inflection is two, two e.
+
+00:04:10.866 --> 00:04:11.911
+Here is the graph.
+
+00:04:12.251 --> 00:04:14.625
+Up to x equals two it is concave down.
+
+00:04:14.965 --> 00:04:16.633
+After two it is concave up.
+
+00:04:17.053 --> 00:04:19.118
+The change happens at two, two e.
+
+00:04:19.538 --> 00:04:22.704
+And the maximum at x equals one is a different point:
+
+00:04:22.924 --> 00:04:24.725
+there, f prime changes sign.
+
+00:04:25.895 --> 00:04:27.116
+Remember three things.
+
+00:04:27.456 --> 00:04:30.425
+At a point of inflection, the concavity changes.
+
+00:04:30.765 --> 00:04:34.821
+Solve f double prime equals zero, and show that it changes sign.
+
+00:04:35.162 --> 00:04:38.008
+Then find the y-coordinate and write a conclusion.

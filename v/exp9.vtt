@@ -1,0 +1,166 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.250
+What a derivative is.
+
+00:00:01.590 --> 00:00:06.569
+You will learn what the slope of a curve means, where the derivative comes from, and the power rule.
+
+00:00:07.739 --> 00:00:12.318
+The slope of a line is the amount y changes when x increases by one.
+
+00:00:12.738 --> 00:00:15.078
+On this line, start at the point one, one.
+
+00:00:15.418 --> 00:00:16.586
+Go one to the right.
+
+00:00:16.926 --> 00:00:18.982
+You must go two up to reach the line again.
+
+00:00:19.323 --> 00:00:20.580
+So the slope is two.
+
+00:00:21.000 --> 00:00:24.802
+With two points, divide the change in y by the change in x.
+
+00:00:25.222 --> 00:00:31.810
+A positive slope goes up from left to right, a negative slope goes down, and slope zero is horizontal.
+
+00:00:32.980 --> 00:00:35.506
+On a curve, the slope is different at each point.
+
+00:00:35.926 --> 00:00:38.537
+The slope at a point is the slope of the tangent:
+
+00:00:38.757 --> 00:00:42.441
+the straight line through the point with the same direction as the curve.
+
+00:00:42.861 --> 00:00:45.040
+Move the point, and the slope changes.
+
+00:00:47.461 --> 00:00:52.270
+The derivative, f prime of a, is the slope of the tangent at x equals a.
+
+00:00:52.690 --> 00:00:56.268
+At x equals one the slope is two, so f prime of one is two.
+
+00:00:57.438 --> 00:01:00.702
+A slope needs two points, but a tangent has only one.
+
+00:01:01.042 --> 00:01:04.355
+So start with a second point, at a distance h to the right.
+
+00:01:04.775 --> 00:01:06.910
+The line through the two points has this slope:
+
+00:01:07.130 --> 00:01:09.420
+the change in f, divided by h.
+
+00:01:09.840 --> 00:01:11.437
+Now let h become smaller.
+
+00:01:11.777 --> 00:01:16.125
+The second point moves towards the first one, and the line turns into the tangent.
+
+00:01:16.465 --> 00:01:17.845
+The slope tends to two.
+
+00:01:18.265 --> 00:01:22.185
+The derivative is the limit of this fraction when h tends to zero.
+
+00:01:23.355 --> 00:01:26.419
+For f of x equals x squared, write the fraction.
+
+00:01:26.839 --> 00:01:27.908
+Expand the square.
+
+00:01:28.248 --> 00:01:32.484
+x squared cancels, and dividing by h leaves two x plus h.
+
+00:01:32.904 --> 00:01:35.759
+When h tends to zero, this tends to two x.
+
+00:01:36.929 --> 00:01:38.897
+You do not have to do that every time.
+
+00:01:39.237 --> 00:01:41.114
+For a power of x, there is a rule.
+
+00:01:41.454 --> 00:01:44.607
+Multiply by the power, then make the power one smaller.
+
+00:01:45.027 --> 00:01:46.829
+x cubed gives three x squared.
+
+00:01:47.169 --> 00:01:49.015
+Five x squared gives ten x.
+
+00:01:49.435 --> 00:01:52.559
+A constant does not change, so its derivative is zero.
+
+00:01:52.899 --> 00:01:54.848
+Differentiate a sum term by term.
+
+00:01:55.268 --> 00:01:57.792
+Write roots and fractions as powers first.
+
+00:01:58.962 --> 00:02:02.390
+With a negative power, one smaller means further from zero.
+
+00:02:02.810 --> 00:02:03.638
+This is wrong:
+
+00:02:03.858 --> 00:02:06.384
+minus two minus one is not minus one.
+
+00:02:06.804 --> 00:02:08.971
+Minus two minus one is minus three.
+
+00:02:10.140 --> 00:02:11.191
+Exam question.
+
+00:02:11.531 --> 00:02:15.442
+f of x equals two x cubed, minus four over x, plus one.
+
+00:02:15.783 --> 00:02:18.334
+Find the slope of the graph at x equals two.
+
+00:02:18.754 --> 00:02:20.212
+Slope means derivative.
+
+00:02:20.552 --> 00:02:22.399
+First write the fraction as a power.
+
+00:02:22.819 --> 00:02:24.297
+Differentiate each term.
+
+00:02:24.637 --> 00:02:26.668
+Two x cubed gives six x squared.
+
+00:02:27.008 --> 00:02:30.934
+Minus four times minus one is plus four, with power minus two.
+
+00:02:31.274 --> 00:02:32.415
+The one gives zero.
+
+00:02:32.835 --> 00:02:35.927
+Write it as a fraction again, and put in x equals two.
+
+00:02:36.347 --> 00:02:38.529
+Twenty-four plus one is twenty-five.
+
+00:02:39.699 --> 00:02:40.378
+Remember:
+
+00:02:40.598 --> 00:02:44.274
+f prime of a is the slope of the tangent at x equals a.
+
+00:02:44.694 --> 00:02:45.564
+The power rule:
+
+00:02:45.784 --> 00:02:48.789
+multiply by the power, then subtract one from it.
+
+00:02:49.209 --> 00:02:52.387
+Write roots and fractions as powers before you start.

@@ -1,0 +1,145 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.336
+Limits with e to the x and l n x.
+
+00:00:02.676 --> 00:00:07.695
+You will learn which function grows faster, and how to use this for fractions and products.
+
+00:00:08.865 --> 00:00:10.242
+Compare three functions:
+
+00:00:10.462 --> 00:00:12.928
+e to the x, x cubed, and l n x.
+
+00:00:13.412 --> 00:00:17.163
+Near x equals two or three, x cubed is above e to the x.
+
+00:00:17.583 --> 00:00:19.520
+Now look at larger values of x.
+
+00:00:19.860 --> 00:00:25.777
+At x equals ten, x cubed is one thousand, but e to the ten is about twenty-two thousand.
+
+00:00:26.197 --> 00:00:28.195
+This is true for every power of x.
+
+00:00:28.535 --> 00:00:30.467
+For large x the order is always:
+
+00:00:30.687 --> 00:00:33.623
+l n x, then powers of x, then e to the x.
+
+00:00:34.793 --> 00:00:37.585
+In a fraction, look at which function grows faster.
+
+00:00:37.925 --> 00:00:43.424
+If the faster one is in the numerator, the limit is plus infinity, or minus infinity.
+
+00:00:43.764 --> 00:00:46.579
+If it is in the denominator, the limit is zero.
+
+00:00:46.999 --> 00:00:53.652
+So e to the x over x to the n tends to plus infinity, and l n x over x tends to zero.
+
+00:00:54.572 --> 00:00:56.914
+This is the graph of l n x over x.
+
+00:00:57.254 --> 00:01:02.493
+It rises first, but then the denominator wins, and the values go down towards zero.
+
+00:01:03.601 --> 00:01:06.315
+The x-axis is a horizontal asymptote.
+
+00:01:07.485 --> 00:01:10.078
+What does x squared times e to the minus x do?
+
+00:01:10.418 --> 00:01:14.681
+x squared tends to infinity, and e to the minus x tends to zero.
+
+00:01:15.021 --> 00:01:16.917
+The product alone does not tell you.
+
+00:01:17.337 --> 00:01:18.612
+Write it as a fraction.
+
+00:01:18.952 --> 00:01:21.797
+e to the minus x is one over e to the x.
+
+00:01:22.217 --> 00:01:27.099
+The exponential grows faster and it is in the denominator, so the limit is zero.
+
+00:01:27.519 --> 00:01:28.691
+Two more limits to know:
+
+00:01:28.911 --> 00:01:37.274
+x l n x tends to zero when x tends to zero from the right, and x e to the x tends to zero at minus infinity.
+
+00:01:38.444 --> 00:01:41.248
+Do not write infinity times zero equals zero.
+
+00:01:41.668 --> 00:01:43.282
+Infinity is not a number.
+
+00:01:43.622 --> 00:01:49.190
+The result depends on which function grows faster, so write the product as a fraction and compare.
+
+00:01:49.610 --> 00:01:51.321
+And check the sign of the infinity.
+
+00:01:51.661 --> 00:01:56.046
+At minus infinity, e to the minus x is very large, not small.
+
+00:01:57.216 --> 00:01:58.267
+Exam question.
+
+00:01:58.607 --> 00:02:01.858
+f of x equals x times e to the three minus x.
+
+00:02:02.198 --> 00:02:06.758
+Find the limits at minus infinity and at plus infinity, and the asymptote.
+
+00:02:07.178 --> 00:02:08.434
+At minus infinity:
+
+00:02:08.654 --> 00:02:15.416
+x tends to minus infinity, and three minus x tends to plus infinity, so the exponential does too.
+
+00:02:15.756 --> 00:02:18.394
+A negative factor times a positive one:
+
+00:02:18.614 --> 00:02:20.698
+the product tends to minus infinity.
+
+00:02:21.118 --> 00:02:23.136
+At plus infinity, write a fraction.
+
+00:02:23.476 --> 00:02:28.723
+The exponential grows faster and is in the denominator, so f of x tends to zero.
+
+00:02:29.143 --> 00:02:35.142
+The limit is a number, so there is a horizontal asymptote, y equals zero, at plus infinity.
+
+00:02:36.312 --> 00:02:42.370
+On the graph, the curve goes down without limit on the left, and it approaches the x-axis on the right.
+
+00:02:43.629 --> 00:02:44.699
+Remember the order:
+
+00:02:44.919 --> 00:02:47.855
+l n x, then powers of x, then e to the x.
+
+00:02:48.275 --> 00:02:49.630
+Faster in the numerator:
+
+00:02:49.850 --> 00:02:50.608
+infinity.
+
+00:02:50.948 --> 00:02:52.567
+Faster in the denominator:
+
+00:02:52.787 --> 00:02:53.395
+zero.
+
+00:02:53.815 --> 00:02:56.869
+Write a product with e to the minus x as a fraction.

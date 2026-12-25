@@ -1,0 +1,169 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.285
+Limits of the form zero over zero.
+
+00:00:02.625 --> 00:00:06.813
+You will learn what an indeterminate form is, and three ways to find the limit:
+
+00:00:07.033 --> 00:00:10.238
+L'Hôpital's rule, factorising, and the conjugate.
+
+00:00:11.408 --> 00:00:13.639
+Put x equals zero into this fraction.
+
+00:00:13.979 --> 00:00:15.408
+You get zero over zero.
+
+00:00:15.828 --> 00:00:17.894
+This does not mean that there is no limit.
+
+00:00:18.234 --> 00:00:20.599
+It only means that you must do more work.
+
+00:00:20.939 --> 00:00:26.505
+On the graph, there is no point at x equals zero, but from both sides the values tend to one.
+
+00:00:27.425 --> 00:00:31.496
+These forms are called indeterminate, because they do not tell you the limit.
+
+00:00:31.836 --> 00:00:38.420
+Zero over zero, zero times infinity, infinity over infinity, and infinity minus infinity.
+
+00:00:39.590 --> 00:00:44.622
+For zero over zero, or infinity over infinity, you can use L'Hôpital's rule.
+
+00:00:44.962 --> 00:00:48.254
+Differentiate the numerator and the denominator separately.
+
+00:00:48.594 --> 00:00:49.938
+The limit stays the same.
+
+00:00:50.358 --> 00:00:51.212
+Three steps.
+
+00:00:51.552 --> 00:00:53.727
+Substitute, and write the form you get.
+
+00:00:54.067 --> 00:00:55.743
+Differentiate above and below.
+
+00:00:56.083 --> 00:00:57.161
+Substitute again.
+
+00:00:57.501 --> 00:00:59.770
+If it is still zero over zero, repeat.
+
+00:01:00.940 --> 00:01:04.145
+Look at the numerator and the denominator as two graphs.
+
+00:01:04.485 --> 00:01:06.791
+Both are zero at x equals zero.
+
+00:01:07.211 --> 00:01:08.466
+Zoom in at that point.
+
+00:01:08.806 --> 00:01:12.095
+Close to zero, each curve is almost its own tangent.
+
+00:01:12.435 --> 00:01:15.944
+So the quotient of the values tends to the quotient of the slopes.
+
+00:01:16.364 --> 00:01:18.921
+Both slopes are one here, so the limit is one.
+
+00:01:20.091 --> 00:01:22.748
+With polynomials, you can also factorise.
+
+00:01:23.088 --> 00:01:27.891
+x squared minus nine, over x minus three, is zero over zero at three.
+
+00:01:28.311 --> 00:01:32.439
+Factorise the numerator, cancel the common factor, and substitute.
+
+00:01:32.779 --> 00:01:33.865
+The limit is six.
+
+00:01:35.035 --> 00:01:37.570
+With a root, multiply by the conjugate.
+
+00:01:37.910 --> 00:01:41.491
+The conjugate of root a minus B is root a plus B.
+
+00:01:41.911 --> 00:01:45.921
+For example root of x plus four, minus two, over x, at zero.
+
+00:01:46.261 --> 00:01:49.083
+Multiply above and below by the conjugate.
+
+00:01:49.423 --> 00:01:53.035
+The numerator becomes x plus four minus four, which is x.
+
+00:01:53.455 --> 00:01:57.766
+x cancels, and at zero you get one over two plus two, one quarter.
+
+00:01:58.936 --> 00:02:01.383
+L'Hôpital's rule is not the quotient rule.
+
+00:02:01.803 --> 00:02:03.767
+Differentiate the two parts separately.
+
+00:02:04.187 --> 00:02:05.521
+And check the form first.
+
+00:02:05.861 --> 00:02:09.555
+x plus one, over x plus two, at zero is one half.
+
+00:02:09.895 --> 00:02:13.877
+It is not an indeterminate form, so the rule would give a wrong answer.
+
+00:02:15.047 --> 00:02:16.098
+Exam question.
+
+00:02:16.438 --> 00:02:22.593
+Calculate the limit at plus infinity of four e to the x, over three plus e to the x, by hand.
+
+00:02:23.013 --> 00:02:26.500
+Numerator and denominator both tend to plus infinity.
+
+00:02:26.840 --> 00:02:27.839
+Write that down:
+
+00:02:28.059 --> 00:02:30.321
+the form is infinity over infinity.
+
+00:02:30.741 --> 00:02:32.567
+So L'Hôpital's rule is allowed.
+
+00:02:32.908 --> 00:02:38.465
+The derivative of the numerator is four e to the x, and of the denominator e to the x.
+
+00:02:38.885 --> 00:02:42.209
+e to the x cancels, and four remains for every x.
+
+00:02:42.549 --> 00:02:43.591
+The limit is four.
+
+00:02:44.761 --> 00:02:46.017
+The graph confirms it:
+
+00:02:46.237 --> 00:02:50.069
+the curve approaches the horizontal asymptote y equals four.
+
+00:02:51.239 --> 00:02:51.918
+Remember:
+
+00:02:52.138 --> 00:02:54.408
+zero over zero is not an answer.
+
+00:02:54.748 --> 00:02:55.912
+It means more work.
+
+00:02:56.332 --> 00:02:57.238
+L'Hôpital:
+
+00:02:57.458 --> 00:03:00.889
+write the form, then differentiate above and below separately.
+
+00:03:01.309 --> 00:03:05.104
+Or factorise and cancel, or multiply by the conjugate.

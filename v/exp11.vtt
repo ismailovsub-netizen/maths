@@ -1,0 +1,154 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:00.974
+Euler's method.
+
+00:00:01.314 --> 00:00:05.755
+You will learn how to find approximate points of a curve when you only know its slope.
+
+00:00:06.925 --> 00:00:09.477
+A differential equation does not give the curve.
+
+00:00:09.817 --> 00:00:11.553
+It gives the slope at each point.
+
+00:00:11.973 --> 00:00:13.574
+Here the slope equals y.
+
+00:00:13.914 --> 00:00:17.564
+At every point of the plane you can draw a short line with that slope.
+
+00:00:17.984 --> 00:00:23.687
+If one point of the curve is known, for example zero, one, the curve must follow these slopes.
+
+00:00:24.107 --> 00:00:28.734
+Euler's method finds approximate points of this curve, without knowing its formula.
+
+00:00:29.904 --> 00:00:31.186
+Start at the known point.
+
+00:00:31.526 --> 00:00:32.927
+Calculate the slope there.
+
+00:00:33.267 --> 00:00:36.791
+Then move a small distance h to the right, along the tangent.
+
+00:00:37.211 --> 00:00:39.497
+The change in y is h times the slope.
+
+00:00:39.837 --> 00:00:41.165
+That gives the new point.
+
+00:00:41.585 --> 00:00:42.550
+As formulas:
+
+00:00:42.770 --> 00:00:48.231
+new x is x plus h, and new y is y plus h times the slope at the old point.
+
+00:00:49.401 --> 00:00:54.729
+Take the slope equal to y, start at zero, one, and use steps of 0.5.
+
+00:00:55.149 --> 00:00:55.933
+First step:
+
+00:00:56.153 --> 00:01:01.871
+the slope is one, so y becomes one plus 0.5 times one, 1.5.
+
+00:01:02.291 --> 00:01:03.163
+Second step:
+
+00:01:03.383 --> 00:01:05.173
+now the slope is 1.5.
+
+00:01:05.513 --> 00:01:07.355
+y becomes 2.25.
+
+00:01:07.775 --> 00:01:10.755
+The exact value is e, about 2.72.
+
+00:01:11.095 --> 00:01:16.462
+The estimate is too small, because this curve is concave up, so its tangents lie below it.
+
+00:01:17.632 --> 00:01:20.587
+A smaller step h gives a better approximation.
+
+00:01:20.927 --> 00:01:21.939
+With two steps:
+
+00:01:22.159 --> 00:01:23.312
+2.25.
+
+00:01:23.652 --> 00:01:24.636
+With four steps:
+
+00:01:24.856 --> 00:01:25.996
+2.44.
+
+00:01:26.336 --> 00:01:27.341
+With ten steps:
+
+00:01:27.561 --> 00:01:28.770
+2.59.
+
+00:01:29.190 --> 00:01:31.706
+But a smaller step means more calculations.
+
+00:01:32.876 --> 00:01:34.924
+Calculate the slope again at every step.
+
+00:01:35.264 --> 00:01:37.071
+Do not keep using the first slope.
+
+00:01:37.491 --> 00:01:41.120
+And use the old x and the old y for the slope, not the new ones.
+
+00:01:42.290 --> 00:01:43.611
+Exam-style question.
+
+00:01:43.951 --> 00:01:47.237
+The slope is x plus y, and y of zero is one.
+
+00:01:47.577 --> 00:01:51.713
+Use steps of 0.1 to estimate y of 0.2.
+
+00:01:52.133 --> 00:01:55.801
+From zero to 0.2 with steps of 0.1:
+
+00:01:56.021 --> 00:01:57.180
+that is two steps.
+
+00:01:57.520 --> 00:01:59.099
+A table keeps the work clear.
+
+00:01:59.519 --> 00:02:03.030
+At zero, one, the slope is zero plus one, which is one.
+
+00:02:03.370 --> 00:02:07.573
+So the new y is one plus 0.1 times one, 1.1.
+
+00:02:07.993 --> 00:02:11.804
+At 0.1, 1.1, the slope is 1.2.
+
+00:02:12.144 --> 00:02:18.078
+The new y is 1.1 plus 0.1 times 1.2, which is 1.22.
+
+00:02:18.498 --> 00:02:21.499
+We have reached x equals 0.2, so stop.
+
+00:02:22.669 --> 00:02:23.348
+Remember:
+
+00:02:23.568 --> 00:02:26.942
+new y is y plus h times the slope at the old point.
+
+00:02:27.362 --> 00:02:29.411
+Calculate a new slope at every step.
+
+00:02:29.751 --> 00:02:30.762
+A table helps.
+
+00:02:31.182 --> 00:02:33.280
+Smaller steps give a better estimate.
+
+00:02:33.619 --> 00:02:36.748
+If the curve is concave up, the estimate is too small.

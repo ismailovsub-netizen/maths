@@ -1,0 +1,121 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.341
+Tangents and normals.
+
+00:00:01.681 --> 00:00:07.268
+You will learn how to find the equation of both, and what to do when the given point is not on the curve.
+
+00:00:08.437 --> 00:00:11.345
+The tangent at x equals a needs two things:
+
+00:00:11.565 --> 00:00:14.639
+a point, a, f of a, and a slope, f prime of a.
+
+00:00:15.059 --> 00:00:17.198
+Put them into the equation of a line.
+
+00:00:17.618 --> 00:00:18.869
+So there are three steps.
+
+00:00:19.209 --> 00:00:20.565
+Calculate f of a.
+
+00:00:20.905 --> 00:00:22.500
+Calculate f prime of a.
+
+00:00:22.840 --> 00:00:24.419
+Substitute and simplify.
+
+00:00:25.589 --> 00:00:29.011
+Take f of x equals x squared, at x equals one.
+
+00:00:29.431 --> 00:00:30.521
+f of one is one.
+
+00:00:30.861 --> 00:00:33.623
+f prime of x is two x, so the slope is two.
+
+00:00:34.043 --> 00:00:37.887
+The equation is y equals two times x minus one, plus one.
+
+00:00:38.227 --> 00:00:39.085
+Simplify.
+
+00:00:40.357 --> 00:00:44.676
+The normal passes through the same point, and it is perpendicular to the tangent.
+
+00:00:45.096 --> 00:00:48.261
+Two perpendicular slopes multiply to minus one.
+
+00:00:48.601 --> 00:00:52.333
+So the slope of the normal is minus one over f prime of a.
+
+00:00:52.753 --> 00:00:59.538
+If f prime of a is zero, the tangent is horizontal, and the normal is the vertical line x equals a.
+
+00:01:00.708 --> 00:01:04.313
+Find the tangent to e to the x that passes through the origin.
+
+00:01:04.653 --> 00:01:08.898
+The origin is not on the curve, so you do not know where the tangent touches.
+
+00:01:09.318 --> 00:01:13.406
+Move the point of contact, until the tangent passes through the origin.
+
+00:01:13.826 --> 00:01:18.763
+To calculate it, call the point of contact x equals a, and write the tangent.
+
+00:01:19.183 --> 00:01:22.792
+Put in the origin, and divide by e to the a, so a is one.
+
+00:01:23.212 --> 00:01:25.769
+The tangent is y equals e times x.
+
+00:01:26.939 --> 00:01:29.148
+Do not leave the variable x in the slope.
+
+00:01:29.568 --> 00:01:31.627
+That is not the equation of a line.
+
+00:01:31.967 --> 00:01:35.426
+The slope is a number, f prime of a, so put in a first.
+
+00:01:36.596 --> 00:01:37.647
+Exam question.
+
+00:01:37.987 --> 00:01:42.710
+Find the tangent to four l n of x squared plus one, at x equals one.
+
+00:01:43.130 --> 00:01:44.101
+First the point.
+
+00:01:44.441 --> 00:01:46.029
+f of one is four l n two.
+
+00:01:46.369 --> 00:01:47.416
+Keep it exact.
+
+00:01:47.836 --> 00:01:49.057
+Then the derivative:
+
+00:01:49.277 --> 00:01:52.114
+four times two x, over x squared plus one.
+
+00:01:52.454 --> 00:01:55.681
+At x equals one, that is eight over two, which is four.
+
+00:01:56.101 --> 00:01:57.750
+Substitute, and simplify.
+
+00:01:59.022 --> 00:01:59.701
+Remember:
+
+00:01:59.921 --> 00:02:01.977
+the tangent needs a point and a slope.
+
+00:02:02.397 --> 00:02:05.456
+The normal has slope minus one over f prime of a.
+
+00:02:05.876 --> 00:02:10.624
+If the given point is not on the curve, call the point of contact x equals a.
