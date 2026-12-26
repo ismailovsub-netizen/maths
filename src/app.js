@@ -185,7 +185,7 @@ document.addEventListener('click', e => {
 });
 function watchVideo(l) {
   const d = $('#video'), f = 'v/' + l.id;
-  d.innerHTML = `<header><h2>${l.n}</h2><button class="btn" type="button">Close</button></header><video data-film="${l.id}" controls autoplay playsinline poster="${f}.jpg"><track kind="captions" srclang="en" label="English" src="${f}.vtt"></video>`;
+  d.innerHTML = `<header><h2>${l.n}</h2><button class="btn" type="button">Close</button></header><video data-film="${l.id}" controls autoplay playsinline poster="${f}.jpg"></video>`;
   $('button', d).addEventListener('click', () => d.close()); d.showModal();
   $('video', d).addEventListener('timeupdate', e => { const v = e.target; if (v.currentTime > .9 * v.duration && !S.videos[l.id]) save('videos', l.id, 1); });
 }
