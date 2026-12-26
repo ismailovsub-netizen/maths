@@ -70,7 +70,7 @@ def blocks(ls): # the lines of one screen: numbered steps, bullets, formulas, dr
         elif l.startswith('= '): out += f'<p class="fx">{inline(l[2:])}</p>'
         else: out += f'<p>{inline(l)}</p>'
     return out + (f'</{tag}>' if tag else '')
-video = dict(l.split() for l in rows('videos.txt'))   # lesson id and length; the files are v/<id>.mp4, .vtt and .jpg on gh-pages
+films = {i: r for i, *r in map(str.split, rows('videos.txt'))}; video = {i: r[0] for i, r in films.items()}   # lesson id, length, bytes, version; the files are v/<id>.mp4, .vtt and .jpg on gh-pages
 lessons, used, drawn = [], [], set()
 for l in rows('lessons.txt'):
     if l.startswith('## '): topic = l[3:]
@@ -114,12 +114,13 @@ for q in exam: assert q.pop('w') == q['m'] and q['tip'], (q['id'], q['m'])
 assert len({q['id'] for q in exam}) == len(exam)
 
 J = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-page = rd('body.html').replace('/*CSS*/', rd('app.css')).replace('/*JS*/', f'const CARDS = {J(cards)};\nconst EXAM = {J(exam)};\nconst LESSONS = {J(lessons)};\n'
+page = rd('body.html').replace('/*CSS*/', rd('app.css')).replace('/*JS*/', f'const CARDS = {J(cards)};\nconst EXAM = {J(exam)};\nconst LESSONS = {J(lessons)};\nconst FILMS = {J({i: [int(r[1]), r[2]] for i, r in films.items()})};\n' + rd('offline-videos.js')
     + rd('gen.js').split('if (typeof module')[0] + rd('app.js'))
 os.makedirs(OUT, exist_ok=True)
 files = {'index.html': page.encode(), 'manifest.webmanifest': rd('manifest.webmanifest').encode()}
 for f in sorted(os.listdir(os.path.join(HERE, 'icons'))): files[f] = open(os.path.join(HERE, 'icons', f), 'rb').read()
 h = hashlib.sha256(b''.join(k.encode() + v for k, v in sorted(files.items()))).hexdigest()[:12]
+files['offline-videos-sw.js'] = rd('offline-videos-sw.js').encode()
 files['sw.js'] = rd('sw.js').replace('HASH', h).replace("'FILES'", json.dumps(['./', *files])).encode()
 files['.nojekyll'] = b''
 for k, v in files.items(): open(os.path.join(OUT, k), 'wb').write(v)

@@ -1,3 +1,4 @@
+importScripts('offline-videos-sw.js');   // plays the downloaded videos
 // Offline copy of the whole app. The cache name changes when any file changes, so a new version is fetched whole and then replaces the old one.
 const NAME = 'maths-HASH', FILES = 'FILES';
 self.addEventListener('install', e => e.waitUntil(caches.open(NAME).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));

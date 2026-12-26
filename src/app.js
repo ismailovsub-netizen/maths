@@ -93,7 +93,7 @@ const PAGE = {
   },
   videos() {
     const all = LESSONS.filter(l => l.v), seen = all.filter(l => S.videos[l.id]).length;
-    return `<h1>Video lessons</h1><p>One video for each lesson, with a worked exam question. ${seen} of ${all.length} watched.</p>${ORDER.map(t => `<h2>${TOP[t]}</h2>${films(t)}`).join('')}`;
+    return `<h1>Video lessons</h1><p>One video for each lesson, with a worked exam question. ${seen} of ${all.length} watched.</p><div data-offline></div>${ORDER.map(t => `<h2>${TOP[t]}</h2>${films(t)}`).join('')}`;
   },
   practise() {
     const due = CARDS.filter(isDue).length, qd = lostDue().length, miss = met().filter(c => !S.cards[c.id][0]).length, ql = lost().length, some = met().length || LESSONS.some(isDone);
@@ -185,8 +185,8 @@ document.addEventListener('click', e => {
 });
 function watchVideo(l) {
   const d = $('#video'), f = 'v/' + l.id;
-  d.innerHTML = `<header><h2>${l.n}</h2><button class="btn" type="button">Close</button></header><video controls autoplay playsinline poster="${f}.jpg" src="${f}.mp4"><track kind="captions" srclang="en" label="English" src="${f}.vtt"></video><p role="status"></p><a class="btn" href="${f}.mp4" download="${l.id}.mp4">Save to watch offline</a>`;
-  $('button', d).addEventListener('click', () => d.close()); $('video', d).addEventListener('error', () => { $('[role=status]', d).textContent = 'The video did not load. It needs internet.'; }); d.showModal();
+  d.innerHTML = `<header><h2>${l.n}</h2><button class="btn" type="button">Close</button></header><video data-film="${l.id}" controls autoplay playsinline poster="${f}.jpg"><track kind="captions" srclang="en" label="English" src="${f}.vtt"></video>`;
+  $('button', d).addEventListener('click', () => d.close()); d.showModal();
   $('video', d).addEventListener('timeupdate', e => { const v = e.target; if (v.currentTime > .9 * v.duration && !S.videos[l.id]) save('videos', l.id, 1); });
 }
 $('#video').addEventListener('close', e => {
@@ -396,5 +396,6 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closePlayer();
   else if (e.key === 'Tab') { const f = $$('button:not([hidden]):not(:disabled),input', $('#player')), a = f[0], z = f.at(-1); if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
 });
+offlineVideos('maths', FILMS, 'btn main', 'btn');
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});   // no offline copy where the browser refuses it
 route();
