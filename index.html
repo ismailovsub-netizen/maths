@@ -289,18 +289,24 @@ function offlineVideos(APP, FILES, MAIN = 'btn', SOFT = 'btn soft') {
   // ---- playing: from the phone when it is there, else from the site; if the site's stream fails, fetch the whole file and play that
   const link = (buf, type) => { const u = URL.createObjectURL(new Blob([buf], { type })); urls.push(u); return u; };
   const viaSw = () => !!navigator.serviceWorker?.controller;
+  // iOS 27 refuses a video (error 4) that has an English captions track while it loads, so the track comes after the video's own data and does not name its language.
+  function captions(v, url) {
+    v.querySelector('track')?.remove(); v.ovCap?.abort(); v.ovCap = new AbortController();
+    if (url && !v.ovNoCap) v.addEventListener('loadedmetadata', () => { const t = document.createElement('track'); t.kind = 'captions'; t.srclang = 'und'; t.label = 'English'; t.src = url; v.append(t); }, { once: true, signal: v.ovCap.signal });
+  }
   function show(v, film) {   // film: the bytes, or nothing to let the service worker read them
     urls.splice(0).forEach(u => URL.revokeObjectURL(u));   // one video is on screen at a time
     const id = v.dataset.film, src = (x, type) => film ? film[x] && link(film[x], type) : `v/${id}.${x}?saved=${APP}&v=${saved.get(id)}`;
-    const t = v.querySelector('track'), vtt = src('vtt', 'text/vtt'), jpg = src('jpg', 'image/jpeg'); if (t && vtt) t.src = vtt; if (jpg) v.poster = jpg;
+    const jpg = src('jpg', 'image/jpeg'); if (jpg) v.poster = jpg; captions(v, src('vtt', 'text/vtt'));
     const going = !v.paused || v.autoplay; v.preload = 'auto'; v.src = src('mp4', 'video/mp4'); v.load();
     if (going) v.play().catch(() => {});   // the tap may have come before the file was read
   }
   async function start(v) {
     const id = v.dataset.film, box = v.ovBox, say = (t, retry) => { box.say = t; box.retry = retry; draw(); };
-    let from = '', busy = false, tries = 0, timer;
+    let from = '', busy = false, tries = 0, wholes = 0, timer;
+    const failed = () => { const e = v.error; say(`This video did not play. Please send a screenshot of this: error ${e ? e.code + ' ' + (e.message || '').replace(/[<>&]/g, '') : 'none'}, ${from} ${tries}, ${(navigator.userAgent.match(/OS [\d_]+|Version\/[\d.]+|CriOS\/[\d.]+/g) || []).join(' ')}. <a href="v/${id}.mp4" target="_blank">Open the video by itself</a>`, true); };
     const whole = async () => {
-      if (busy) return; busy = true; clearTimeout(timer);
+      if (busy) return; busy = true; wholes++; clearTimeout(timer);
       try {
         say('Loading the whole video first.'); let last = 0;
         const film = await get(id, null, n => { if (n - last > 2e5) { last = n; say(`Loading the whole video first: ${mb(n)} of ${mb(FILES[id][0])}.`); } });
@@ -308,11 +314,13 @@ function offlineVideos(APP, FILES, MAIN = 'btn', SOFT = 'btn soft') {
         if (!v.isConnected) return; from = 'phone'; tries = 0; show(v, saved.has(id) && viaSw() ? null : film); say(''); v.play().catch(() => {});
       } catch { say(navigator.onLine === false ? 'You have no internet, and this video is not downloaded.' : 'The video did not load. Check your internet.', true); } finally { busy = false; }
     };
-    const stream = () => { from = 'site'; v.src = `v/${id}.mp4?v=${FILES[id][1]}`; };
-    box.again = whole;
+    const stream = () => { from = 'site'; captions(v, `v/${id}.vtt?v=${FILES[id][1]}`); v.src = `v/${id}.mp4?v=${FILES[id][1]}`; };
+    box.again = () => { wholes = 0; whole(); };
     v.addEventListener('error', async () => {
       if (!v.isConnected || busy) return;
-      if (from === 'phone') { const film = tries++ < 2 && await read(id).catch(() => null); if (!v.isConnected) return; if (film) show(v, film); else stream(); } else if (from === 'site') whole();
+      if (v.querySelector('track')) { v.ovNoCap = true; if (from === 'site') { stream(); return v.play().catch(() => {}); } }   // the next try goes without captions
+      if (wholes && tries > 1) return failed();   // every way was tried: stop instead of going round
+      if (from === 'phone') { const film = tries++ < 2 && await read(id).catch(() => null); if (!v.isConnected) return; if (film) show(v, film); else stream(); } else if (saved.has(id)) failed(); else whole();
     });
     v.addEventListener('play', () => { clearTimeout(timer); if (from === 'site') timer = setTimeout(() => { if (v.isConnected && !v.readyState) whole(); }, 15000); });
     if (ready && !saved.has(id)) return stream();   // at once, so that the tap still counts as permission to play sound
@@ -337,6 +345,7 @@ function offlineVideos(APP, FILES, MAIN = 'btn', SOFT = 'btn soft') {
   document.head.insertAdjacentHTML('beforeend', `<style>
 [data-offline]{display:grid;gap:12px;margin:14px 0 18px}[data-offline] p,.ov-one p{margin:0;font-size:.9375rem;line-height:1.4}
 .ov-one{display:grid;gap:10px;margin:10px 0;width:100%}[data-offline] .btn,.ov-one .btn{width:100%;margin:0}
+.ov-one a{display:inline-block;padding:11px 0;color:inherit}
 .ov-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:var(--fill)}
 .ov-seg button{min-height:44px;border:0;border-radius:11px;background:none;color:inherit;font:inherit;font-weight:600;padding:4px 6px;text-align:center}.ov-seg [aria-pressed=true]{background:var(--ov-on)}
 :root{--ov-on:#fff}@media(prefers-color-scheme:dark){:root{--ov-on:#5a5a60}}:root:is([data-mode=dark],[data-theme=dark]){--ov-on:#5a5a60}:root:is([data-mode=light],[data-theme=light]){--ov-on:#fff}
@@ -1066,7 +1075,7 @@ document.addEventListener('click', e => {
 });
 function watchVideo(l) {
   const d = $('#video'), f = 'v/' + l.id;
-  d.innerHTML = `<header><h2>${l.n}</h2><button class="btn" type="button">Close</button></header><video data-film="${l.id}" controls autoplay playsinline poster="${f}.jpg"><track kind="captions" srclang="en" label="English" src="${f}.vtt"></video>`;
+  d.innerHTML = `<header><h2>${l.n}</h2><button class="btn" type="button">Close</button></header><video data-film="${l.id}" controls autoplay playsinline poster="${f}.jpg"></video>`;
   $('button', d).addEventListener('click', () => d.close()); d.showModal();
   $('video', d).addEventListener('timeupdate', e => { const v = e.target; if (v.currentTime > .9 * v.duration && !S.videos[l.id]) save('videos', l.id, 1); });
 }
